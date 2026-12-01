@@ -4471,8 +4471,11 @@ type GetClusterHealthResponse struct {
 	PendingMembers   int32                  `protobuf:"varint,4,opt,name=pending_members,json=pendingMembers,proto3" json:"pending_members,omitempty"`
 	UnreachablePeers int32                  `protobuf:"varint,5,opt,name=unreachable_peers,json=unreachablePeers,proto3" json:"unreachable_peers,omitempty"`
 	Readiness        *ClusterReadiness      `protobuf:"bytes,6,opt,name=readiness,proto3" json:"readiness,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// Stronger, local workload-readiness signal. The legacy fields above are
+	// unchanged. Absent when unsupported or the caller lacks cluster.read.
+	ApplicationReadiness *ApplicationReadiness `protobuf:"bytes,7,opt,name=application_readiness,json=applicationReadiness,proto3" json:"application_readiness,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *GetClusterHealthResponse) Reset() {
@@ -4545,6 +4548,173 @@ func (x *GetClusterHealthResponse) GetReadiness() *ClusterReadiness {
 		return x.Readiness
 	}
 	return nil
+}
+
+func (x *GetClusterHealthResponse) GetApplicationReadiness() *ApplicationReadiness {
+	if x != nil {
+		return x.ApplicationReadiness
+	}
+	return nil
+}
+
+// ApplicationReadiness is the responding daemon's view, not a cluster-wide
+// guarantee or permission to restart a voter.
+type ApplicationReadiness struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ready, degraded (a known blocker), or unknown (incomplete evidence).
+	Status string `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	Ready  bool   `protobuf:"varint,2,opt,name=ready,proto3" json:"ready,omitempty"`
+	// Machine-readable primary reason; empty when ready.
+	Reason         string                         `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	BlockingGroups []*ApplicationReadinessBlocker `protobuf:"bytes,4,rep,name=blocking_groups,json=blockingGroups,proto3" json:"blocking_groups,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ApplicationReadiness) Reset() {
+	*x = ApplicationReadiness{}
+	mi := &file_mycel_admin_v1_cluster_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplicationReadiness) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplicationReadiness) ProtoMessage() {}
+
+func (x *ApplicationReadiness) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_cluster_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplicationReadiness.ProtoReflect.Descriptor instead.
+func (*ApplicationReadiness) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_cluster_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *ApplicationReadiness) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ApplicationReadiness) GetReady() bool {
+	if x != nil {
+		return x.Ready
+	}
+	return false
+}
+
+func (x *ApplicationReadiness) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ApplicationReadiness) GetBlockingGroups() []*ApplicationReadinessBlocker {
+	if x != nil {
+		return x.BlockingGroups
+	}
+	return nil
+}
+
+type ApplicationReadinessBlocker struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	GroupId string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	// Absent for the system group. Graph partition IDs are zero-based.
+	PartitionId *uint32 `protobuf:"varint,2,opt,name=partition_id,json=partitionId,proto3,oneof" json:"partition_id,omitempty"`
+	Reason      string  `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	// This daemon's known Raft leader, or zero when unknown.
+	KnownLeaderNodeId uint64 `protobuf:"varint,4,opt,name=known_leader_node_id,json=knownLeaderNodeId,proto3" json:"known_leader_node_id,omitempty"`
+	// Intended placement (Raft node IDs), not voter reachability or proof of quorum.
+	PlacedReplicaNodeIds []uint64 `protobuf:"varint,5,rep,packed,name=placed_replica_node_ids,json=placedReplicaNodeIds,proto3" json:"placed_replica_node_ids,omitempty"`
+	// Age of the last probe associated with this route; absent if never sampled.
+	ObservationAgeMs *uint64 `protobuf:"varint,6,opt,name=observation_age_ms,json=observationAgeMs,proto3,oneof" json:"observation_age_ms,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ApplicationReadinessBlocker) Reset() {
+	*x = ApplicationReadinessBlocker{}
+	mi := &file_mycel_admin_v1_cluster_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplicationReadinessBlocker) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplicationReadinessBlocker) ProtoMessage() {}
+
+func (x *ApplicationReadinessBlocker) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_cluster_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplicationReadinessBlocker.ProtoReflect.Descriptor instead.
+func (*ApplicationReadinessBlocker) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_cluster_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *ApplicationReadinessBlocker) GetGroupId() string {
+	if x != nil {
+		return x.GroupId
+	}
+	return ""
+}
+
+func (x *ApplicationReadinessBlocker) GetPartitionId() uint32 {
+	if x != nil && x.PartitionId != nil {
+		return *x.PartitionId
+	}
+	return 0
+}
+
+func (x *ApplicationReadinessBlocker) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ApplicationReadinessBlocker) GetKnownLeaderNodeId() uint64 {
+	if x != nil {
+		return x.KnownLeaderNodeId
+	}
+	return 0
+}
+
+func (x *ApplicationReadinessBlocker) GetPlacedReplicaNodeIds() []uint64 {
+	if x != nil {
+		return x.PlacedReplicaNodeIds
+	}
+	return nil
+}
+
+func (x *ApplicationReadinessBlocker) GetObservationAgeMs() uint64 {
+	if x != nil && x.ObservationAgeMs != nil {
+		return *x.ObservationAgeMs
+	}
+	return 0
 }
 
 var File_mycel_admin_v1_cluster_proto protoreflect.FileDescriptor
@@ -4927,14 +5097,29 @@ const file_mycel_admin_v1_cluster_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\r \x01(\tR\tupdatedAt\x12\x1b\n" +
 	"\tjoined_at\x18\x0e \x01(\tR\bjoinedAt\"\x19\n" +
-	"\x17GetClusterHealthRequest\"\x8b\x02\n" +
+	"\x17GetClusterHealthRequest\"\xe6\x02\n" +
 	"\x18GetClusterHealthResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12\x1a\n" +
 	"\bwarnings\x18\x02 \x03(\tR\bwarnings\x12%\n" +
 	"\x0eactive_members\x18\x03 \x01(\x05R\ractiveMembers\x12'\n" +
 	"\x0fpending_members\x18\x04 \x01(\x05R\x0ependingMembers\x12+\n" +
 	"\x11unreachable_peers\x18\x05 \x01(\x05R\x10unreachablePeers\x12>\n" +
-	"\treadiness\x18\x06 \x01(\v2 .mycel.admin.v1.ClusterReadinessR\treadiness*H\n" +
+	"\treadiness\x18\x06 \x01(\v2 .mycel.admin.v1.ClusterReadinessR\treadiness\x12Y\n" +
+	"\x15application_readiness\x18\a \x01(\v2$.mycel.admin.v1.ApplicationReadinessR\x14applicationReadiness\"\xb2\x01\n" +
+	"\x14ApplicationReadiness\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12\x14\n" +
+	"\x05ready\x18\x02 \x01(\bR\x05ready\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\x12T\n" +
+	"\x0fblocking_groups\x18\x04 \x03(\v2+.mycel.admin.v1.ApplicationReadinessBlockerR\x0eblockingGroups\"\xbb\x02\n" +
+	"\x1bApplicationReadinessBlocker\x12\x19\n" +
+	"\bgroup_id\x18\x01 \x01(\tR\agroupId\x12&\n" +
+	"\fpartition_id\x18\x02 \x01(\rH\x00R\vpartitionId\x88\x01\x01\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\x12/\n" +
+	"\x14known_leader_node_id\x18\x04 \x01(\x04R\x11knownLeaderNodeId\x125\n" +
+	"\x17placed_replica_node_ids\x18\x05 \x03(\x04R\x14placedReplicaNodeIds\x121\n" +
+	"\x12observation_age_ms\x18\x06 \x01(\x04H\x01R\x10observationAgeMs\x88\x01\x01B\x0f\n" +
+	"\r_partition_idB\x15\n" +
+	"\x13_observation_age_ms*H\n" +
 	"\rClusterEngine\x12\x1e\n" +
 	"\x1aCLUSTER_ENGINE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13CLUSTER_ENGINE_RAFT\x10\x01*k\n" +
@@ -5030,7 +5215,7 @@ func file_mycel_admin_v1_cluster_proto_rawDescGZIP() []byte {
 }
 
 var file_mycel_admin_v1_cluster_proto_enumTypes = make([]protoimpl.EnumInfo, 11)
-var file_mycel_admin_v1_cluster_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
+var file_mycel_admin_v1_cluster_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
 var file_mycel_admin_v1_cluster_proto_goTypes = []any{
 	(ClusterEngine)(0),                          // 0: mycel.admin.v1.ClusterEngine
 	(RaftGroupKind)(0),                          // 1: mycel.admin.v1.RaftGroupKind
@@ -5088,7 +5273,9 @@ var file_mycel_admin_v1_cluster_proto_goTypes = []any{
 	(*ClusterMember)(nil),                       // 53: mycel.admin.v1.ClusterMember
 	(*GetClusterHealthRequest)(nil),             // 54: mycel.admin.v1.GetClusterHealthRequest
 	(*GetClusterHealthResponse)(nil),            // 55: mycel.admin.v1.GetClusterHealthResponse
-	nil,                                         // 56: mycel.admin.v1.ClusterDerivedSubsystemReadiness.EvidenceEntry
+	(*ApplicationReadiness)(nil),                // 56: mycel.admin.v1.ApplicationReadiness
+	(*ApplicationReadinessBlocker)(nil),         // 57: mycel.admin.v1.ApplicationReadinessBlocker
+	nil,                                         // 58: mycel.admin.v1.ClusterDerivedSubsystemReadiness.EvidenceEntry
 }
 var file_mycel_admin_v1_cluster_proto_depIdxs = []int32{
 	0,  // 0: mycel.admin.v1.GetClusterRuntimeStatusResponse.engine:type_name -> mycel.admin.v1.ClusterEngine
@@ -5128,39 +5315,41 @@ var file_mycel_admin_v1_cluster_proto_depIdxs = []int32{
 	5,  // 34: mycel.admin.v1.ClusterPeer.state:type_name -> mycel.admin.v1.ClusterPeerState
 	6,  // 35: mycel.admin.v1.ClusterPeer.source:type_name -> mycel.admin.v1.ClusterPeerSource
 	50, // 36: mycel.admin.v1.ClusterReadiness.derived_subsystems:type_name -> mycel.admin.v1.ClusterDerivedSubsystemReadiness
-	56, // 37: mycel.admin.v1.ClusterDerivedSubsystemReadiness.evidence:type_name -> mycel.admin.v1.ClusterDerivedSubsystemReadiness.EvidenceEntry
+	58, // 37: mycel.admin.v1.ClusterDerivedSubsystemReadiness.evidence:type_name -> mycel.admin.v1.ClusterDerivedSubsystemReadiness.EvidenceEntry
 	53, // 38: mycel.admin.v1.ListClusterMembersResponse.members:type_name -> mycel.admin.v1.ClusterMember
 	7,  // 39: mycel.admin.v1.ClusterMember.state:type_name -> mycel.admin.v1.ClusterMemberState
 	49, // 40: mycel.admin.v1.GetClusterHealthResponse.readiness:type_name -> mycel.admin.v1.ClusterReadiness
-	44, // 41: mycel.admin.v1.AdminClusterService.GetClusterStatus:input_type -> mycel.admin.v1.GetClusterStatusRequest
-	51, // 42: mycel.admin.v1.AdminClusterService.ListClusterMembers:input_type -> mycel.admin.v1.ListClusterMembersRequest
-	54, // 43: mycel.admin.v1.AdminClusterService.GetClusterHealth:input_type -> mycel.admin.v1.GetClusterHealthRequest
-	11, // 44: mycel.admin.v1.AdminClusterService.GetClusterRuntimeStatus:input_type -> mycel.admin.v1.GetClusterRuntimeStatusRequest
-	16, // 45: mycel.admin.v1.AdminClusterService.ListRaftGroups:input_type -> mycel.admin.v1.ListRaftGroupsRequest
-	18, // 46: mycel.admin.v1.AdminClusterService.CreateRaftSnapshot:input_type -> mycel.admin.v1.CreateRaftSnapshotRequest
-	23, // 47: mycel.admin.v1.AdminClusterService.LookupSpaceRoute:input_type -> mycel.admin.v1.LookupSpaceRouteRequest
-	25, // 48: mycel.admin.v1.AdminClusterService.GetLocalGraphConsistency:input_type -> mycel.admin.v1.GetLocalGraphConsistencyRequest
-	27, // 49: mycel.admin.v1.AdminClusterService.GetGraphConsistencyReport:input_type -> mycel.admin.v1.GetGraphConsistencyReportRequest
-	31, // 50: mycel.admin.v1.AdminClusterService.GetLocalGraphForensicExport:input_type -> mycel.admin.v1.GetLocalGraphForensicExportRequest
-	35, // 51: mycel.admin.v1.AdminClusterService.CreateGraphCheckpoint:input_type -> mycel.admin.v1.CreateGraphCheckpointRequest
-	37, // 52: mycel.admin.v1.AdminClusterService.GetGraphCheckpointStatus:input_type -> mycel.admin.v1.GetGraphCheckpointStatusRequest
-	45, // 53: mycel.admin.v1.AdminClusterService.GetClusterStatus:output_type -> mycel.admin.v1.GetClusterStatusResponse
-	52, // 54: mycel.admin.v1.AdminClusterService.ListClusterMembers:output_type -> mycel.admin.v1.ListClusterMembersResponse
-	55, // 55: mycel.admin.v1.AdminClusterService.GetClusterHealth:output_type -> mycel.admin.v1.GetClusterHealthResponse
-	12, // 56: mycel.admin.v1.AdminClusterService.GetClusterRuntimeStatus:output_type -> mycel.admin.v1.GetClusterRuntimeStatusResponse
-	17, // 57: mycel.admin.v1.AdminClusterService.ListRaftGroups:output_type -> mycel.admin.v1.ListRaftGroupsResponse
-	19, // 58: mycel.admin.v1.AdminClusterService.CreateRaftSnapshot:output_type -> mycel.admin.v1.CreateRaftSnapshotResponse
-	24, // 59: mycel.admin.v1.AdminClusterService.LookupSpaceRoute:output_type -> mycel.admin.v1.LookupSpaceRouteResponse
-	26, // 60: mycel.admin.v1.AdminClusterService.GetLocalGraphConsistency:output_type -> mycel.admin.v1.GetLocalGraphConsistencyResponse
-	28, // 61: mycel.admin.v1.AdminClusterService.GetGraphConsistencyReport:output_type -> mycel.admin.v1.GetGraphConsistencyReportResponse
-	32, // 62: mycel.admin.v1.AdminClusterService.GetLocalGraphForensicExport:output_type -> mycel.admin.v1.GetLocalGraphForensicExportResponse
-	36, // 63: mycel.admin.v1.AdminClusterService.CreateGraphCheckpoint:output_type -> mycel.admin.v1.CreateGraphCheckpointResponse
-	38, // 64: mycel.admin.v1.AdminClusterService.GetGraphCheckpointStatus:output_type -> mycel.admin.v1.GetGraphCheckpointStatusResponse
-	53, // [53:65] is the sub-list for method output_type
-	41, // [41:53] is the sub-list for method input_type
-	41, // [41:41] is the sub-list for extension type_name
-	41, // [41:41] is the sub-list for extension extendee
-	0,  // [0:41] is the sub-list for field type_name
+	56, // 41: mycel.admin.v1.GetClusterHealthResponse.application_readiness:type_name -> mycel.admin.v1.ApplicationReadiness
+	57, // 42: mycel.admin.v1.ApplicationReadiness.blocking_groups:type_name -> mycel.admin.v1.ApplicationReadinessBlocker
+	44, // 43: mycel.admin.v1.AdminClusterService.GetClusterStatus:input_type -> mycel.admin.v1.GetClusterStatusRequest
+	51, // 44: mycel.admin.v1.AdminClusterService.ListClusterMembers:input_type -> mycel.admin.v1.ListClusterMembersRequest
+	54, // 45: mycel.admin.v1.AdminClusterService.GetClusterHealth:input_type -> mycel.admin.v1.GetClusterHealthRequest
+	11, // 46: mycel.admin.v1.AdminClusterService.GetClusterRuntimeStatus:input_type -> mycel.admin.v1.GetClusterRuntimeStatusRequest
+	16, // 47: mycel.admin.v1.AdminClusterService.ListRaftGroups:input_type -> mycel.admin.v1.ListRaftGroupsRequest
+	18, // 48: mycel.admin.v1.AdminClusterService.CreateRaftSnapshot:input_type -> mycel.admin.v1.CreateRaftSnapshotRequest
+	23, // 49: mycel.admin.v1.AdminClusterService.LookupSpaceRoute:input_type -> mycel.admin.v1.LookupSpaceRouteRequest
+	25, // 50: mycel.admin.v1.AdminClusterService.GetLocalGraphConsistency:input_type -> mycel.admin.v1.GetLocalGraphConsistencyRequest
+	27, // 51: mycel.admin.v1.AdminClusterService.GetGraphConsistencyReport:input_type -> mycel.admin.v1.GetGraphConsistencyReportRequest
+	31, // 52: mycel.admin.v1.AdminClusterService.GetLocalGraphForensicExport:input_type -> mycel.admin.v1.GetLocalGraphForensicExportRequest
+	35, // 53: mycel.admin.v1.AdminClusterService.CreateGraphCheckpoint:input_type -> mycel.admin.v1.CreateGraphCheckpointRequest
+	37, // 54: mycel.admin.v1.AdminClusterService.GetGraphCheckpointStatus:input_type -> mycel.admin.v1.GetGraphCheckpointStatusRequest
+	45, // 55: mycel.admin.v1.AdminClusterService.GetClusterStatus:output_type -> mycel.admin.v1.GetClusterStatusResponse
+	52, // 56: mycel.admin.v1.AdminClusterService.ListClusterMembers:output_type -> mycel.admin.v1.ListClusterMembersResponse
+	55, // 57: mycel.admin.v1.AdminClusterService.GetClusterHealth:output_type -> mycel.admin.v1.GetClusterHealthResponse
+	12, // 58: mycel.admin.v1.AdminClusterService.GetClusterRuntimeStatus:output_type -> mycel.admin.v1.GetClusterRuntimeStatusResponse
+	17, // 59: mycel.admin.v1.AdminClusterService.ListRaftGroups:output_type -> mycel.admin.v1.ListRaftGroupsResponse
+	19, // 60: mycel.admin.v1.AdminClusterService.CreateRaftSnapshot:output_type -> mycel.admin.v1.CreateRaftSnapshotResponse
+	24, // 61: mycel.admin.v1.AdminClusterService.LookupSpaceRoute:output_type -> mycel.admin.v1.LookupSpaceRouteResponse
+	26, // 62: mycel.admin.v1.AdminClusterService.GetLocalGraphConsistency:output_type -> mycel.admin.v1.GetLocalGraphConsistencyResponse
+	28, // 63: mycel.admin.v1.AdminClusterService.GetGraphConsistencyReport:output_type -> mycel.admin.v1.GetGraphConsistencyReportResponse
+	32, // 64: mycel.admin.v1.AdminClusterService.GetLocalGraphForensicExport:output_type -> mycel.admin.v1.GetLocalGraphForensicExportResponse
+	36, // 65: mycel.admin.v1.AdminClusterService.CreateGraphCheckpoint:output_type -> mycel.admin.v1.CreateGraphCheckpointResponse
+	38, // 66: mycel.admin.v1.AdminClusterService.GetGraphCheckpointStatus:output_type -> mycel.admin.v1.GetGraphCheckpointStatusResponse
+	55, // [55:67] is the sub-list for method output_type
+	43, // [43:55] is the sub-list for method input_type
+	43, // [43:43] is the sub-list for extension type_name
+	43, // [43:43] is the sub-list for extension extendee
+	0,  // [0:43] is the sub-list for field type_name
 }
 
 func init() { file_mycel_admin_v1_cluster_proto_init() }
@@ -5168,13 +5357,14 @@ func file_mycel_admin_v1_cluster_proto_init() {
 	if File_mycel_admin_v1_cluster_proto != nil {
 		return
 	}
+	file_mycel_admin_v1_cluster_proto_msgTypes[46].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_admin_v1_cluster_proto_rawDesc), len(file_mycel_admin_v1_cluster_proto_rawDesc)),
 			NumEnums:      11,
-			NumMessages:   46,
+			NumMessages:   48,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
