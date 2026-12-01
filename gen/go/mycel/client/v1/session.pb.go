@@ -9,6 +9,7 @@
 package clientv1
 
 import (
+	v1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -575,7 +576,13 @@ type BeginTransactionRequest struct {
 	// change events with the logical client write that produced them. If omitted,
 	// the daemon generates one and returns it on GraphTransaction and
 	// TransactionCommit.
-	OperationId   string `protobuf:"bytes,3,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	OperationId string `protobuf:"bytes,3,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	// Optional read selector for a read-only transaction. latest pins the current
+	// committed revision, exact_revision pins an available historical revision,
+	// minimum_revision waits boundedly for at least that revision, and
+	// read_only_transaction_id returns the matching active transaction without
+	// creating a new snapshot identity.
+	ReadContext   *v1.ReadContext `protobuf:"bytes,4,opt,name=read_context,json=readContext,proto3" json:"read_context,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -629,6 +636,13 @@ func (x *BeginTransactionRequest) GetOperationId() string {
 		return x.OperationId
 	}
 	return ""
+}
+
+func (x *BeginTransactionRequest) GetReadContext() *v1.ReadContext {
+	if x != nil {
+		return x.ReadContext
+	}
+	return nil
 }
 
 type BeginTransactionResponse struct {
@@ -1458,7 +1472,7 @@ var File_mycel_client_v1_session_proto protoreflect.FileDescriptor
 
 const file_mycel_client_v1_session_proto_rawDesc = "" +
 	"\n" +
-	"\x1dmycel/client/v1/session.proto\x12\x0fmycel.client.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9d\x01\n" +
+	"\x1dmycel/client/v1/session.proto\x12\x0fmycel.client.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1emycel/common/v1/revision.proto\"\x9d\x01\n" +
 	"\x12OpenSessionRequest\x12\x19\n" +
 	"\bspace_id\x18\x01 \x01(\tR\aspaceId\x12\x1b\n" +
 	"\tdomain_id\x18\x02 \x01(\tR\bdomainId\x12O\n" +
@@ -1480,12 +1494,13 @@ const file_mycel_client_v1_session_proto_rawDesc = "" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\"O\n" +
 	"\x14CloseSessionResponse\x127\n" +
-	"\asession\x18\x01 \x01(\v2\x1d.mycel.client.v1.GraphSessionR\asession\"\x91\x01\n" +
+	"\asession\x18\x01 \x01(\v2\x1d.mycel.client.v1.GraphSessionR\asession\"\xd2\x01\n" +
 	"\x17BeginTransactionRequest\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x124\n" +
 	"\x04mode\x18\x02 \x01(\x0e2 .mycel.client.v1.TransactionModeR\x04mode\x12!\n" +
-	"\foperation_id\x18\x03 \x01(\tR\voperationId\"_\n" +
+	"\foperation_id\x18\x03 \x01(\tR\voperationId\x12?\n" +
+	"\fread_context\x18\x04 \x01(\v2\x1c.mycel.common.v1.ReadContextR\vreadContext\"_\n" +
 	"\x18BeginTransactionResponse\x12C\n" +
 	"\vtransaction\x18\x01 \x01(\v2!.mycel.client.v1.GraphTransactionR\vtransaction\">\n" +
 	"\x15GetTransactionRequest\x12%\n" +
@@ -1623,7 +1638,8 @@ var file_mycel_client_v1_session_proto_goTypes = []any{
 	(*GraphTransaction)(nil),            // 22: mycel.client.v1.GraphTransaction
 	(*TransactionCommit)(nil),           // 23: mycel.client.v1.TransactionCommit
 	(*durationpb.Duration)(nil),         // 24: google.protobuf.Duration
-	(*timestamppb.Timestamp)(nil),       // 25: google.protobuf.Timestamp
+	(*v1.ReadContext)(nil),              // 25: mycel.common.v1.ReadContext
+	(*timestamppb.Timestamp)(nil),       // 26: google.protobuf.Timestamp
 }
 var file_mycel_client_v1_session_proto_depIdxs = []int32{
 	24, // 0: mycel.client.v1.OpenSessionRequest.requested_idle_timeout:type_name -> google.protobuf.Duration
@@ -1633,45 +1649,46 @@ var file_mycel_client_v1_session_proto_depIdxs = []int32{
 	21, // 4: mycel.client.v1.HeartbeatSessionResponse.session:type_name -> mycel.client.v1.GraphSession
 	21, // 5: mycel.client.v1.CloseSessionResponse.session:type_name -> mycel.client.v1.GraphSession
 	1,  // 6: mycel.client.v1.BeginTransactionRequest.mode:type_name -> mycel.client.v1.TransactionMode
-	22, // 7: mycel.client.v1.BeginTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
-	22, // 8: mycel.client.v1.GetTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
-	23, // 9: mycel.client.v1.CommitTransactionResponse.commit:type_name -> mycel.client.v1.TransactionCommit
-	22, // 10: mycel.client.v1.RollbackTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
-	22, // 11: mycel.client.v1.CloseTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
-	0,  // 12: mycel.client.v1.GraphSession.state:type_name -> mycel.client.v1.SessionState
-	25, // 13: mycel.client.v1.GraphSession.create_time:type_name -> google.protobuf.Timestamp
-	25, // 14: mycel.client.v1.GraphSession.last_seen_time:type_name -> google.protobuf.Timestamp
-	25, // 15: mycel.client.v1.GraphSession.expire_time:type_name -> google.protobuf.Timestamp
-	1,  // 16: mycel.client.v1.GraphTransaction.mode:type_name -> mycel.client.v1.TransactionMode
-	2,  // 17: mycel.client.v1.GraphTransaction.state:type_name -> mycel.client.v1.TransactionState
-	25, // 18: mycel.client.v1.GraphTransaction.create_time:type_name -> google.protobuf.Timestamp
-	25, // 19: mycel.client.v1.GraphTransaction.last_seen_time:type_name -> google.protobuf.Timestamp
-	25, // 20: mycel.client.v1.GraphTransaction.expire_time:type_name -> google.protobuf.Timestamp
-	25, // 21: mycel.client.v1.TransactionCommit.commit_time:type_name -> google.protobuf.Timestamp
-	25, // 22: mycel.client.v1.TransactionCommit.idempotency_expire_time:type_name -> google.protobuf.Timestamp
-	3,  // 23: mycel.client.v1.SessionService.OpenSession:input_type -> mycel.client.v1.OpenSessionRequest
-	5,  // 24: mycel.client.v1.SessionService.GetSession:input_type -> mycel.client.v1.GetSessionRequest
-	7,  // 25: mycel.client.v1.SessionService.HeartbeatSession:input_type -> mycel.client.v1.HeartbeatSessionRequest
-	9,  // 26: mycel.client.v1.SessionService.CloseSession:input_type -> mycel.client.v1.CloseSessionRequest
-	11, // 27: mycel.client.v1.TransactionService.BeginTransaction:input_type -> mycel.client.v1.BeginTransactionRequest
-	13, // 28: mycel.client.v1.TransactionService.GetTransaction:input_type -> mycel.client.v1.GetTransactionRequest
-	15, // 29: mycel.client.v1.TransactionService.CommitTransaction:input_type -> mycel.client.v1.CommitTransactionRequest
-	17, // 30: mycel.client.v1.TransactionService.RollbackTransaction:input_type -> mycel.client.v1.RollbackTransactionRequest
-	19, // 31: mycel.client.v1.TransactionService.CloseTransaction:input_type -> mycel.client.v1.CloseTransactionRequest
-	4,  // 32: mycel.client.v1.SessionService.OpenSession:output_type -> mycel.client.v1.OpenSessionResponse
-	6,  // 33: mycel.client.v1.SessionService.GetSession:output_type -> mycel.client.v1.GetSessionResponse
-	8,  // 34: mycel.client.v1.SessionService.HeartbeatSession:output_type -> mycel.client.v1.HeartbeatSessionResponse
-	10, // 35: mycel.client.v1.SessionService.CloseSession:output_type -> mycel.client.v1.CloseSessionResponse
-	12, // 36: mycel.client.v1.TransactionService.BeginTransaction:output_type -> mycel.client.v1.BeginTransactionResponse
-	14, // 37: mycel.client.v1.TransactionService.GetTransaction:output_type -> mycel.client.v1.GetTransactionResponse
-	16, // 38: mycel.client.v1.TransactionService.CommitTransaction:output_type -> mycel.client.v1.CommitTransactionResponse
-	18, // 39: mycel.client.v1.TransactionService.RollbackTransaction:output_type -> mycel.client.v1.RollbackTransactionResponse
-	20, // 40: mycel.client.v1.TransactionService.CloseTransaction:output_type -> mycel.client.v1.CloseTransactionResponse
-	32, // [32:41] is the sub-list for method output_type
-	23, // [23:32] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	25, // 7: mycel.client.v1.BeginTransactionRequest.read_context:type_name -> mycel.common.v1.ReadContext
+	22, // 8: mycel.client.v1.BeginTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
+	22, // 9: mycel.client.v1.GetTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
+	23, // 10: mycel.client.v1.CommitTransactionResponse.commit:type_name -> mycel.client.v1.TransactionCommit
+	22, // 11: mycel.client.v1.RollbackTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
+	22, // 12: mycel.client.v1.CloseTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
+	0,  // 13: mycel.client.v1.GraphSession.state:type_name -> mycel.client.v1.SessionState
+	26, // 14: mycel.client.v1.GraphSession.create_time:type_name -> google.protobuf.Timestamp
+	26, // 15: mycel.client.v1.GraphSession.last_seen_time:type_name -> google.protobuf.Timestamp
+	26, // 16: mycel.client.v1.GraphSession.expire_time:type_name -> google.protobuf.Timestamp
+	1,  // 17: mycel.client.v1.GraphTransaction.mode:type_name -> mycel.client.v1.TransactionMode
+	2,  // 18: mycel.client.v1.GraphTransaction.state:type_name -> mycel.client.v1.TransactionState
+	26, // 19: mycel.client.v1.GraphTransaction.create_time:type_name -> google.protobuf.Timestamp
+	26, // 20: mycel.client.v1.GraphTransaction.last_seen_time:type_name -> google.protobuf.Timestamp
+	26, // 21: mycel.client.v1.GraphTransaction.expire_time:type_name -> google.protobuf.Timestamp
+	26, // 22: mycel.client.v1.TransactionCommit.commit_time:type_name -> google.protobuf.Timestamp
+	26, // 23: mycel.client.v1.TransactionCommit.idempotency_expire_time:type_name -> google.protobuf.Timestamp
+	3,  // 24: mycel.client.v1.SessionService.OpenSession:input_type -> mycel.client.v1.OpenSessionRequest
+	5,  // 25: mycel.client.v1.SessionService.GetSession:input_type -> mycel.client.v1.GetSessionRequest
+	7,  // 26: mycel.client.v1.SessionService.HeartbeatSession:input_type -> mycel.client.v1.HeartbeatSessionRequest
+	9,  // 27: mycel.client.v1.SessionService.CloseSession:input_type -> mycel.client.v1.CloseSessionRequest
+	11, // 28: mycel.client.v1.TransactionService.BeginTransaction:input_type -> mycel.client.v1.BeginTransactionRequest
+	13, // 29: mycel.client.v1.TransactionService.GetTransaction:input_type -> mycel.client.v1.GetTransactionRequest
+	15, // 30: mycel.client.v1.TransactionService.CommitTransaction:input_type -> mycel.client.v1.CommitTransactionRequest
+	17, // 31: mycel.client.v1.TransactionService.RollbackTransaction:input_type -> mycel.client.v1.RollbackTransactionRequest
+	19, // 32: mycel.client.v1.TransactionService.CloseTransaction:input_type -> mycel.client.v1.CloseTransactionRequest
+	4,  // 33: mycel.client.v1.SessionService.OpenSession:output_type -> mycel.client.v1.OpenSessionResponse
+	6,  // 34: mycel.client.v1.SessionService.GetSession:output_type -> mycel.client.v1.GetSessionResponse
+	8,  // 35: mycel.client.v1.SessionService.HeartbeatSession:output_type -> mycel.client.v1.HeartbeatSessionResponse
+	10, // 36: mycel.client.v1.SessionService.CloseSession:output_type -> mycel.client.v1.CloseSessionResponse
+	12, // 37: mycel.client.v1.TransactionService.BeginTransaction:output_type -> mycel.client.v1.BeginTransactionResponse
+	14, // 38: mycel.client.v1.TransactionService.GetTransaction:output_type -> mycel.client.v1.GetTransactionResponse
+	16, // 39: mycel.client.v1.TransactionService.CommitTransaction:output_type -> mycel.client.v1.CommitTransactionResponse
+	18, // 40: mycel.client.v1.TransactionService.RollbackTransaction:output_type -> mycel.client.v1.RollbackTransactionResponse
+	20, // 41: mycel.client.v1.TransactionService.CloseTransaction:output_type -> mycel.client.v1.CloseTransactionResponse
+	33, // [33:42] is the sub-list for method output_type
+	24, // [24:33] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_mycel_client_v1_session_proto_init() }
