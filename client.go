@@ -36,26 +36,34 @@ type Client struct {
 type AdminClient struct {
 	Conn *grpc.ClientConn
 
-	Auth                 commonv1.AuthServiceClient
-	Principals           adminv1.AdminPrincipalServiceClient
-	Spaces               adminv1.AdminSpaceServiceClient
-	Domains              adminv1.AdminDomainServiceClient
-	Activity             adminv1.AdminActivityServiceClient
-	LexicalMaintenance   adminv1.AdminLexicalMaintenanceServiceClient
-	Semantic             adminv1.AdminSemanticServiceClient
-	SemanticMaintenance  adminv1.AdminSemanticMaintenanceServiceClient
-	SemanticMigration    adminv1.AdminSemanticMigrationServiceClient
-	InferenceCatalog     adminv1.AdminInferenceCatalogServiceClient
-	InferenceProfiles    adminv1.AdminIntelligenceAccessProfileServiceClient
-	InferenceCredentials adminv1.AdminIntelligenceAccessCredentialServiceClient
-	InferenceGrants      adminv1.AdminIntelligenceAccessGrantServiceClient
-	InferencePolicies    adminv1.AdminIntelligenceAccessPolicyServiceClient
-	InferenceUsage       adminv1.AdminIntelligenceAccessUsageServiceClient
-	Backup               adminv1.AdminBackupServiceClient
-	Usage                adminv1.AdminUsageAccountingServiceClient
-	UsageAdmission       adminv1.AdminUsageAdmissionServiceClient
-	Schema               adminv1.AdminSchemaServiceClient
-	Automation           adminv1.AdminAutomationServiceClient
+	Auth                   commonv1.AuthServiceClient
+	Principals             adminv1.AdminPrincipalServiceClient
+	Spaces                 adminv1.AdminSpaceServiceClient
+	Domains                adminv1.AdminDomainServiceClient
+	Activity               adminv1.AdminActivityServiceClient
+	LexicalMaintenance     adminv1.AdminLexicalMaintenanceServiceClient
+	Semantic               adminv1.AdminSemanticServiceClient
+	SemanticMaintenance    adminv1.AdminSemanticMaintenanceServiceClient
+	SemanticMigration      adminv1.AdminSemanticMigrationServiceClient
+	EmbeddingTypes         adminv1.AdminEmbeddingTypeServiceClient
+	EmbeddingDefinitions   adminv1.AdminEmbeddingDefinitionServiceClient
+	Analyzers              adminv1.AdminAnalyzerServiceClient
+	InferenceCatalog       adminv1.AdminInferenceCatalogServiceClient
+	ManagedProfiles        adminv1.AdminInferenceProfileServiceClient
+	ManagedCredentials     adminv1.AdminInferenceCredentialServiceClient
+	InferenceAuthorization adminv1.AdminInferenceAuthorizationServiceClient
+	InferenceBudgets       adminv1.AdminInferenceBudgetServiceClient
+	InferenceAttempts      adminv1.AdminInferenceAttemptServiceClient
+	InferenceProfiles      adminv1.AdminIntelligenceAccessProfileServiceClient
+	InferenceCredentials   adminv1.AdminIntelligenceAccessCredentialServiceClient
+	InferenceGrants        adminv1.AdminIntelligenceAccessGrantServiceClient
+	InferencePolicies      adminv1.AdminIntelligenceAccessPolicyServiceClient
+	InferenceUsage         adminv1.AdminIntelligenceAccessUsageServiceClient
+	Backup                 adminv1.AdminBackupServiceClient
+	Usage                  adminv1.AdminUsageAccountingServiceClient
+	UsageAdmission         adminv1.AdminUsageAdmissionServiceClient
+	Schema                 adminv1.AdminSchemaServiceClient
+	Automation             adminv1.AdminAutomationServiceClient
 
 	tokens *tokenSource
 	cfg    Config
@@ -110,7 +118,15 @@ func DialAdmin(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Admin
 	c.Semantic = adminv1.NewAdminSemanticServiceClient(conn)
 	c.SemanticMaintenance = adminv1.NewAdminSemanticMaintenanceServiceClient(conn)
 	c.SemanticMigration = adminv1.NewAdminSemanticMigrationServiceClient(conn)
+	c.EmbeddingTypes = adminv1.NewAdminEmbeddingTypeServiceClient(conn)
+	c.EmbeddingDefinitions = adminv1.NewAdminEmbeddingDefinitionServiceClient(conn)
+	c.Analyzers = adminv1.NewAdminAnalyzerServiceClient(conn)
 	c.InferenceCatalog = adminv1.NewAdminInferenceCatalogServiceClient(conn)
+	c.ManagedProfiles = adminv1.NewAdminInferenceProfileServiceClient(conn)
+	c.ManagedCredentials = adminv1.NewAdminInferenceCredentialServiceClient(conn)
+	c.InferenceAuthorization = adminv1.NewAdminInferenceAuthorizationServiceClient(conn)
+	c.InferenceBudgets = adminv1.NewAdminInferenceBudgetServiceClient(conn)
+	c.InferenceAttempts = adminv1.NewAdminInferenceAttemptServiceClient(conn)
 	c.InferenceProfiles = adminv1.NewAdminIntelligenceAccessProfileServiceClient(conn)
 	c.InferenceCredentials = adminv1.NewAdminIntelligenceAccessCredentialServiceClient(conn)
 	c.InferenceGrants = adminv1.NewAdminIntelligenceAccessGrantServiceClient(conn)
