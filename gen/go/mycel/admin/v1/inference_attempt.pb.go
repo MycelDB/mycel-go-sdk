@@ -61,6 +61,8 @@ type InferenceAttempt struct {
 	ProviderStartTime         *timestamppb.Timestamp     `protobuf:"bytes,32,opt,name=provider_start_time,json=providerStartTime,proto3" json:"provider_start_time,omitempty"`
 	CompletedTime             *timestamppb.Timestamp     `protobuf:"bytes,33,opt,name=completed_time,json=completedTime,proto3" json:"completed_time,omitempty"`
 	UpdateTime                *timestamppb.Timestamp     `protobuf:"bytes,34,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	PriceDefinitionVersionId  string                     `protobuf:"bytes,35,opt,name=price_definition_version_id,json=priceDefinitionVersionId,proto3" json:"price_definition_version_id,omitempty"`
+	ReservedCostMicros        int64                      `protobuf:"varint,36,opt,name=reserved_cost_micros,json=reservedCostMicros,proto3" json:"reserved_cost_micros,omitempty"`
 	unknownFields             protoimpl.UnknownFields
 	sizeCache                 protoimpl.SizeCache
 }
@@ -331,6 +333,20 @@ func (x *InferenceAttempt) GetUpdateTime() *timestamppb.Timestamp {
 		return x.UpdateTime
 	}
 	return nil
+}
+
+func (x *InferenceAttempt) GetPriceDefinitionVersionId() string {
+	if x != nil {
+		return x.PriceDefinitionVersionId
+	}
+	return ""
+}
+
+func (x *InferenceAttempt) GetReservedCostMicros() int64 {
+	if x != nil {
+		return x.ReservedCostMicros
+	}
+	return 0
 }
 
 type InferenceAttemptWatchCursor struct {
@@ -757,7 +773,7 @@ var File_mycel_admin_v1_inference_attempt_proto protoreflect.FileDescriptor
 
 const file_mycel_admin_v1_inference_attempt_proto_rawDesc = "" +
 	"\n" +
-	"&mycel/admin/v1/inference_attempt.proto\x12\x0emycel.admin.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1dmycel/common/v1/catalog.proto\x1a\x1fmycel/common/v1/inference.proto\x1a'mycel/common/v1/inference_control.proto\"\x89\x0f\n" +
+	"&mycel/admin/v1/inference_attempt.proto\x12\x0emycel.admin.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1dmycel/common/v1/catalog.proto\x1a\x1fmycel/common/v1/inference.proto\x1a'mycel/common/v1/inference_control.proto\"\xfa\x0f\n" +
 	"\x10InferenceAttempt\x120\n" +
 	"\x14inference_attempt_id\x18\x01 \x01(\tR\x12inferenceAttemptId\x12\x1d\n" +
 	"\n" +
@@ -797,7 +813,9 @@ const file_mycel_admin_v1_inference_attempt_proto_rawDesc = "" +
 	"\x13provider_start_time\x18  \x01(\v2\x1a.google.protobuf.TimestampR\x11providerStartTime\x12A\n" +
 	"\x0ecompleted_time\x18! \x01(\v2\x1a.google.protobuf.TimestampR\rcompletedTime\x12;\n" +
 	"\vupdate_time\x18\" \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\x1aD\n" +
+	"updateTime\x12=\n" +
+	"\x1bprice_definition_version_id\x18# \x01(\tR\x18priceDefinitionVersionId\x120\n" +
+	"\x14reserved_cost_micros\x18$ \x01(\x03R\x12reservedCostMicros\x1aD\n" +
 	"\x16SanitizedEvidenceEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x8c\x01\n" +

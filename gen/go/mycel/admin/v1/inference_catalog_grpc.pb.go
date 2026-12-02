@@ -30,6 +30,9 @@ const (
 	AdminInferenceCatalogService_CreateInferenceCapability_FullMethodName         = "/mycel.admin.v1.AdminInferenceCatalogService/CreateInferenceCapability"
 	AdminInferenceCatalogService_GetInferenceCapability_FullMethodName            = "/mycel.admin.v1.AdminInferenceCatalogService/GetInferenceCapability"
 	AdminInferenceCatalogService_ListInferenceCapabilities_FullMethodName         = "/mycel.admin.v1.AdminInferenceCatalogService/ListInferenceCapabilities"
+	AdminInferenceCatalogService_CreateInferencePriceDefinition_FullMethodName    = "/mycel.admin.v1.AdminInferenceCatalogService/CreateInferencePriceDefinition"
+	AdminInferenceCatalogService_GetInferencePriceDefinition_FullMethodName       = "/mycel.admin.v1.AdminInferenceCatalogService/GetInferencePriceDefinition"
+	AdminInferenceCatalogService_ListInferencePriceDefinitions_FullMethodName     = "/mycel.admin.v1.AdminInferenceCatalogService/ListInferencePriceDefinitions"
 	AdminInferenceCatalogService_CreateInferenceCatalogVersion_FullMethodName     = "/mycel.admin.v1.AdminInferenceCatalogService/CreateInferenceCatalogVersion"
 	AdminInferenceCatalogService_GetInferenceCatalogVersion_FullMethodName        = "/mycel.admin.v1.AdminInferenceCatalogService/GetInferenceCatalogVersion"
 	AdminInferenceCatalogService_ListInferenceCatalogVersions_FullMethodName      = "/mycel.admin.v1.AdminInferenceCatalogService/ListInferenceCatalogVersions"
@@ -66,6 +69,9 @@ type AdminInferenceCatalogServiceClient interface {
 	CreateInferenceCapability(ctx context.Context, in *CreateInferenceCapabilityRequest, opts ...grpc.CallOption) (*CreateInferenceCapabilityResponse, error)
 	GetInferenceCapability(ctx context.Context, in *GetInferenceCapabilityRequest, opts ...grpc.CallOption) (*GetInferenceCapabilityResponse, error)
 	ListInferenceCapabilities(ctx context.Context, in *ListInferenceCapabilitiesRequest, opts ...grpc.CallOption) (*ListInferenceCapabilitiesResponse, error)
+	CreateInferencePriceDefinition(ctx context.Context, in *CreateInferencePriceDefinitionRequest, opts ...grpc.CallOption) (*CreateInferencePriceDefinitionResponse, error)
+	GetInferencePriceDefinition(ctx context.Context, in *GetInferencePriceDefinitionRequest, opts ...grpc.CallOption) (*GetInferencePriceDefinitionResponse, error)
+	ListInferencePriceDefinitions(ctx context.Context, in *ListInferencePriceDefinitionsRequest, opts ...grpc.CallOption) (*ListInferencePriceDefinitionsResponse, error)
 	CreateInferenceCatalogVersion(ctx context.Context, in *CreateInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*CreateInferenceCatalogVersionResponse, error)
 	GetInferenceCatalogVersion(ctx context.Context, in *GetInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*GetInferenceCatalogVersionResponse, error)
 	ListInferenceCatalogVersions(ctx context.Context, in *ListInferenceCatalogVersionsRequest, opts ...grpc.CallOption) (*ListInferenceCatalogVersionsResponse, error)
@@ -178,6 +184,36 @@ func (c *adminInferenceCatalogServiceClient) ListInferenceCapabilities(ctx conte
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListInferenceCapabilitiesResponse)
 	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_ListInferenceCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) CreateInferencePriceDefinition(ctx context.Context, in *CreateInferencePriceDefinitionRequest, opts ...grpc.CallOption) (*CreateInferencePriceDefinitionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateInferencePriceDefinitionResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_CreateInferencePriceDefinition_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) GetInferencePriceDefinition(ctx context.Context, in *GetInferencePriceDefinitionRequest, opts ...grpc.CallOption) (*GetInferencePriceDefinitionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInferencePriceDefinitionResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_GetInferencePriceDefinition_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) ListInferencePriceDefinitions(ctx context.Context, in *ListInferencePriceDefinitionsRequest, opts ...grpc.CallOption) (*ListInferencePriceDefinitionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListInferencePriceDefinitionsResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_ListInferencePriceDefinitions_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -380,6 +416,9 @@ type AdminInferenceCatalogServiceServer interface {
 	CreateInferenceCapability(context.Context, *CreateInferenceCapabilityRequest) (*CreateInferenceCapabilityResponse, error)
 	GetInferenceCapability(context.Context, *GetInferenceCapabilityRequest) (*GetInferenceCapabilityResponse, error)
 	ListInferenceCapabilities(context.Context, *ListInferenceCapabilitiesRequest) (*ListInferenceCapabilitiesResponse, error)
+	CreateInferencePriceDefinition(context.Context, *CreateInferencePriceDefinitionRequest) (*CreateInferencePriceDefinitionResponse, error)
+	GetInferencePriceDefinition(context.Context, *GetInferencePriceDefinitionRequest) (*GetInferencePriceDefinitionResponse, error)
+	ListInferencePriceDefinitions(context.Context, *ListInferencePriceDefinitionsRequest) (*ListInferencePriceDefinitionsResponse, error)
 	CreateInferenceCatalogVersion(context.Context, *CreateInferenceCatalogVersionRequest) (*CreateInferenceCatalogVersionResponse, error)
 	GetInferenceCatalogVersion(context.Context, *GetInferenceCatalogVersionRequest) (*GetInferenceCatalogVersionResponse, error)
 	ListInferenceCatalogVersions(context.Context, *ListInferenceCatalogVersionsRequest) (*ListInferenceCatalogVersionsResponse, error)
@@ -434,6 +473,15 @@ func (UnimplementedAdminInferenceCatalogServiceServer) GetInferenceCapability(co
 }
 func (UnimplementedAdminInferenceCatalogServiceServer) ListInferenceCapabilities(context.Context, *ListInferenceCapabilitiesRequest) (*ListInferenceCapabilitiesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListInferenceCapabilities not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) CreateInferencePriceDefinition(context.Context, *CreateInferencePriceDefinitionRequest) (*CreateInferencePriceDefinitionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateInferencePriceDefinition not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) GetInferencePriceDefinition(context.Context, *GetInferencePriceDefinitionRequest) (*GetInferencePriceDefinitionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInferencePriceDefinition not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) ListInferencePriceDefinitions(context.Context, *ListInferencePriceDefinitionsRequest) (*ListInferencePriceDefinitionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListInferencePriceDefinitions not implemented")
 }
 func (UnimplementedAdminInferenceCatalogServiceServer) CreateInferenceCatalogVersion(context.Context, *CreateInferenceCatalogVersionRequest) (*CreateInferenceCatalogVersionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateInferenceCatalogVersion not implemented")
@@ -669,6 +717,60 @@ func _AdminInferenceCatalogService_ListInferenceCapabilities_Handler(srv interfa
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AdminInferenceCatalogServiceServer).ListInferenceCapabilities(ctx, req.(*ListInferenceCapabilitiesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_CreateInferencePriceDefinition_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateInferencePriceDefinitionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferencePriceDefinition(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_CreateInferencePriceDefinition_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferencePriceDefinition(ctx, req.(*CreateInferencePriceDefinitionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_GetInferencePriceDefinition_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInferencePriceDefinitionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferencePriceDefinition(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_GetInferencePriceDefinition_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferencePriceDefinition(ctx, req.(*GetInferencePriceDefinitionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_ListInferencePriceDefinitions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListInferencePriceDefinitionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferencePriceDefinitions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_ListInferencePriceDefinitions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferencePriceDefinitions(ctx, req.(*ListInferencePriceDefinitionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1039,6 +1141,18 @@ var AdminInferenceCatalogService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListInferenceCapabilities",
 			Handler:    _AdminInferenceCatalogService_ListInferenceCapabilities_Handler,
+		},
+		{
+			MethodName: "CreateInferencePriceDefinition",
+			Handler:    _AdminInferenceCatalogService_CreateInferencePriceDefinition_Handler,
+		},
+		{
+			MethodName: "GetInferencePriceDefinition",
+			Handler:    _AdminInferenceCatalogService_GetInferencePriceDefinition_Handler,
+		},
+		{
+			MethodName: "ListInferencePriceDefinitions",
+			Handler:    _AdminInferenceCatalogService_ListInferencePriceDefinitions_Handler,
 		},
 		{
 			MethodName: "CreateInferenceCatalogVersion",

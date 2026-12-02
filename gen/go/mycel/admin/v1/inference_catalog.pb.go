@@ -28,10 +28,11 @@ const (
 type InferenceCatalogResourceKind int32
 
 const (
-	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_UNSPECIFIED InferenceCatalogResourceKind = 0
-	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_ENDPOINT    InferenceCatalogResourceKind = 1
-	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_MODEL       InferenceCatalogResourceKind = 2
-	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_CAPABILITY  InferenceCatalogResourceKind = 3
+	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_UNSPECIFIED      InferenceCatalogResourceKind = 0
+	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_ENDPOINT         InferenceCatalogResourceKind = 1
+	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_MODEL            InferenceCatalogResourceKind = 2
+	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_CAPABILITY       InferenceCatalogResourceKind = 3
+	InferenceCatalogResourceKind_INFERENCE_CATALOG_RESOURCE_KIND_PRICE_DEFINITION InferenceCatalogResourceKind = 4
 )
 
 // Enum value maps for InferenceCatalogResourceKind.
@@ -41,12 +42,14 @@ var (
 		1: "INFERENCE_CATALOG_RESOURCE_KIND_ENDPOINT",
 		2: "INFERENCE_CATALOG_RESOURCE_KIND_MODEL",
 		3: "INFERENCE_CATALOG_RESOURCE_KIND_CAPABILITY",
+		4: "INFERENCE_CATALOG_RESOURCE_KIND_PRICE_DEFINITION",
 	}
 	InferenceCatalogResourceKind_value = map[string]int32{
-		"INFERENCE_CATALOG_RESOURCE_KIND_UNSPECIFIED": 0,
-		"INFERENCE_CATALOG_RESOURCE_KIND_ENDPOINT":    1,
-		"INFERENCE_CATALOG_RESOURCE_KIND_MODEL":       2,
-		"INFERENCE_CATALOG_RESOURCE_KIND_CAPABILITY":  3,
+		"INFERENCE_CATALOG_RESOURCE_KIND_UNSPECIFIED":      0,
+		"INFERENCE_CATALOG_RESOURCE_KIND_ENDPOINT":         1,
+		"INFERENCE_CATALOG_RESOURCE_KIND_MODEL":            2,
+		"INFERENCE_CATALOG_RESOURCE_KIND_CAPABILITY":       3,
+		"INFERENCE_CATALOG_RESOURCE_KIND_PRICE_DEFINITION": 4,
 	}
 )
 
@@ -425,6 +428,125 @@ func (x *InferenceCapability) GetUpdateTime() *timestamppb.Timestamp {
 	return nil
 }
 
+// InferencePriceDefinition is a stable logical pricing identity. Immutable
+// versions bind exact capability versions so route failover cannot silently
+// apply pricing from another provider contract.
+type InferencePriceDefinition struct {
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	InferencePriceDefinitionId string                 `protobuf:"bytes,1,opt,name=inference_price_definition_id,json=inferencePriceDefinitionId,proto3" json:"inference_price_definition_id,omitempty"`
+	Scope                      *v1.ResourceScope      `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	Key                        string                 `protobuf:"bytes,3,opt,name=key,proto3" json:"key,omitempty"`
+	DisplayName                string                 `protobuf:"bytes,4,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	Description                string                 `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
+	ActiveVersionId            string                 `protobuf:"bytes,6,opt,name=active_version_id,json=activeVersionId,proto3" json:"active_version_id,omitempty"`
+	Etag                       []byte                 `protobuf:"bytes,7,opt,name=etag,proto3" json:"etag,omitempty"`
+	Labels                     map[string]string      `protobuf:"bytes,8,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	CreateTime                 *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	UpdateTime                 *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *InferencePriceDefinition) Reset() {
+	*x = InferencePriceDefinition{}
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InferencePriceDefinition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InferencePriceDefinition) ProtoMessage() {}
+
+func (x *InferencePriceDefinition) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InferencePriceDefinition.ProtoReflect.Descriptor instead.
+func (*InferencePriceDefinition) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *InferencePriceDefinition) GetInferencePriceDefinitionId() string {
+	if x != nil {
+		return x.InferencePriceDefinitionId
+	}
+	return ""
+}
+
+func (x *InferencePriceDefinition) GetScope() *v1.ResourceScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *InferencePriceDefinition) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *InferencePriceDefinition) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *InferencePriceDefinition) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *InferencePriceDefinition) GetActiveVersionId() string {
+	if x != nil {
+		return x.ActiveVersionId
+	}
+	return ""
+}
+
+func (x *InferencePriceDefinition) GetEtag() []byte {
+	if x != nil {
+		return x.Etag
+	}
+	return nil
+}
+
+func (x *InferencePriceDefinition) GetLabels() map[string]string {
+	if x != nil {
+		return x.Labels
+	}
+	return nil
+}
+
+func (x *InferencePriceDefinition) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *InferencePriceDefinition) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
 type InferenceEndpointVersion struct {
 	state                protoimpl.MessageState           `protogen:"open.v1"`
 	ConnectorType        string                           `protobuf:"bytes,1,opt,name=connector_type,json=connectorType,proto3" json:"connector_type,omitempty"`
@@ -440,7 +562,7 @@ type InferenceEndpointVersion struct {
 
 func (x *InferenceEndpointVersion) Reset() {
 	*x = InferenceEndpointVersion{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[3]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -452,7 +574,7 @@ func (x *InferenceEndpointVersion) String() string {
 func (*InferenceEndpointVersion) ProtoMessage() {}
 
 func (x *InferenceEndpointVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[3]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -465,7 +587,7 @@ func (x *InferenceEndpointVersion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InferenceEndpointVersion.ProtoReflect.Descriptor instead.
 func (*InferenceEndpointVersion) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{3}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *InferenceEndpointVersion) GetConnectorType() string {
@@ -535,7 +657,7 @@ type InferenceModelVersion struct {
 
 func (x *InferenceModelVersion) Reset() {
 	*x = InferenceModelVersion{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[4]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -547,7 +669,7 @@ func (x *InferenceModelVersion) String() string {
 func (*InferenceModelVersion) ProtoMessage() {}
 
 func (x *InferenceModelVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[4]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -560,7 +682,7 @@ func (x *InferenceModelVersion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InferenceModelVersion.ProtoReflect.Descriptor instead.
 func (*InferenceModelVersion) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{4}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *InferenceModelVersion) GetKind() v1.InferenceModelKind {
@@ -652,7 +774,7 @@ type InferenceCapabilityVersion struct {
 
 func (x *InferenceCapabilityVersion) Reset() {
 	*x = InferenceCapabilityVersion{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[5]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -664,7 +786,7 @@ func (x *InferenceCapabilityVersion) String() string {
 func (*InferenceCapabilityVersion) ProtoMessage() {}
 
 func (x *InferenceCapabilityVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[5]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -677,7 +799,7 @@ func (x *InferenceCapabilityVersion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InferenceCapabilityVersion.ProtoReflect.Descriptor instead.
 func (*InferenceCapabilityVersion) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{5}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *InferenceCapabilityVersion) GetEndpointVersionId() string {
@@ -757,6 +879,92 @@ func (x *InferenceCapabilityVersion) GetDefaultParameters() map[string]*v1.Param
 	return nil
 }
 
+// Costs are denominated in integer currency micros. Token rates are per one
+// million tokens and are rounded upward during authoritative accounting.
+type InferencePriceDefinitionVersion struct {
+	state                        protoimpl.MessageState `protogen:"open.v1"`
+	Currency                     string                 `protobuf:"bytes,1,opt,name=currency,proto3" json:"currency,omitempty"`
+	CapabilityVersionIds         []string               `protobuf:"bytes,2,rep,name=capability_version_ids,json=capabilityVersionIds,proto3" json:"capability_version_ids,omitempty"`
+	FixedRequestMicros           int64                  `protobuf:"varint,3,opt,name=fixed_request_micros,json=fixedRequestMicros,proto3" json:"fixed_request_micros,omitempty"`
+	BatchItemMicros              int64                  `protobuf:"varint,4,opt,name=batch_item_micros,json=batchItemMicros,proto3" json:"batch_item_micros,omitempty"`
+	InputMicrosPerMillionTokens  int64                  `protobuf:"varint,5,opt,name=input_micros_per_million_tokens,json=inputMicrosPerMillionTokens,proto3" json:"input_micros_per_million_tokens,omitempty"`
+	OutputMicrosPerMillionTokens int64                  `protobuf:"varint,6,opt,name=output_micros_per_million_tokens,json=outputMicrosPerMillionTokens,proto3" json:"output_micros_per_million_tokens,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *InferencePriceDefinitionVersion) Reset() {
+	*x = InferencePriceDefinitionVersion{}
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InferencePriceDefinitionVersion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InferencePriceDefinitionVersion) ProtoMessage() {}
+
+func (x *InferencePriceDefinitionVersion) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InferencePriceDefinitionVersion.ProtoReflect.Descriptor instead.
+func (*InferencePriceDefinitionVersion) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *InferencePriceDefinitionVersion) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *InferencePriceDefinitionVersion) GetCapabilityVersionIds() []string {
+	if x != nil {
+		return x.CapabilityVersionIds
+	}
+	return nil
+}
+
+func (x *InferencePriceDefinitionVersion) GetFixedRequestMicros() int64 {
+	if x != nil {
+		return x.FixedRequestMicros
+	}
+	return 0
+}
+
+func (x *InferencePriceDefinitionVersion) GetBatchItemMicros() int64 {
+	if x != nil {
+		return x.BatchItemMicros
+	}
+	return 0
+}
+
+func (x *InferencePriceDefinitionVersion) GetInputMicrosPerMillionTokens() int64 {
+	if x != nil {
+		return x.InputMicrosPerMillionTokens
+	}
+	return 0
+}
+
+func (x *InferencePriceDefinitionVersion) GetOutputMicrosPerMillionTokens() int64 {
+	if x != nil {
+		return x.OutputMicrosPerMillionTokens
+	}
+	return 0
+}
+
 type InferenceCatalogVersion struct {
 	state                     protoimpl.MessageState       `protogen:"open.v1"`
 	InferenceCatalogVersionId string                       `protobuf:"bytes,1,opt,name=inference_catalog_version_id,json=inferenceCatalogVersionId,proto3" json:"inference_catalog_version_id,omitempty"`
@@ -769,6 +977,7 @@ type InferenceCatalogVersion struct {
 	//	*InferenceCatalogVersion_Endpoint
 	//	*InferenceCatalogVersion_Model
 	//	*InferenceCatalogVersion_Capability
+	//	*InferenceCatalogVersion_PriceDefinition
 	Contract              isInferenceCatalogVersion_Contract `protobuf_oneof:"contract"`
 	ResolvedDependencies  []*v1.ResolvedDependency           `protobuf:"bytes,9,rep,name=resolved_dependencies,json=resolvedDependencies,proto3" json:"resolved_dependencies,omitempty"`
 	StructuralFingerprint []byte                             `protobuf:"bytes,10,opt,name=structural_fingerprint,json=structuralFingerprint,proto3" json:"structural_fingerprint,omitempty"`
@@ -784,7 +993,7 @@ type InferenceCatalogVersion struct {
 
 func (x *InferenceCatalogVersion) Reset() {
 	*x = InferenceCatalogVersion{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[6]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -796,7 +1005,7 @@ func (x *InferenceCatalogVersion) String() string {
 func (*InferenceCatalogVersion) ProtoMessage() {}
 
 func (x *InferenceCatalogVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[6]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -809,7 +1018,7 @@ func (x *InferenceCatalogVersion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InferenceCatalogVersion.ProtoReflect.Descriptor instead.
 func (*InferenceCatalogVersion) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{6}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *InferenceCatalogVersion) GetInferenceCatalogVersionId() string {
@@ -876,6 +1085,15 @@ func (x *InferenceCatalogVersion) GetCapability() *InferenceCapabilityVersion {
 	if x != nil {
 		if x, ok := x.Contract.(*InferenceCatalogVersion_Capability); ok {
 			return x.Capability
+		}
+	}
+	return nil
+}
+
+func (x *InferenceCatalogVersion) GetPriceDefinition() *InferencePriceDefinitionVersion {
+	if x != nil {
+		if x, ok := x.Contract.(*InferenceCatalogVersion_PriceDefinition); ok {
+			return x.PriceDefinition
 		}
 	}
 	return nil
@@ -953,11 +1171,17 @@ type InferenceCatalogVersion_Capability struct {
 	Capability *InferenceCapabilityVersion `protobuf:"bytes,8,opt,name=capability,proto3,oneof"`
 }
 
+type InferenceCatalogVersion_PriceDefinition struct {
+	PriceDefinition *InferencePriceDefinitionVersion `protobuf:"bytes,17,opt,name=price_definition,json=priceDefinition,proto3,oneof"`
+}
+
 func (*InferenceCatalogVersion_Endpoint) isInferenceCatalogVersion_Contract() {}
 
 func (*InferenceCatalogVersion_Model) isInferenceCatalogVersion_Contract() {}
 
 func (*InferenceCatalogVersion_Capability) isInferenceCatalogVersion_Contract() {}
+
+func (*InferenceCatalogVersion_PriceDefinition) isInferenceCatalogVersion_Contract() {}
 
 type CreateInferenceEndpointRequest struct {
 	state               protoimpl.MessageState    `protogen:"open.v1"`
@@ -975,7 +1199,7 @@ type CreateInferenceEndpointRequest struct {
 
 func (x *CreateInferenceEndpointRequest) Reset() {
 	*x = CreateInferenceEndpointRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[7]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -987,7 +1211,7 @@ func (x *CreateInferenceEndpointRequest) String() string {
 func (*CreateInferenceEndpointRequest) ProtoMessage() {}
 
 func (x *CreateInferenceEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[7]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1000,7 +1224,7 @@ func (x *CreateInferenceEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInferenceEndpointRequest.ProtoReflect.Descriptor instead.
 func (*CreateInferenceEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{7}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CreateInferenceEndpointRequest) GetScope() *v1.ResourceScope {
@@ -1069,7 +1293,7 @@ type CreateInferenceEndpointResponse struct {
 
 func (x *CreateInferenceEndpointResponse) Reset() {
 	*x = CreateInferenceEndpointResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[8]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1081,7 +1305,7 @@ func (x *CreateInferenceEndpointResponse) String() string {
 func (*CreateInferenceEndpointResponse) ProtoMessage() {}
 
 func (x *CreateInferenceEndpointResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[8]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1094,7 +1318,7 @@ func (x *CreateInferenceEndpointResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInferenceEndpointResponse.ProtoReflect.Descriptor instead.
 func (*CreateInferenceEndpointResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{8}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *CreateInferenceEndpointResponse) GetInferenceEndpoint() *InferenceEndpoint {
@@ -1121,7 +1345,7 @@ type GetInferenceEndpointRequest struct {
 
 func (x *GetInferenceEndpointRequest) Reset() {
 	*x = GetInferenceEndpointRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[9]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1133,7 +1357,7 @@ func (x *GetInferenceEndpointRequest) String() string {
 func (*GetInferenceEndpointRequest) ProtoMessage() {}
 
 func (x *GetInferenceEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[9]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1146,7 +1370,7 @@ func (x *GetInferenceEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInferenceEndpointRequest.ProtoReflect.Descriptor instead.
 func (*GetInferenceEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{9}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetInferenceEndpointRequest) GetScope() *v1.ResourceScope {
@@ -1173,7 +1397,7 @@ type GetInferenceEndpointResponse struct {
 
 func (x *GetInferenceEndpointResponse) Reset() {
 	*x = GetInferenceEndpointResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[10]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1185,7 +1409,7 @@ func (x *GetInferenceEndpointResponse) String() string {
 func (*GetInferenceEndpointResponse) ProtoMessage() {}
 
 func (x *GetInferenceEndpointResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[10]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1198,7 +1422,7 @@ func (x *GetInferenceEndpointResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInferenceEndpointResponse.ProtoReflect.Descriptor instead.
 func (*GetInferenceEndpointResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{10}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetInferenceEndpointResponse) GetInferenceEndpoint() *InferenceEndpoint {
@@ -1226,7 +1450,7 @@ type ListInferenceEndpointsRequest struct {
 
 func (x *ListInferenceEndpointsRequest) Reset() {
 	*x = ListInferenceEndpointsRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[11]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1238,7 +1462,7 @@ func (x *ListInferenceEndpointsRequest) String() string {
 func (*ListInferenceEndpointsRequest) ProtoMessage() {}
 
 func (x *ListInferenceEndpointsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[11]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1251,7 +1475,7 @@ func (x *ListInferenceEndpointsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInferenceEndpointsRequest.ProtoReflect.Descriptor instead.
 func (*ListInferenceEndpointsRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{11}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ListInferenceEndpointsRequest) GetScope() *v1.ResourceScope {
@@ -1285,7 +1509,7 @@ type ListInferenceEndpointsResponse struct {
 
 func (x *ListInferenceEndpointsResponse) Reset() {
 	*x = ListInferenceEndpointsResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[12]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1297,7 +1521,7 @@ func (x *ListInferenceEndpointsResponse) String() string {
 func (*ListInferenceEndpointsResponse) ProtoMessage() {}
 
 func (x *ListInferenceEndpointsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[12]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1310,7 +1534,7 @@ func (x *ListInferenceEndpointsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInferenceEndpointsResponse.ProtoReflect.Descriptor instead.
 func (*ListInferenceEndpointsResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{12}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListInferenceEndpointsResponse) GetInferenceEndpoints() []*InferenceEndpoint {
@@ -1343,7 +1567,7 @@ type CreateInferenceModelRequest struct {
 
 func (x *CreateInferenceModelRequest) Reset() {
 	*x = CreateInferenceModelRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[13]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1355,7 +1579,7 @@ func (x *CreateInferenceModelRequest) String() string {
 func (*CreateInferenceModelRequest) ProtoMessage() {}
 
 func (x *CreateInferenceModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[13]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1368,7 +1592,7 @@ func (x *CreateInferenceModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInferenceModelRequest.ProtoReflect.Descriptor instead.
 func (*CreateInferenceModelRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{13}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CreateInferenceModelRequest) GetScope() *v1.ResourceScope {
@@ -1437,7 +1661,7 @@ type CreateInferenceModelResponse struct {
 
 func (x *CreateInferenceModelResponse) Reset() {
 	*x = CreateInferenceModelResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[14]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1449,7 +1673,7 @@ func (x *CreateInferenceModelResponse) String() string {
 func (*CreateInferenceModelResponse) ProtoMessage() {}
 
 func (x *CreateInferenceModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[14]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1462,7 +1686,7 @@ func (x *CreateInferenceModelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInferenceModelResponse.ProtoReflect.Descriptor instead.
 func (*CreateInferenceModelResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{14}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CreateInferenceModelResponse) GetInferenceModel() *InferenceCatalogModel {
@@ -1489,7 +1713,7 @@ type GetInferenceModelRequest struct {
 
 func (x *GetInferenceModelRequest) Reset() {
 	*x = GetInferenceModelRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[15]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1501,7 +1725,7 @@ func (x *GetInferenceModelRequest) String() string {
 func (*GetInferenceModelRequest) ProtoMessage() {}
 
 func (x *GetInferenceModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[15]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1514,7 +1738,7 @@ func (x *GetInferenceModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInferenceModelRequest.ProtoReflect.Descriptor instead.
 func (*GetInferenceModelRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{15}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetInferenceModelRequest) GetScope() *v1.ResourceScope {
@@ -1541,7 +1765,7 @@ type GetInferenceModelResponse struct {
 
 func (x *GetInferenceModelResponse) Reset() {
 	*x = GetInferenceModelResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[16]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1553,7 +1777,7 @@ func (x *GetInferenceModelResponse) String() string {
 func (*GetInferenceModelResponse) ProtoMessage() {}
 
 func (x *GetInferenceModelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[16]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1566,7 +1790,7 @@ func (x *GetInferenceModelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInferenceModelResponse.ProtoReflect.Descriptor instead.
 func (*GetInferenceModelResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{16}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetInferenceModelResponse) GetInferenceModel() *InferenceCatalogModel {
@@ -1595,7 +1819,7 @@ type ListInferenceModelsRequest struct {
 
 func (x *ListInferenceModelsRequest) Reset() {
 	*x = ListInferenceModelsRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[17]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1607,7 +1831,7 @@ func (x *ListInferenceModelsRequest) String() string {
 func (*ListInferenceModelsRequest) ProtoMessage() {}
 
 func (x *ListInferenceModelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[17]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1620,7 +1844,7 @@ func (x *ListInferenceModelsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInferenceModelsRequest.ProtoReflect.Descriptor instead.
 func (*ListInferenceModelsRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{17}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListInferenceModelsRequest) GetScope() *v1.ResourceScope {
@@ -1661,7 +1885,7 @@ type ListInferenceModelsResponse struct {
 
 func (x *ListInferenceModelsResponse) Reset() {
 	*x = ListInferenceModelsResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[18]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1673,7 +1897,7 @@ func (x *ListInferenceModelsResponse) String() string {
 func (*ListInferenceModelsResponse) ProtoMessage() {}
 
 func (x *ListInferenceModelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[18]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1686,7 +1910,7 @@ func (x *ListInferenceModelsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInferenceModelsResponse.ProtoReflect.Descriptor instead.
 func (*ListInferenceModelsResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{18}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListInferenceModelsResponse) GetInferenceModels() []*InferenceCatalogModel {
@@ -1719,7 +1943,7 @@ type CreateInferenceCapabilityRequest struct {
 
 func (x *CreateInferenceCapabilityRequest) Reset() {
 	*x = CreateInferenceCapabilityRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[19]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1731,7 +1955,7 @@ func (x *CreateInferenceCapabilityRequest) String() string {
 func (*CreateInferenceCapabilityRequest) ProtoMessage() {}
 
 func (x *CreateInferenceCapabilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[19]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1744,7 +1968,7 @@ func (x *CreateInferenceCapabilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInferenceCapabilityRequest.ProtoReflect.Descriptor instead.
 func (*CreateInferenceCapabilityRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{19}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CreateInferenceCapabilityRequest) GetScope() *v1.ResourceScope {
@@ -1813,7 +2037,7 @@ type CreateInferenceCapabilityResponse struct {
 
 func (x *CreateInferenceCapabilityResponse) Reset() {
 	*x = CreateInferenceCapabilityResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[20]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1825,7 +2049,7 @@ func (x *CreateInferenceCapabilityResponse) String() string {
 func (*CreateInferenceCapabilityResponse) ProtoMessage() {}
 
 func (x *CreateInferenceCapabilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[20]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1838,7 +2062,7 @@ func (x *CreateInferenceCapabilityResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreateInferenceCapabilityResponse.ProtoReflect.Descriptor instead.
 func (*CreateInferenceCapabilityResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{20}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *CreateInferenceCapabilityResponse) GetInferenceCapability() *InferenceCapability {
@@ -1865,7 +2089,7 @@ type GetInferenceCapabilityRequest struct {
 
 func (x *GetInferenceCapabilityRequest) Reset() {
 	*x = GetInferenceCapabilityRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[21]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1877,7 +2101,7 @@ func (x *GetInferenceCapabilityRequest) String() string {
 func (*GetInferenceCapabilityRequest) ProtoMessage() {}
 
 func (x *GetInferenceCapabilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[21]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1890,7 +2114,7 @@ func (x *GetInferenceCapabilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInferenceCapabilityRequest.ProtoReflect.Descriptor instead.
 func (*GetInferenceCapabilityRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{21}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetInferenceCapabilityRequest) GetScope() *v1.ResourceScope {
@@ -1917,7 +2141,7 @@ type GetInferenceCapabilityResponse struct {
 
 func (x *GetInferenceCapabilityResponse) Reset() {
 	*x = GetInferenceCapabilityResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[22]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1929,7 +2153,7 @@ func (x *GetInferenceCapabilityResponse) String() string {
 func (*GetInferenceCapabilityResponse) ProtoMessage() {}
 
 func (x *GetInferenceCapabilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[22]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1942,7 +2166,7 @@ func (x *GetInferenceCapabilityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInferenceCapabilityResponse.ProtoReflect.Descriptor instead.
 func (*GetInferenceCapabilityResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{22}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetInferenceCapabilityResponse) GetInferenceCapability() *InferenceCapability {
@@ -1971,7 +2195,7 @@ type ListInferenceCapabilitiesRequest struct {
 
 func (x *ListInferenceCapabilitiesRequest) Reset() {
 	*x = ListInferenceCapabilitiesRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[23]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1983,7 +2207,7 @@ func (x *ListInferenceCapabilitiesRequest) String() string {
 func (*ListInferenceCapabilitiesRequest) ProtoMessage() {}
 
 func (x *ListInferenceCapabilitiesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[23]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1996,7 +2220,7 @@ func (x *ListInferenceCapabilitiesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInferenceCapabilitiesRequest.ProtoReflect.Descriptor instead.
 func (*ListInferenceCapabilitiesRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{23}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ListInferenceCapabilitiesRequest) GetScope() *v1.ResourceScope {
@@ -2037,7 +2261,7 @@ type ListInferenceCapabilitiesResponse struct {
 
 func (x *ListInferenceCapabilitiesResponse) Reset() {
 	*x = ListInferenceCapabilitiesResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[24]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2049,7 +2273,7 @@ func (x *ListInferenceCapabilitiesResponse) String() string {
 func (*ListInferenceCapabilitiesResponse) ProtoMessage() {}
 
 func (x *ListInferenceCapabilitiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[24]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2062,7 +2286,7 @@ func (x *ListInferenceCapabilitiesResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListInferenceCapabilitiesResponse.ProtoReflect.Descriptor instead.
 func (*ListInferenceCapabilitiesResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{24}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListInferenceCapabilitiesResponse) GetInferenceCapabilities() []*InferenceCapability {
@@ -2073,6 +2297,374 @@ func (x *ListInferenceCapabilitiesResponse) GetInferenceCapabilities() []*Infere
 }
 
 func (x *ListInferenceCapabilitiesResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+type CreateInferencePriceDefinitionRequest struct {
+	state                      protoimpl.MessageState           `protogen:"open.v1"`
+	Scope                      *v1.ResourceScope                `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	InferencePriceDefinitionId string                           `protobuf:"bytes,2,opt,name=inference_price_definition_id,json=inferencePriceDefinitionId,proto3" json:"inference_price_definition_id,omitempty"`
+	Key                        string                           `protobuf:"bytes,3,opt,name=key,proto3" json:"key,omitempty"`
+	DisplayName                string                           `protobuf:"bytes,4,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	Description                string                           `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
+	InitialVersion             *InferencePriceDefinitionVersion `protobuf:"bytes,6,opt,name=initial_version,json=initialVersion,proto3" json:"initial_version,omitempty"`
+	Labels                     map[string]string                `protobuf:"bytes,7,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	IdempotencyKey             string                           `protobuf:"bytes,8,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *CreateInferencePriceDefinitionRequest) Reset() {
+	*x = CreateInferencePriceDefinitionRequest{}
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateInferencePriceDefinitionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateInferencePriceDefinitionRequest) ProtoMessage() {}
+
+func (x *CreateInferencePriceDefinitionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateInferencePriceDefinitionRequest.ProtoReflect.Descriptor instead.
+func (*CreateInferencePriceDefinitionRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *CreateInferencePriceDefinitionRequest) GetScope() *v1.ResourceScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *CreateInferencePriceDefinitionRequest) GetInferencePriceDefinitionId() string {
+	if x != nil {
+		return x.InferencePriceDefinitionId
+	}
+	return ""
+}
+
+func (x *CreateInferencePriceDefinitionRequest) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *CreateInferencePriceDefinitionRequest) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *CreateInferencePriceDefinitionRequest) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *CreateInferencePriceDefinitionRequest) GetInitialVersion() *InferencePriceDefinitionVersion {
+	if x != nil {
+		return x.InitialVersion
+	}
+	return nil
+}
+
+func (x *CreateInferencePriceDefinitionRequest) GetLabels() map[string]string {
+	if x != nil {
+		return x.Labels
+	}
+	return nil
+}
+
+func (x *CreateInferencePriceDefinitionRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+type CreateInferencePriceDefinitionResponse struct {
+	state                    protoimpl.MessageState    `protogen:"open.v1"`
+	InferencePriceDefinition *InferencePriceDefinition `protobuf:"bytes,1,opt,name=inference_price_definition,json=inferencePriceDefinition,proto3" json:"inference_price_definition,omitempty"`
+	InitialVersion           *InferenceCatalogVersion  `protobuf:"bytes,2,opt,name=initial_version,json=initialVersion,proto3" json:"initial_version,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *CreateInferencePriceDefinitionResponse) Reset() {
+	*x = CreateInferencePriceDefinitionResponse{}
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateInferencePriceDefinitionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateInferencePriceDefinitionResponse) ProtoMessage() {}
+
+func (x *CreateInferencePriceDefinitionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateInferencePriceDefinitionResponse.ProtoReflect.Descriptor instead.
+func (*CreateInferencePriceDefinitionResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *CreateInferencePriceDefinitionResponse) GetInferencePriceDefinition() *InferencePriceDefinition {
+	if x != nil {
+		return x.InferencePriceDefinition
+	}
+	return nil
+}
+
+func (x *CreateInferencePriceDefinitionResponse) GetInitialVersion() *InferenceCatalogVersion {
+	if x != nil {
+		return x.InitialVersion
+	}
+	return nil
+}
+
+type GetInferencePriceDefinitionRequest struct {
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	Scope                      *v1.ResourceScope      `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	InferencePriceDefinitionId string                 `protobuf:"bytes,2,opt,name=inference_price_definition_id,json=inferencePriceDefinitionId,proto3" json:"inference_price_definition_id,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *GetInferencePriceDefinitionRequest) Reset() {
+	*x = GetInferencePriceDefinitionRequest{}
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInferencePriceDefinitionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInferencePriceDefinitionRequest) ProtoMessage() {}
+
+func (x *GetInferencePriceDefinitionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInferencePriceDefinitionRequest.ProtoReflect.Descriptor instead.
+func (*GetInferencePriceDefinitionRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *GetInferencePriceDefinitionRequest) GetScope() *v1.ResourceScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *GetInferencePriceDefinitionRequest) GetInferencePriceDefinitionId() string {
+	if x != nil {
+		return x.InferencePriceDefinitionId
+	}
+	return ""
+}
+
+type GetInferencePriceDefinitionResponse struct {
+	state                    protoimpl.MessageState    `protogen:"open.v1"`
+	InferencePriceDefinition *InferencePriceDefinition `protobuf:"bytes,1,opt,name=inference_price_definition,json=inferencePriceDefinition,proto3" json:"inference_price_definition,omitempty"`
+	ActiveVersion            *InferenceCatalogVersion  `protobuf:"bytes,2,opt,name=active_version,json=activeVersion,proto3" json:"active_version,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *GetInferencePriceDefinitionResponse) Reset() {
+	*x = GetInferencePriceDefinitionResponse{}
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInferencePriceDefinitionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInferencePriceDefinitionResponse) ProtoMessage() {}
+
+func (x *GetInferencePriceDefinitionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInferencePriceDefinitionResponse.ProtoReflect.Descriptor instead.
+func (*GetInferencePriceDefinitionResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *GetInferencePriceDefinitionResponse) GetInferencePriceDefinition() *InferencePriceDefinition {
+	if x != nil {
+		return x.InferencePriceDefinition
+	}
+	return nil
+}
+
+func (x *GetInferencePriceDefinitionResponse) GetActiveVersion() *InferenceCatalogVersion {
+	if x != nil {
+		return x.ActiveVersion
+	}
+	return nil
+}
+
+type ListInferencePriceDefinitionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scope         *v1.ResourceScope      `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListInferencePriceDefinitionsRequest) Reset() {
+	*x = ListInferencePriceDefinitionsRequest{}
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListInferencePriceDefinitionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListInferencePriceDefinitionsRequest) ProtoMessage() {}
+
+func (x *ListInferencePriceDefinitionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListInferencePriceDefinitionsRequest.ProtoReflect.Descriptor instead.
+func (*ListInferencePriceDefinitionsRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ListInferencePriceDefinitionsRequest) GetScope() *v1.ResourceScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *ListInferencePriceDefinitionsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListInferencePriceDefinitionsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type ListInferencePriceDefinitionsResponse struct {
+	state                     protoimpl.MessageState      `protogen:"open.v1"`
+	InferencePriceDefinitions []*InferencePriceDefinition `protobuf:"bytes,1,rep,name=inference_price_definitions,json=inferencePriceDefinitions,proto3" json:"inference_price_definitions,omitempty"`
+	NextPageToken             string                      `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *ListInferencePriceDefinitionsResponse) Reset() {
+	*x = ListInferencePriceDefinitionsResponse{}
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListInferencePriceDefinitionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListInferencePriceDefinitionsResponse) ProtoMessage() {}
+
+func (x *ListInferencePriceDefinitionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListInferencePriceDefinitionsResponse.ProtoReflect.Descriptor instead.
+func (*ListInferencePriceDefinitionsResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ListInferencePriceDefinitionsResponse) GetInferencePriceDefinitions() []*InferencePriceDefinition {
+	if x != nil {
+		return x.InferencePriceDefinitions
+	}
+	return nil
+}
+
+func (x *ListInferencePriceDefinitionsResponse) GetNextPageToken() string {
 	if x != nil {
 		return x.NextPageToken
 	}
@@ -2090,6 +2682,7 @@ type CreateInferenceCatalogVersionRequest struct {
 	//	*CreateInferenceCatalogVersionRequest_Endpoint
 	//	*CreateInferenceCatalogVersionRequest_Model
 	//	*CreateInferenceCatalogVersionRequest_Capability
+	//	*CreateInferenceCatalogVersionRequest_PriceDefinition
 	Contract             isCreateInferenceCatalogVersionRequest_Contract `protobuf_oneof:"contract"`
 	ResourcePrecondition *v1.EtagPrecondition                            `protobuf:"bytes,8,opt,name=resource_precondition,json=resourcePrecondition,proto3" json:"resource_precondition,omitempty"`
 	IdempotencyKey       string                                          `protobuf:"bytes,9,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
@@ -2099,7 +2692,7 @@ type CreateInferenceCatalogVersionRequest struct {
 
 func (x *CreateInferenceCatalogVersionRequest) Reset() {
 	*x = CreateInferenceCatalogVersionRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[25]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2111,7 +2704,7 @@ func (x *CreateInferenceCatalogVersionRequest) String() string {
 func (*CreateInferenceCatalogVersionRequest) ProtoMessage() {}
 
 func (x *CreateInferenceCatalogVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[25]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2124,7 +2717,7 @@ func (x *CreateInferenceCatalogVersionRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use CreateInferenceCatalogVersionRequest.ProtoReflect.Descriptor instead.
 func (*CreateInferenceCatalogVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{25}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CreateInferenceCatalogVersionRequest) GetScope() *v1.ResourceScope {
@@ -2189,6 +2782,15 @@ func (x *CreateInferenceCatalogVersionRequest) GetCapability() *InferenceCapabil
 	return nil
 }
 
+func (x *CreateInferenceCatalogVersionRequest) GetPriceDefinition() *InferencePriceDefinitionVersion {
+	if x != nil {
+		if x, ok := x.Contract.(*CreateInferenceCatalogVersionRequest_PriceDefinition); ok {
+			return x.PriceDefinition
+		}
+	}
+	return nil
+}
+
 func (x *CreateInferenceCatalogVersionRequest) GetResourcePrecondition() *v1.EtagPrecondition {
 	if x != nil {
 		return x.ResourcePrecondition
@@ -2219,6 +2821,10 @@ type CreateInferenceCatalogVersionRequest_Capability struct {
 	Capability *InferenceCapabilityVersion `protobuf:"bytes,7,opt,name=capability,proto3,oneof"`
 }
 
+type CreateInferenceCatalogVersionRequest_PriceDefinition struct {
+	PriceDefinition *InferencePriceDefinitionVersion `protobuf:"bytes,10,opt,name=price_definition,json=priceDefinition,proto3,oneof"`
+}
+
 func (*CreateInferenceCatalogVersionRequest_Endpoint) isCreateInferenceCatalogVersionRequest_Contract() {
 }
 
@@ -2226,6 +2832,9 @@ func (*CreateInferenceCatalogVersionRequest_Model) isCreateInferenceCatalogVersi
 }
 
 func (*CreateInferenceCatalogVersionRequest_Capability) isCreateInferenceCatalogVersionRequest_Contract() {
+}
+
+func (*CreateInferenceCatalogVersionRequest_PriceDefinition) isCreateInferenceCatalogVersionRequest_Contract() {
 }
 
 type CreateInferenceCatalogVersionResponse struct {
@@ -2237,7 +2846,7 @@ type CreateInferenceCatalogVersionResponse struct {
 
 func (x *CreateInferenceCatalogVersionResponse) Reset() {
 	*x = CreateInferenceCatalogVersionResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[26]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2249,7 +2858,7 @@ func (x *CreateInferenceCatalogVersionResponse) String() string {
 func (*CreateInferenceCatalogVersionResponse) ProtoMessage() {}
 
 func (x *CreateInferenceCatalogVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[26]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2262,7 +2871,7 @@ func (x *CreateInferenceCatalogVersionResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CreateInferenceCatalogVersionResponse.ProtoReflect.Descriptor instead.
 func (*CreateInferenceCatalogVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{26}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CreateInferenceCatalogVersionResponse) GetInferenceCatalogVersion() *InferenceCatalogVersion {
@@ -2282,7 +2891,7 @@ type GetInferenceCatalogVersionRequest struct {
 
 func (x *GetInferenceCatalogVersionRequest) Reset() {
 	*x = GetInferenceCatalogVersionRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[27]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2294,7 +2903,7 @@ func (x *GetInferenceCatalogVersionRequest) String() string {
 func (*GetInferenceCatalogVersionRequest) ProtoMessage() {}
 
 func (x *GetInferenceCatalogVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[27]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2307,7 +2916,7 @@ func (x *GetInferenceCatalogVersionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetInferenceCatalogVersionRequest.ProtoReflect.Descriptor instead.
 func (*GetInferenceCatalogVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{27}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetInferenceCatalogVersionRequest) GetScope() *v1.ResourceScope {
@@ -2333,7 +2942,7 @@ type GetInferenceCatalogVersionResponse struct {
 
 func (x *GetInferenceCatalogVersionResponse) Reset() {
 	*x = GetInferenceCatalogVersionResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[28]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2345,7 +2954,7 @@ func (x *GetInferenceCatalogVersionResponse) String() string {
 func (*GetInferenceCatalogVersionResponse) ProtoMessage() {}
 
 func (x *GetInferenceCatalogVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[28]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2358,7 +2967,7 @@ func (x *GetInferenceCatalogVersionResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetInferenceCatalogVersionResponse.ProtoReflect.Descriptor instead.
 func (*GetInferenceCatalogVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{28}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetInferenceCatalogVersionResponse) GetInferenceCatalogVersion() *InferenceCatalogVersion {
@@ -2382,7 +2991,7 @@ type ListInferenceCatalogVersionsRequest struct {
 
 func (x *ListInferenceCatalogVersionsRequest) Reset() {
 	*x = ListInferenceCatalogVersionsRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[29]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2394,7 +3003,7 @@ func (x *ListInferenceCatalogVersionsRequest) String() string {
 func (*ListInferenceCatalogVersionsRequest) ProtoMessage() {}
 
 func (x *ListInferenceCatalogVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[29]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2407,7 +3016,7 @@ func (x *ListInferenceCatalogVersionsRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListInferenceCatalogVersionsRequest.ProtoReflect.Descriptor instead.
 func (*ListInferenceCatalogVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{29}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListInferenceCatalogVersionsRequest) GetScope() *v1.ResourceScope {
@@ -2462,7 +3071,7 @@ type ListInferenceCatalogVersionsResponse struct {
 
 func (x *ListInferenceCatalogVersionsResponse) Reset() {
 	*x = ListInferenceCatalogVersionsResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[30]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2474,7 +3083,7 @@ func (x *ListInferenceCatalogVersionsResponse) String() string {
 func (*ListInferenceCatalogVersionsResponse) ProtoMessage() {}
 
 func (x *ListInferenceCatalogVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[30]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2487,7 +3096,7 @@ func (x *ListInferenceCatalogVersionsResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListInferenceCatalogVersionsResponse.ProtoReflect.Descriptor instead.
 func (*ListInferenceCatalogVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{30}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListInferenceCatalogVersionsResponse) GetInferenceCatalogVersions() []*InferenceCatalogVersion {
@@ -2516,7 +3125,7 @@ type ActivateInferenceCatalogVersionRequest struct {
 
 func (x *ActivateInferenceCatalogVersionRequest) Reset() {
 	*x = ActivateInferenceCatalogVersionRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[31]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2528,7 +3137,7 @@ func (x *ActivateInferenceCatalogVersionRequest) String() string {
 func (*ActivateInferenceCatalogVersionRequest) ProtoMessage() {}
 
 func (x *ActivateInferenceCatalogVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[31]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2541,7 +3150,7 @@ func (x *ActivateInferenceCatalogVersionRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ActivateInferenceCatalogVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateInferenceCatalogVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{31}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ActivateInferenceCatalogVersionRequest) GetScope() *v1.ResourceScope {
@@ -2581,7 +3190,7 @@ type ActivateInferenceCatalogVersionResponse struct {
 
 func (x *ActivateInferenceCatalogVersionResponse) Reset() {
 	*x = ActivateInferenceCatalogVersionResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[32]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2593,7 +3202,7 @@ func (x *ActivateInferenceCatalogVersionResponse) String() string {
 func (*ActivateInferenceCatalogVersionResponse) ProtoMessage() {}
 
 func (x *ActivateInferenceCatalogVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[32]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2606,7 +3215,7 @@ func (x *ActivateInferenceCatalogVersionResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ActivateInferenceCatalogVersionResponse.ProtoReflect.Descriptor instead.
 func (*ActivateInferenceCatalogVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{32}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ActivateInferenceCatalogVersionResponse) GetInferenceCatalogVersion() *InferenceCatalogVersion {
@@ -2628,7 +3237,7 @@ type RetireInferenceCatalogVersionRequest struct {
 
 func (x *RetireInferenceCatalogVersionRequest) Reset() {
 	*x = RetireInferenceCatalogVersionRequest{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[33]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2640,7 +3249,7 @@ func (x *RetireInferenceCatalogVersionRequest) String() string {
 func (*RetireInferenceCatalogVersionRequest) ProtoMessage() {}
 
 func (x *RetireInferenceCatalogVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[33]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2653,7 +3262,7 @@ func (x *RetireInferenceCatalogVersionRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use RetireInferenceCatalogVersionRequest.ProtoReflect.Descriptor instead.
 func (*RetireInferenceCatalogVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{33}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *RetireInferenceCatalogVersionRequest) GetScope() *v1.ResourceScope {
@@ -2693,7 +3302,7 @@ type RetireInferenceCatalogVersionResponse struct {
 
 func (x *RetireInferenceCatalogVersionResponse) Reset() {
 	*x = RetireInferenceCatalogVersionResponse{}
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[34]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2705,7 +3314,7 @@ func (x *RetireInferenceCatalogVersionResponse) String() string {
 func (*RetireInferenceCatalogVersionResponse) ProtoMessage() {}
 
 func (x *RetireInferenceCatalogVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[34]
+	mi := &file_mycel_admin_v1_inference_catalog_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2718,7 +3327,7 @@ func (x *RetireInferenceCatalogVersionResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use RetireInferenceCatalogVersionResponse.ProtoReflect.Descriptor instead.
 func (*RetireInferenceCatalogVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{34}
+	return file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *RetireInferenceCatalogVersionResponse) GetOperation() *v1.LongRunningOperation {
@@ -2783,6 +3392,23 @@ const file_mycel_admin_v1_inference_catalog_proto_rawDesc = "" +
 	"updateTime\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xad\x04\n" +
+	"\x18InferencePriceDefinition\x12A\n" +
+	"\x1dinference_price_definition_id\x18\x01 \x01(\tR\x1ainferencePriceDefinitionId\x124\n" +
+	"\x05scope\x18\x02 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12\x10\n" +
+	"\x03key\x18\x03 \x01(\tR\x03key\x12!\n" +
+	"\fdisplay_name\x18\x04 \x01(\tR\vdisplayName\x12 \n" +
+	"\vdescription\x18\x05 \x01(\tR\vdescription\x12*\n" +
+	"\x11active_version_id\x18\x06 \x01(\tR\x0factiveVersionId\x12\x12\n" +
+	"\x04etag\x18\a \x01(\fR\x04etag\x12L\n" +
+	"\x06labels\x18\b \x03(\v24.mycel.admin.v1.InferencePriceDefinition.LabelsEntryR\x06labels\x12;\n" +
+	"\vcreate_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12;\n" +
+	"\vupdate_time\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"updateTime\x1a9\n" +
+	"\vLabelsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x9b\x05\n" +
 	"\x18InferenceEndpointVersion\x12%\n" +
 	"\x0econnector_type\x18\x01 \x01(\tR\rconnectorType\x12!\n" +
@@ -2822,7 +3448,14 @@ const file_mycel_admin_v1_inference_catalog_proto_rawDesc = "" +
 	"\x12default_parameters\x18\v \x03(\v2A.mycel.admin.v1.InferenceCapabilityVersion.DefaultParametersEntryR\x11defaultParameters\x1ae\n" +
 	"\x16DefaultParametersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x125\n" +
-	"\x05value\x18\x02 \x01(\v2\x1f.mycel.common.v1.ParameterValueR\x05value:\x028\x01\"\xeb\a\n" +
+	"\x05value\x18\x02 \x01(\v2\x1f.mycel.common.v1.ParameterValueR\x05value:\x028\x01\"\xdf\x02\n" +
+	"\x1fInferencePriceDefinitionVersion\x12\x1a\n" +
+	"\bcurrency\x18\x01 \x01(\tR\bcurrency\x124\n" +
+	"\x16capability_version_ids\x18\x02 \x03(\tR\x14capabilityVersionIds\x120\n" +
+	"\x14fixed_request_micros\x18\x03 \x01(\x03R\x12fixedRequestMicros\x12*\n" +
+	"\x11batch_item_micros\x18\x04 \x01(\x03R\x0fbatchItemMicros\x12D\n" +
+	"\x1finput_micros_per_million_tokens\x18\x05 \x01(\x03R\x1binputMicrosPerMillionTokens\x12F\n" +
+	" output_micros_per_million_tokens\x18\x06 \x01(\x03R\x1coutputMicrosPerMillionTokens\"\xc9\b\n" +
 	"\x17InferenceCatalogVersion\x12?\n" +
 	"\x1cinference_catalog_version_id\x18\x01 \x01(\tR\x19inferenceCatalogVersionId\x12Q\n" +
 	"\rresource_kind\x18\x02 \x01(\x0e2,.mycel.admin.v1.InferenceCatalogResourceKindR\fresourceKind\x12\x1f\n" +
@@ -2834,7 +3467,8 @@ const file_mycel_admin_v1_inference_catalog_proto_rawDesc = "" +
 	"\x05model\x18\a \x01(\v2%.mycel.admin.v1.InferenceModelVersionH\x00R\x05model\x12L\n" +
 	"\n" +
 	"capability\x18\b \x01(\v2*.mycel.admin.v1.InferenceCapabilityVersionH\x00R\n" +
-	"capability\x12X\n" +
+	"capability\x12\\\n" +
+	"\x10price_definition\x18\x11 \x01(\v2/.mycel.admin.v1.InferencePriceDefinitionVersionH\x00R\x0fpriceDefinition\x12X\n" +
 	"\x15resolved_dependencies\x18\t \x03(\v2#.mycel.common.v1.ResolvedDependencyR\x14resolvedDependencies\x125\n" +
 	"\x16structural_fingerprint\x18\n" +
 	" \x01(\fR\x15structuralFingerprint\x12@\n" +
@@ -2936,7 +3570,36 @@ const file_mycel_admin_v1_inference_catalog_proto_rawDesc = "" +
 	"\toperation\x18\x04 \x01(\x0e2#.mycel.common.v1.InferenceOperationR\toperation\"\xa7\x01\n" +
 	"!ListInferenceCapabilitiesResponse\x12Z\n" +
 	"\x16inference_capabilities\x18\x01 \x03(\v2#.mycel.admin.v1.InferenceCapabilityR\x15inferenceCapabilities\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xf3\x04\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x90\x04\n" +
+	"%CreateInferencePriceDefinitionRequest\x124\n" +
+	"\x05scope\x18\x01 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12A\n" +
+	"\x1dinference_price_definition_id\x18\x02 \x01(\tR\x1ainferencePriceDefinitionId\x12\x10\n" +
+	"\x03key\x18\x03 \x01(\tR\x03key\x12!\n" +
+	"\fdisplay_name\x18\x04 \x01(\tR\vdisplayName\x12 \n" +
+	"\vdescription\x18\x05 \x01(\tR\vdescription\x12X\n" +
+	"\x0finitial_version\x18\x06 \x01(\v2/.mycel.admin.v1.InferencePriceDefinitionVersionR\x0einitialVersion\x12Y\n" +
+	"\x06labels\x18\a \x03(\v2A.mycel.admin.v1.CreateInferencePriceDefinitionRequest.LabelsEntryR\x06labels\x12'\n" +
+	"\x0fidempotency_key\x18\b \x01(\tR\x0eidempotencyKey\x1a9\n" +
+	"\vLabelsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe2\x01\n" +
+	"&CreateInferencePriceDefinitionResponse\x12f\n" +
+	"\x1ainference_price_definition\x18\x01 \x01(\v2(.mycel.admin.v1.InferencePriceDefinitionR\x18inferencePriceDefinition\x12P\n" +
+	"\x0finitial_version\x18\x02 \x01(\v2'.mycel.admin.v1.InferenceCatalogVersionR\x0einitialVersion\"\x9d\x01\n" +
+	"\"GetInferencePriceDefinitionRequest\x124\n" +
+	"\x05scope\x18\x01 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12A\n" +
+	"\x1dinference_price_definition_id\x18\x02 \x01(\tR\x1ainferencePriceDefinitionId\"\xdd\x01\n" +
+	"#GetInferencePriceDefinitionResponse\x12f\n" +
+	"\x1ainference_price_definition\x18\x01 \x01(\v2(.mycel.admin.v1.InferencePriceDefinitionR\x18inferencePriceDefinition\x12N\n" +
+	"\x0eactive_version\x18\x02 \x01(\v2'.mycel.admin.v1.InferenceCatalogVersionR\ractiveVersion\"\x98\x01\n" +
+	"$ListInferencePriceDefinitionsRequest\x124\n" +
+	"\x05scope\x18\x01 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\"\xb9\x01\n" +
+	"%ListInferencePriceDefinitionsResponse\x12h\n" +
+	"\x1binference_price_definitions\x18\x01 \x03(\v2(.mycel.admin.v1.InferencePriceDefinitionR\x19inferencePriceDefinitions\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xd1\x05\n" +
 	"$CreateInferenceCatalogVersionRequest\x124\n" +
 	"\x05scope\x18\x01 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12Q\n" +
 	"\rresource_kind\x18\x02 \x01(\x0e2,.mycel.admin.v1.InferenceCatalogResourceKindR\fresourceKind\x12\x1f\n" +
@@ -2947,7 +3610,9 @@ const file_mycel_admin_v1_inference_catalog_proto_rawDesc = "" +
 	"\x05model\x18\x06 \x01(\v2%.mycel.admin.v1.InferenceModelVersionH\x00R\x05model\x12L\n" +
 	"\n" +
 	"capability\x18\a \x01(\v2*.mycel.admin.v1.InferenceCapabilityVersionH\x00R\n" +
-	"capability\x12V\n" +
+	"capability\x12\\\n" +
+	"\x10price_definition\x18\n" +
+	" \x01(\v2/.mycel.admin.v1.InferencePriceDefinitionVersionH\x00R\x0fpriceDefinition\x12V\n" +
 	"\x15resource_precondition\x18\b \x01(\v2!.mycel.common.v1.EtagPreconditionR\x14resourcePrecondition\x12'\n" +
 	"\x0fidempotency_key\x18\t \x01(\tR\x0eidempotencyKeyB\n" +
 	"\n" +
@@ -2984,12 +3649,13 @@ const file_mycel_admin_v1_inference_catalog_proto_rawDesc = "" +
 	"\fprecondition\x18\x03 \x01(\v2!.mycel.common.v1.EtagPreconditionR\fprecondition\x12'\n" +
 	"\x0fidempotency_key\x18\x04 \x01(\tR\x0eidempotencyKey\"l\n" +
 	"%RetireInferenceCatalogVersionResponse\x12C\n" +
-	"\toperation\x18\x01 \x01(\v2%.mycel.common.v1.LongRunningOperationR\toperation*\xd8\x01\n" +
+	"\toperation\x18\x01 \x01(\v2%.mycel.common.v1.LongRunningOperationR\toperation*\x8e\x02\n" +
 	"\x1cInferenceCatalogResourceKind\x12/\n" +
 	"+INFERENCE_CATALOG_RESOURCE_KIND_UNSPECIFIED\x10\x00\x12,\n" +
 	"(INFERENCE_CATALOG_RESOURCE_KIND_ENDPOINT\x10\x01\x12)\n" +
 	"%INFERENCE_CATALOG_RESOURCE_KIND_MODEL\x10\x02\x12.\n" +
-	"*INFERENCE_CATALOG_RESOURCE_KIND_CAPABILITY\x10\x032\xeb\x1f\n" +
+	"*INFERENCE_CATALOG_RESOURCE_KIND_CAPABILITY\x10\x03\x124\n" +
+	"0INFERENCE_CATALOG_RESOURCE_KIND_PRICE_DEFINITION\x10\x042\x95#\n" +
 	"\x1cAdminInferenceCatalogService\x12z\n" +
 	"\x17CreateInferenceEndpoint\x12..mycel.admin.v1.CreateInferenceEndpointRequest\x1a/.mycel.admin.v1.CreateInferenceEndpointResponse\x12q\n" +
 	"\x14GetInferenceEndpoint\x12+.mycel.admin.v1.GetInferenceEndpointRequest\x1a,.mycel.admin.v1.GetInferenceEndpointResponse\x12w\n" +
@@ -2999,7 +3665,10 @@ const file_mycel_admin_v1_inference_catalog_proto_rawDesc = "" +
 	"\x13ListInferenceModels\x12*.mycel.admin.v1.ListInferenceModelsRequest\x1a+.mycel.admin.v1.ListInferenceModelsResponse\x12\x80\x01\n" +
 	"\x19CreateInferenceCapability\x120.mycel.admin.v1.CreateInferenceCapabilityRequest\x1a1.mycel.admin.v1.CreateInferenceCapabilityResponse\x12w\n" +
 	"\x16GetInferenceCapability\x12-.mycel.admin.v1.GetInferenceCapabilityRequest\x1a..mycel.admin.v1.GetInferenceCapabilityResponse\x12\x80\x01\n" +
-	"\x19ListInferenceCapabilities\x120.mycel.admin.v1.ListInferenceCapabilitiesRequest\x1a1.mycel.admin.v1.ListInferenceCapabilitiesResponse\x12\x8c\x01\n" +
+	"\x19ListInferenceCapabilities\x120.mycel.admin.v1.ListInferenceCapabilitiesRequest\x1a1.mycel.admin.v1.ListInferenceCapabilitiesResponse\x12\x8f\x01\n" +
+	"\x1eCreateInferencePriceDefinition\x125.mycel.admin.v1.CreateInferencePriceDefinitionRequest\x1a6.mycel.admin.v1.CreateInferencePriceDefinitionResponse\x12\x86\x01\n" +
+	"\x1bGetInferencePriceDefinition\x122.mycel.admin.v1.GetInferencePriceDefinitionRequest\x1a3.mycel.admin.v1.GetInferencePriceDefinitionResponse\x12\x8c\x01\n" +
+	"\x1dListInferencePriceDefinitions\x124.mycel.admin.v1.ListInferencePriceDefinitionsRequest\x1a5.mycel.admin.v1.ListInferencePriceDefinitionsResponse\x12\x8c\x01\n" +
 	"\x1dCreateInferenceCatalogVersion\x124.mycel.admin.v1.CreateInferenceCatalogVersionRequest\x1a5.mycel.admin.v1.CreateInferenceCatalogVersionResponse\x12\x83\x01\n" +
 	"\x1aGetInferenceCatalogVersion\x121.mycel.admin.v1.GetInferenceCatalogVersionRequest\x1a2.mycel.admin.v1.GetInferenceCatalogVersionResponse\x12\x89\x01\n" +
 	"\x1cListInferenceCatalogVersions\x123.mycel.admin.v1.ListInferenceCatalogVersionsRequest\x1a4.mycel.admin.v1.ListInferenceCatalogVersionsResponse\x12\x92\x01\n" +
@@ -3034,245 +3703,277 @@ func file_mycel_admin_v1_inference_catalog_proto_rawDescGZIP() []byte {
 }
 
 var file_mycel_admin_v1_inference_catalog_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_mycel_admin_v1_inference_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
+var file_mycel_admin_v1_inference_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 53)
 var file_mycel_admin_v1_inference_catalog_proto_goTypes = []any{
 	(InferenceCatalogResourceKind)(0),               // 0: mycel.admin.v1.InferenceCatalogResourceKind
 	(*InferenceEndpoint)(nil),                       // 1: mycel.admin.v1.InferenceEndpoint
 	(*InferenceCatalogModel)(nil),                   // 2: mycel.admin.v1.InferenceCatalogModel
 	(*InferenceCapability)(nil),                     // 3: mycel.admin.v1.InferenceCapability
-	(*InferenceEndpointVersion)(nil),                // 4: mycel.admin.v1.InferenceEndpointVersion
-	(*InferenceModelVersion)(nil),                   // 5: mycel.admin.v1.InferenceModelVersion
-	(*InferenceCapabilityVersion)(nil),              // 6: mycel.admin.v1.InferenceCapabilityVersion
-	(*InferenceCatalogVersion)(nil),                 // 7: mycel.admin.v1.InferenceCatalogVersion
-	(*CreateInferenceEndpointRequest)(nil),          // 8: mycel.admin.v1.CreateInferenceEndpointRequest
-	(*CreateInferenceEndpointResponse)(nil),         // 9: mycel.admin.v1.CreateInferenceEndpointResponse
-	(*GetInferenceEndpointRequest)(nil),             // 10: mycel.admin.v1.GetInferenceEndpointRequest
-	(*GetInferenceEndpointResponse)(nil),            // 11: mycel.admin.v1.GetInferenceEndpointResponse
-	(*ListInferenceEndpointsRequest)(nil),           // 12: mycel.admin.v1.ListInferenceEndpointsRequest
-	(*ListInferenceEndpointsResponse)(nil),          // 13: mycel.admin.v1.ListInferenceEndpointsResponse
-	(*CreateInferenceModelRequest)(nil),             // 14: mycel.admin.v1.CreateInferenceModelRequest
-	(*CreateInferenceModelResponse)(nil),            // 15: mycel.admin.v1.CreateInferenceModelResponse
-	(*GetInferenceModelRequest)(nil),                // 16: mycel.admin.v1.GetInferenceModelRequest
-	(*GetInferenceModelResponse)(nil),               // 17: mycel.admin.v1.GetInferenceModelResponse
-	(*ListInferenceModelsRequest)(nil),              // 18: mycel.admin.v1.ListInferenceModelsRequest
-	(*ListInferenceModelsResponse)(nil),             // 19: mycel.admin.v1.ListInferenceModelsResponse
-	(*CreateInferenceCapabilityRequest)(nil),        // 20: mycel.admin.v1.CreateInferenceCapabilityRequest
-	(*CreateInferenceCapabilityResponse)(nil),       // 21: mycel.admin.v1.CreateInferenceCapabilityResponse
-	(*GetInferenceCapabilityRequest)(nil),           // 22: mycel.admin.v1.GetInferenceCapabilityRequest
-	(*GetInferenceCapabilityResponse)(nil),          // 23: mycel.admin.v1.GetInferenceCapabilityResponse
-	(*ListInferenceCapabilitiesRequest)(nil),        // 24: mycel.admin.v1.ListInferenceCapabilitiesRequest
-	(*ListInferenceCapabilitiesResponse)(nil),       // 25: mycel.admin.v1.ListInferenceCapabilitiesResponse
-	(*CreateInferenceCatalogVersionRequest)(nil),    // 26: mycel.admin.v1.CreateInferenceCatalogVersionRequest
-	(*CreateInferenceCatalogVersionResponse)(nil),   // 27: mycel.admin.v1.CreateInferenceCatalogVersionResponse
-	(*GetInferenceCatalogVersionRequest)(nil),       // 28: mycel.admin.v1.GetInferenceCatalogVersionRequest
-	(*GetInferenceCatalogVersionResponse)(nil),      // 29: mycel.admin.v1.GetInferenceCatalogVersionResponse
-	(*ListInferenceCatalogVersionsRequest)(nil),     // 30: mycel.admin.v1.ListInferenceCatalogVersionsRequest
-	(*ListInferenceCatalogVersionsResponse)(nil),    // 31: mycel.admin.v1.ListInferenceCatalogVersionsResponse
-	(*ActivateInferenceCatalogVersionRequest)(nil),  // 32: mycel.admin.v1.ActivateInferenceCatalogVersionRequest
-	(*ActivateInferenceCatalogVersionResponse)(nil), // 33: mycel.admin.v1.ActivateInferenceCatalogVersionResponse
-	(*RetireInferenceCatalogVersionRequest)(nil),    // 34: mycel.admin.v1.RetireInferenceCatalogVersionRequest
-	(*RetireInferenceCatalogVersionResponse)(nil),   // 35: mycel.admin.v1.RetireInferenceCatalogVersionResponse
-	nil,                                 // 36: mycel.admin.v1.InferenceEndpoint.LabelsEntry
-	nil,                                 // 37: mycel.admin.v1.InferenceCatalogModel.LabelsEntry
-	nil,                                 // 38: mycel.admin.v1.InferenceCapability.LabelsEntry
-	nil,                                 // 39: mycel.admin.v1.InferenceEndpointVersion.ResolvedParametersEntry
-	nil,                                 // 40: mycel.admin.v1.InferenceCapabilityVersion.DefaultParametersEntry
-	nil,                                 // 41: mycel.admin.v1.CreateInferenceEndpointRequest.LabelsEntry
-	nil,                                 // 42: mycel.admin.v1.CreateInferenceModelRequest.LabelsEntry
-	nil,                                 // 43: mycel.admin.v1.CreateInferenceCapabilityRequest.LabelsEntry
-	(*v1.ResourceScope)(nil),            // 44: mycel.common.v1.ResourceScope
-	(*timestamppb.Timestamp)(nil),       // 45: google.protobuf.Timestamp
-	(v1.InferenceNetworkClass)(0),       // 46: mycel.common.v1.InferenceNetworkClass
-	(v1.InferencePrivacyClass)(0),       // 47: mycel.common.v1.InferencePrivacyClass
-	(v1.InferenceCredentialAuthType)(0), // 48: mycel.common.v1.InferenceCredentialAuthType
-	(*v1.TypedParameterDefinition)(nil), // 49: mycel.common.v1.TypedParameterDefinition
-	(v1.InferenceModelKind)(0),          // 50: mycel.common.v1.InferenceModelKind
-	(*v1.InferencePreprocessingContract)(nil),                                     // 51: mycel.common.v1.InferencePreprocessingContract
-	(*v1.InferenceOutputContract)(nil),                                            // 52: mycel.common.v1.InferenceOutputContract
-	(v1.InferenceOperation)(0),                                                    // 53: mycel.common.v1.InferenceOperation
-	(v1.InferenceBatchingMode)(0),                                                 // 54: mycel.common.v1.InferenceBatchingMode
-	(*v1.ResolvedDependency)(nil),                                                 // 55: mycel.common.v1.ResolvedDependency
-	(v1.ResourceLifecycle)(0),                                                     // 56: mycel.common.v1.ResourceLifecycle
-	(v1.ResourceReadiness)(0),                                                     // 57: mycel.common.v1.ResourceReadiness
-	(*v1.ValidationDiagnostic)(nil),                                               // 58: mycel.common.v1.ValidationDiagnostic
-	(*v1.EtagPrecondition)(nil),                                                   // 59: mycel.common.v1.EtagPrecondition
-	(*v1.LongRunningOperation)(nil),                                               // 60: mycel.common.v1.LongRunningOperation
-	(*v1.ParameterValue)(nil),                                                     // 61: mycel.common.v1.ParameterValue
-	(*AdminInferenceCatalogServiceApplyInferencePackageRequest)(nil),              // 62: mycel.admin.v1.AdminInferenceCatalogServiceApplyInferencePackageRequest
-	(*AdminInferenceCatalogServiceListInferencePackagesRequest)(nil),              // 63: mycel.admin.v1.AdminInferenceCatalogServiceListInferencePackagesRequest
-	(*AdminInferenceCatalogServiceListModelEndpointsRequest)(nil),                 // 64: mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointsRequest
-	(*AdminInferenceCatalogServiceListModelsRequest)(nil),                         // 65: mycel.admin.v1.AdminInferenceCatalogServiceListModelsRequest
-	(*AdminInferenceCatalogServiceListVectorStoresRequest)(nil),                   // 66: mycel.admin.v1.AdminInferenceCatalogServiceListVectorStoresRequest
-	(*AdminInferenceCatalogServiceListModelEndpointCapabilitiesRequest)(nil),      // 67: mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointCapabilitiesRequest
-	(*AdminInferenceCatalogServiceSetModelEndpointEnabledRequest)(nil),            // 68: mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointEnabledRequest
-	(*AdminInferenceCatalogServiceSetVectorStoreEnabledRequest)(nil),              // 69: mycel.admin.v1.AdminInferenceCatalogServiceSetVectorStoreEnabledRequest
-	(*AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledRequest)(nil),  // 70: mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledRequest
-	(*AdminInferenceCatalogServiceDeleteModelEndpointRequest)(nil),                // 71: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointRequest
-	(*AdminInferenceCatalogServiceDeleteModelRequest)(nil),                        // 72: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelRequest
-	(*AdminInferenceCatalogServiceDeleteVectorStoreRequest)(nil),                  // 73: mycel.admin.v1.AdminInferenceCatalogServiceDeleteVectorStoreRequest
-	(*AdminInferenceCatalogServiceDeleteModelEndpointCapabilityRequest)(nil),      // 74: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointCapabilityRequest
-	(*AdminInferenceCatalogServiceApplyInferencePackageResponse)(nil),             // 75: mycel.admin.v1.AdminInferenceCatalogServiceApplyInferencePackageResponse
-	(*AdminInferenceCatalogServiceListInferencePackagesResponse)(nil),             // 76: mycel.admin.v1.AdminInferenceCatalogServiceListInferencePackagesResponse
-	(*AdminInferenceCatalogServiceListModelEndpointsResponse)(nil),                // 77: mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointsResponse
-	(*AdminInferenceCatalogServiceListModelsResponse)(nil),                        // 78: mycel.admin.v1.AdminInferenceCatalogServiceListModelsResponse
-	(*AdminInferenceCatalogServiceListVectorStoresResponse)(nil),                  // 79: mycel.admin.v1.AdminInferenceCatalogServiceListVectorStoresResponse
-	(*AdminInferenceCatalogServiceListModelEndpointCapabilitiesResponse)(nil),     // 80: mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointCapabilitiesResponse
-	(*AdminInferenceCatalogServiceSetModelEndpointEnabledResponse)(nil),           // 81: mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointEnabledResponse
-	(*AdminInferenceCatalogServiceSetVectorStoreEnabledResponse)(nil),             // 82: mycel.admin.v1.AdminInferenceCatalogServiceSetVectorStoreEnabledResponse
-	(*AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledResponse)(nil), // 83: mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledResponse
-	(*AdminInferenceCatalogServiceDeleteModelEndpointResponse)(nil),               // 84: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointResponse
-	(*AdminInferenceCatalogServiceDeleteModelResponse)(nil),                       // 85: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelResponse
-	(*AdminInferenceCatalogServiceDeleteVectorStoreResponse)(nil),                 // 86: mycel.admin.v1.AdminInferenceCatalogServiceDeleteVectorStoreResponse
-	(*AdminInferenceCatalogServiceDeleteModelEndpointCapabilityResponse)(nil),     // 87: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointCapabilityResponse
+	(*InferencePriceDefinition)(nil),                // 4: mycel.admin.v1.InferencePriceDefinition
+	(*InferenceEndpointVersion)(nil),                // 5: mycel.admin.v1.InferenceEndpointVersion
+	(*InferenceModelVersion)(nil),                   // 6: mycel.admin.v1.InferenceModelVersion
+	(*InferenceCapabilityVersion)(nil),              // 7: mycel.admin.v1.InferenceCapabilityVersion
+	(*InferencePriceDefinitionVersion)(nil),         // 8: mycel.admin.v1.InferencePriceDefinitionVersion
+	(*InferenceCatalogVersion)(nil),                 // 9: mycel.admin.v1.InferenceCatalogVersion
+	(*CreateInferenceEndpointRequest)(nil),          // 10: mycel.admin.v1.CreateInferenceEndpointRequest
+	(*CreateInferenceEndpointResponse)(nil),         // 11: mycel.admin.v1.CreateInferenceEndpointResponse
+	(*GetInferenceEndpointRequest)(nil),             // 12: mycel.admin.v1.GetInferenceEndpointRequest
+	(*GetInferenceEndpointResponse)(nil),            // 13: mycel.admin.v1.GetInferenceEndpointResponse
+	(*ListInferenceEndpointsRequest)(nil),           // 14: mycel.admin.v1.ListInferenceEndpointsRequest
+	(*ListInferenceEndpointsResponse)(nil),          // 15: mycel.admin.v1.ListInferenceEndpointsResponse
+	(*CreateInferenceModelRequest)(nil),             // 16: mycel.admin.v1.CreateInferenceModelRequest
+	(*CreateInferenceModelResponse)(nil),            // 17: mycel.admin.v1.CreateInferenceModelResponse
+	(*GetInferenceModelRequest)(nil),                // 18: mycel.admin.v1.GetInferenceModelRequest
+	(*GetInferenceModelResponse)(nil),               // 19: mycel.admin.v1.GetInferenceModelResponse
+	(*ListInferenceModelsRequest)(nil),              // 20: mycel.admin.v1.ListInferenceModelsRequest
+	(*ListInferenceModelsResponse)(nil),             // 21: mycel.admin.v1.ListInferenceModelsResponse
+	(*CreateInferenceCapabilityRequest)(nil),        // 22: mycel.admin.v1.CreateInferenceCapabilityRequest
+	(*CreateInferenceCapabilityResponse)(nil),       // 23: mycel.admin.v1.CreateInferenceCapabilityResponse
+	(*GetInferenceCapabilityRequest)(nil),           // 24: mycel.admin.v1.GetInferenceCapabilityRequest
+	(*GetInferenceCapabilityResponse)(nil),          // 25: mycel.admin.v1.GetInferenceCapabilityResponse
+	(*ListInferenceCapabilitiesRequest)(nil),        // 26: mycel.admin.v1.ListInferenceCapabilitiesRequest
+	(*ListInferenceCapabilitiesResponse)(nil),       // 27: mycel.admin.v1.ListInferenceCapabilitiesResponse
+	(*CreateInferencePriceDefinitionRequest)(nil),   // 28: mycel.admin.v1.CreateInferencePriceDefinitionRequest
+	(*CreateInferencePriceDefinitionResponse)(nil),  // 29: mycel.admin.v1.CreateInferencePriceDefinitionResponse
+	(*GetInferencePriceDefinitionRequest)(nil),      // 30: mycel.admin.v1.GetInferencePriceDefinitionRequest
+	(*GetInferencePriceDefinitionResponse)(nil),     // 31: mycel.admin.v1.GetInferencePriceDefinitionResponse
+	(*ListInferencePriceDefinitionsRequest)(nil),    // 32: mycel.admin.v1.ListInferencePriceDefinitionsRequest
+	(*ListInferencePriceDefinitionsResponse)(nil),   // 33: mycel.admin.v1.ListInferencePriceDefinitionsResponse
+	(*CreateInferenceCatalogVersionRequest)(nil),    // 34: mycel.admin.v1.CreateInferenceCatalogVersionRequest
+	(*CreateInferenceCatalogVersionResponse)(nil),   // 35: mycel.admin.v1.CreateInferenceCatalogVersionResponse
+	(*GetInferenceCatalogVersionRequest)(nil),       // 36: mycel.admin.v1.GetInferenceCatalogVersionRequest
+	(*GetInferenceCatalogVersionResponse)(nil),      // 37: mycel.admin.v1.GetInferenceCatalogVersionResponse
+	(*ListInferenceCatalogVersionsRequest)(nil),     // 38: mycel.admin.v1.ListInferenceCatalogVersionsRequest
+	(*ListInferenceCatalogVersionsResponse)(nil),    // 39: mycel.admin.v1.ListInferenceCatalogVersionsResponse
+	(*ActivateInferenceCatalogVersionRequest)(nil),  // 40: mycel.admin.v1.ActivateInferenceCatalogVersionRequest
+	(*ActivateInferenceCatalogVersionResponse)(nil), // 41: mycel.admin.v1.ActivateInferenceCatalogVersionResponse
+	(*RetireInferenceCatalogVersionRequest)(nil),    // 42: mycel.admin.v1.RetireInferenceCatalogVersionRequest
+	(*RetireInferenceCatalogVersionResponse)(nil),   // 43: mycel.admin.v1.RetireInferenceCatalogVersionResponse
+	nil,                                 // 44: mycel.admin.v1.InferenceEndpoint.LabelsEntry
+	nil,                                 // 45: mycel.admin.v1.InferenceCatalogModel.LabelsEntry
+	nil,                                 // 46: mycel.admin.v1.InferenceCapability.LabelsEntry
+	nil,                                 // 47: mycel.admin.v1.InferencePriceDefinition.LabelsEntry
+	nil,                                 // 48: mycel.admin.v1.InferenceEndpointVersion.ResolvedParametersEntry
+	nil,                                 // 49: mycel.admin.v1.InferenceCapabilityVersion.DefaultParametersEntry
+	nil,                                 // 50: mycel.admin.v1.CreateInferenceEndpointRequest.LabelsEntry
+	nil,                                 // 51: mycel.admin.v1.CreateInferenceModelRequest.LabelsEntry
+	nil,                                 // 52: mycel.admin.v1.CreateInferenceCapabilityRequest.LabelsEntry
+	nil,                                 // 53: mycel.admin.v1.CreateInferencePriceDefinitionRequest.LabelsEntry
+	(*v1.ResourceScope)(nil),            // 54: mycel.common.v1.ResourceScope
+	(*timestamppb.Timestamp)(nil),       // 55: google.protobuf.Timestamp
+	(v1.InferenceNetworkClass)(0),       // 56: mycel.common.v1.InferenceNetworkClass
+	(v1.InferencePrivacyClass)(0),       // 57: mycel.common.v1.InferencePrivacyClass
+	(v1.InferenceCredentialAuthType)(0), // 58: mycel.common.v1.InferenceCredentialAuthType
+	(*v1.TypedParameterDefinition)(nil), // 59: mycel.common.v1.TypedParameterDefinition
+	(v1.InferenceModelKind)(0),          // 60: mycel.common.v1.InferenceModelKind
+	(*v1.InferencePreprocessingContract)(nil),                                     // 61: mycel.common.v1.InferencePreprocessingContract
+	(*v1.InferenceOutputContract)(nil),                                            // 62: mycel.common.v1.InferenceOutputContract
+	(v1.InferenceOperation)(0),                                                    // 63: mycel.common.v1.InferenceOperation
+	(v1.InferenceBatchingMode)(0),                                                 // 64: mycel.common.v1.InferenceBatchingMode
+	(*v1.ResolvedDependency)(nil),                                                 // 65: mycel.common.v1.ResolvedDependency
+	(v1.ResourceLifecycle)(0),                                                     // 66: mycel.common.v1.ResourceLifecycle
+	(v1.ResourceReadiness)(0),                                                     // 67: mycel.common.v1.ResourceReadiness
+	(*v1.ValidationDiagnostic)(nil),                                               // 68: mycel.common.v1.ValidationDiagnostic
+	(*v1.EtagPrecondition)(nil),                                                   // 69: mycel.common.v1.EtagPrecondition
+	(*v1.LongRunningOperation)(nil),                                               // 70: mycel.common.v1.LongRunningOperation
+	(*v1.ParameterValue)(nil),                                                     // 71: mycel.common.v1.ParameterValue
+	(*AdminInferenceCatalogServiceApplyInferencePackageRequest)(nil),              // 72: mycel.admin.v1.AdminInferenceCatalogServiceApplyInferencePackageRequest
+	(*AdminInferenceCatalogServiceListInferencePackagesRequest)(nil),              // 73: mycel.admin.v1.AdminInferenceCatalogServiceListInferencePackagesRequest
+	(*AdminInferenceCatalogServiceListModelEndpointsRequest)(nil),                 // 74: mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointsRequest
+	(*AdminInferenceCatalogServiceListModelsRequest)(nil),                         // 75: mycel.admin.v1.AdminInferenceCatalogServiceListModelsRequest
+	(*AdminInferenceCatalogServiceListVectorStoresRequest)(nil),                   // 76: mycel.admin.v1.AdminInferenceCatalogServiceListVectorStoresRequest
+	(*AdminInferenceCatalogServiceListModelEndpointCapabilitiesRequest)(nil),      // 77: mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointCapabilitiesRequest
+	(*AdminInferenceCatalogServiceSetModelEndpointEnabledRequest)(nil),            // 78: mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointEnabledRequest
+	(*AdminInferenceCatalogServiceSetVectorStoreEnabledRequest)(nil),              // 79: mycel.admin.v1.AdminInferenceCatalogServiceSetVectorStoreEnabledRequest
+	(*AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledRequest)(nil),  // 80: mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledRequest
+	(*AdminInferenceCatalogServiceDeleteModelEndpointRequest)(nil),                // 81: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointRequest
+	(*AdminInferenceCatalogServiceDeleteModelRequest)(nil),                        // 82: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelRequest
+	(*AdminInferenceCatalogServiceDeleteVectorStoreRequest)(nil),                  // 83: mycel.admin.v1.AdminInferenceCatalogServiceDeleteVectorStoreRequest
+	(*AdminInferenceCatalogServiceDeleteModelEndpointCapabilityRequest)(nil),      // 84: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointCapabilityRequest
+	(*AdminInferenceCatalogServiceApplyInferencePackageResponse)(nil),             // 85: mycel.admin.v1.AdminInferenceCatalogServiceApplyInferencePackageResponse
+	(*AdminInferenceCatalogServiceListInferencePackagesResponse)(nil),             // 86: mycel.admin.v1.AdminInferenceCatalogServiceListInferencePackagesResponse
+	(*AdminInferenceCatalogServiceListModelEndpointsResponse)(nil),                // 87: mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointsResponse
+	(*AdminInferenceCatalogServiceListModelsResponse)(nil),                        // 88: mycel.admin.v1.AdminInferenceCatalogServiceListModelsResponse
+	(*AdminInferenceCatalogServiceListVectorStoresResponse)(nil),                  // 89: mycel.admin.v1.AdminInferenceCatalogServiceListVectorStoresResponse
+	(*AdminInferenceCatalogServiceListModelEndpointCapabilitiesResponse)(nil),     // 90: mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointCapabilitiesResponse
+	(*AdminInferenceCatalogServiceSetModelEndpointEnabledResponse)(nil),           // 91: mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointEnabledResponse
+	(*AdminInferenceCatalogServiceSetVectorStoreEnabledResponse)(nil),             // 92: mycel.admin.v1.AdminInferenceCatalogServiceSetVectorStoreEnabledResponse
+	(*AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledResponse)(nil), // 93: mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledResponse
+	(*AdminInferenceCatalogServiceDeleteModelEndpointResponse)(nil),               // 94: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointResponse
+	(*AdminInferenceCatalogServiceDeleteModelResponse)(nil),                       // 95: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelResponse
+	(*AdminInferenceCatalogServiceDeleteVectorStoreResponse)(nil),                 // 96: mycel.admin.v1.AdminInferenceCatalogServiceDeleteVectorStoreResponse
+	(*AdminInferenceCatalogServiceDeleteModelEndpointCapabilityResponse)(nil),     // 97: mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointCapabilityResponse
 }
 var file_mycel_admin_v1_inference_catalog_proto_depIdxs = []int32{
-	44,  // 0: mycel.admin.v1.InferenceEndpoint.scope:type_name -> mycel.common.v1.ResourceScope
-	36,  // 1: mycel.admin.v1.InferenceEndpoint.labels:type_name -> mycel.admin.v1.InferenceEndpoint.LabelsEntry
-	45,  // 2: mycel.admin.v1.InferenceEndpoint.create_time:type_name -> google.protobuf.Timestamp
-	45,  // 3: mycel.admin.v1.InferenceEndpoint.update_time:type_name -> google.protobuf.Timestamp
-	44,  // 4: mycel.admin.v1.InferenceCatalogModel.scope:type_name -> mycel.common.v1.ResourceScope
-	37,  // 5: mycel.admin.v1.InferenceCatalogModel.labels:type_name -> mycel.admin.v1.InferenceCatalogModel.LabelsEntry
-	45,  // 6: mycel.admin.v1.InferenceCatalogModel.create_time:type_name -> google.protobuf.Timestamp
-	45,  // 7: mycel.admin.v1.InferenceCatalogModel.update_time:type_name -> google.protobuf.Timestamp
-	44,  // 8: mycel.admin.v1.InferenceCapability.scope:type_name -> mycel.common.v1.ResourceScope
-	38,  // 9: mycel.admin.v1.InferenceCapability.labels:type_name -> mycel.admin.v1.InferenceCapability.LabelsEntry
-	45,  // 10: mycel.admin.v1.InferenceCapability.create_time:type_name -> google.protobuf.Timestamp
-	45,  // 11: mycel.admin.v1.InferenceCapability.update_time:type_name -> google.protobuf.Timestamp
-	46,  // 12: mycel.admin.v1.InferenceEndpointVersion.network_class:type_name -> mycel.common.v1.InferenceNetworkClass
-	47,  // 13: mycel.admin.v1.InferenceEndpointVersion.privacy_class:type_name -> mycel.common.v1.InferencePrivacyClass
-	48,  // 14: mycel.admin.v1.InferenceEndpointVersion.credential_auth_types:type_name -> mycel.common.v1.InferenceCredentialAuthType
-	49,  // 15: mycel.admin.v1.InferenceEndpointVersion.parameter_definitions:type_name -> mycel.common.v1.TypedParameterDefinition
-	39,  // 16: mycel.admin.v1.InferenceEndpointVersion.resolved_parameters:type_name -> mycel.admin.v1.InferenceEndpointVersion.ResolvedParametersEntry
-	50,  // 17: mycel.admin.v1.InferenceModelVersion.kind:type_name -> mycel.common.v1.InferenceModelKind
-	51,  // 18: mycel.admin.v1.InferenceModelVersion.preprocessing_contract:type_name -> mycel.common.v1.InferencePreprocessingContract
-	52,  // 19: mycel.admin.v1.InferenceModelVersion.output_contract:type_name -> mycel.common.v1.InferenceOutputContract
-	53,  // 20: mycel.admin.v1.InferenceCapabilityVersion.operation:type_name -> mycel.common.v1.InferenceOperation
-	54,  // 21: mycel.admin.v1.InferenceCapabilityVersion.batching_mode:type_name -> mycel.common.v1.InferenceBatchingMode
-	49,  // 22: mycel.admin.v1.InferenceCapabilityVersion.parameter_definitions:type_name -> mycel.common.v1.TypedParameterDefinition
-	40,  // 23: mycel.admin.v1.InferenceCapabilityVersion.default_parameters:type_name -> mycel.admin.v1.InferenceCapabilityVersion.DefaultParametersEntry
-	0,   // 24: mycel.admin.v1.InferenceCatalogVersion.resource_kind:type_name -> mycel.admin.v1.InferenceCatalogResourceKind
-	44,  // 25: mycel.admin.v1.InferenceCatalogVersion.scope:type_name -> mycel.common.v1.ResourceScope
-	4,   // 26: mycel.admin.v1.InferenceCatalogVersion.endpoint:type_name -> mycel.admin.v1.InferenceEndpointVersion
-	5,   // 27: mycel.admin.v1.InferenceCatalogVersion.model:type_name -> mycel.admin.v1.InferenceModelVersion
-	6,   // 28: mycel.admin.v1.InferenceCatalogVersion.capability:type_name -> mycel.admin.v1.InferenceCapabilityVersion
-	55,  // 29: mycel.admin.v1.InferenceCatalogVersion.resolved_dependencies:type_name -> mycel.common.v1.ResolvedDependency
-	56,  // 30: mycel.admin.v1.InferenceCatalogVersion.lifecycle:type_name -> mycel.common.v1.ResourceLifecycle
-	57,  // 31: mycel.admin.v1.InferenceCatalogVersion.readiness:type_name -> mycel.common.v1.ResourceReadiness
-	58,  // 32: mycel.admin.v1.InferenceCatalogVersion.diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
-	45,  // 33: mycel.admin.v1.InferenceCatalogVersion.create_time:type_name -> google.protobuf.Timestamp
-	45,  // 34: mycel.admin.v1.InferenceCatalogVersion.update_time:type_name -> google.protobuf.Timestamp
-	44,  // 35: mycel.admin.v1.CreateInferenceEndpointRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	4,   // 36: mycel.admin.v1.CreateInferenceEndpointRequest.initial_version:type_name -> mycel.admin.v1.InferenceEndpointVersion
-	41,  // 37: mycel.admin.v1.CreateInferenceEndpointRequest.labels:type_name -> mycel.admin.v1.CreateInferenceEndpointRequest.LabelsEntry
-	1,   // 38: mycel.admin.v1.CreateInferenceEndpointResponse.inference_endpoint:type_name -> mycel.admin.v1.InferenceEndpoint
-	7,   // 39: mycel.admin.v1.CreateInferenceEndpointResponse.initial_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 40: mycel.admin.v1.GetInferenceEndpointRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	1,   // 41: mycel.admin.v1.GetInferenceEndpointResponse.inference_endpoint:type_name -> mycel.admin.v1.InferenceEndpoint
-	7,   // 42: mycel.admin.v1.GetInferenceEndpointResponse.active_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 43: mycel.admin.v1.ListInferenceEndpointsRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	1,   // 44: mycel.admin.v1.ListInferenceEndpointsResponse.inference_endpoints:type_name -> mycel.admin.v1.InferenceEndpoint
-	44,  // 45: mycel.admin.v1.CreateInferenceModelRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	5,   // 46: mycel.admin.v1.CreateInferenceModelRequest.initial_version:type_name -> mycel.admin.v1.InferenceModelVersion
-	42,  // 47: mycel.admin.v1.CreateInferenceModelRequest.labels:type_name -> mycel.admin.v1.CreateInferenceModelRequest.LabelsEntry
-	2,   // 48: mycel.admin.v1.CreateInferenceModelResponse.inference_model:type_name -> mycel.admin.v1.InferenceCatalogModel
-	7,   // 49: mycel.admin.v1.CreateInferenceModelResponse.initial_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 50: mycel.admin.v1.GetInferenceModelRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	2,   // 51: mycel.admin.v1.GetInferenceModelResponse.inference_model:type_name -> mycel.admin.v1.InferenceCatalogModel
-	7,   // 52: mycel.admin.v1.GetInferenceModelResponse.active_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 53: mycel.admin.v1.ListInferenceModelsRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	50,  // 54: mycel.admin.v1.ListInferenceModelsRequest.kind:type_name -> mycel.common.v1.InferenceModelKind
-	2,   // 55: mycel.admin.v1.ListInferenceModelsResponse.inference_models:type_name -> mycel.admin.v1.InferenceCatalogModel
-	44,  // 56: mycel.admin.v1.CreateInferenceCapabilityRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	6,   // 57: mycel.admin.v1.CreateInferenceCapabilityRequest.initial_version:type_name -> mycel.admin.v1.InferenceCapabilityVersion
-	43,  // 58: mycel.admin.v1.CreateInferenceCapabilityRequest.labels:type_name -> mycel.admin.v1.CreateInferenceCapabilityRequest.LabelsEntry
-	3,   // 59: mycel.admin.v1.CreateInferenceCapabilityResponse.inference_capability:type_name -> mycel.admin.v1.InferenceCapability
-	7,   // 60: mycel.admin.v1.CreateInferenceCapabilityResponse.initial_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 61: mycel.admin.v1.GetInferenceCapabilityRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	3,   // 62: mycel.admin.v1.GetInferenceCapabilityResponse.inference_capability:type_name -> mycel.admin.v1.InferenceCapability
-	7,   // 63: mycel.admin.v1.GetInferenceCapabilityResponse.active_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 64: mycel.admin.v1.ListInferenceCapabilitiesRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	53,  // 65: mycel.admin.v1.ListInferenceCapabilitiesRequest.operation:type_name -> mycel.common.v1.InferenceOperation
-	3,   // 66: mycel.admin.v1.ListInferenceCapabilitiesResponse.inference_capabilities:type_name -> mycel.admin.v1.InferenceCapability
-	44,  // 67: mycel.admin.v1.CreateInferenceCatalogVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	0,   // 68: mycel.admin.v1.CreateInferenceCatalogVersionRequest.resource_kind:type_name -> mycel.admin.v1.InferenceCatalogResourceKind
-	4,   // 69: mycel.admin.v1.CreateInferenceCatalogVersionRequest.endpoint:type_name -> mycel.admin.v1.InferenceEndpointVersion
-	5,   // 70: mycel.admin.v1.CreateInferenceCatalogVersionRequest.model:type_name -> mycel.admin.v1.InferenceModelVersion
-	6,   // 71: mycel.admin.v1.CreateInferenceCatalogVersionRequest.capability:type_name -> mycel.admin.v1.InferenceCapabilityVersion
-	59,  // 72: mycel.admin.v1.CreateInferenceCatalogVersionRequest.resource_precondition:type_name -> mycel.common.v1.EtagPrecondition
-	7,   // 73: mycel.admin.v1.CreateInferenceCatalogVersionResponse.inference_catalog_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 74: mycel.admin.v1.GetInferenceCatalogVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	7,   // 75: mycel.admin.v1.GetInferenceCatalogVersionResponse.inference_catalog_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 76: mycel.admin.v1.ListInferenceCatalogVersionsRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	0,   // 77: mycel.admin.v1.ListInferenceCatalogVersionsRequest.resource_kind:type_name -> mycel.admin.v1.InferenceCatalogResourceKind
-	56,  // 78: mycel.admin.v1.ListInferenceCatalogVersionsRequest.lifecycle:type_name -> mycel.common.v1.ResourceLifecycle
-	7,   // 79: mycel.admin.v1.ListInferenceCatalogVersionsResponse.inference_catalog_versions:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 80: mycel.admin.v1.ActivateInferenceCatalogVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	59,  // 81: mycel.admin.v1.ActivateInferenceCatalogVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
-	7,   // 82: mycel.admin.v1.ActivateInferenceCatalogVersionResponse.inference_catalog_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
-	44,  // 83: mycel.admin.v1.RetireInferenceCatalogVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	59,  // 84: mycel.admin.v1.RetireInferenceCatalogVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
-	60,  // 85: mycel.admin.v1.RetireInferenceCatalogVersionResponse.operation:type_name -> mycel.common.v1.LongRunningOperation
-	61,  // 86: mycel.admin.v1.InferenceEndpointVersion.ResolvedParametersEntry.value:type_name -> mycel.common.v1.ParameterValue
-	61,  // 87: mycel.admin.v1.InferenceCapabilityVersion.DefaultParametersEntry.value:type_name -> mycel.common.v1.ParameterValue
-	8,   // 88: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceEndpoint:input_type -> mycel.admin.v1.CreateInferenceEndpointRequest
-	10,  // 89: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceEndpoint:input_type -> mycel.admin.v1.GetInferenceEndpointRequest
-	12,  // 90: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceEndpoints:input_type -> mycel.admin.v1.ListInferenceEndpointsRequest
-	14,  // 91: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceModel:input_type -> mycel.admin.v1.CreateInferenceModelRequest
-	16,  // 92: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceModel:input_type -> mycel.admin.v1.GetInferenceModelRequest
-	18,  // 93: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceModels:input_type -> mycel.admin.v1.ListInferenceModelsRequest
-	20,  // 94: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceCapability:input_type -> mycel.admin.v1.CreateInferenceCapabilityRequest
-	22,  // 95: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceCapability:input_type -> mycel.admin.v1.GetInferenceCapabilityRequest
-	24,  // 96: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceCapabilities:input_type -> mycel.admin.v1.ListInferenceCapabilitiesRequest
-	26,  // 97: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceCatalogVersion:input_type -> mycel.admin.v1.CreateInferenceCatalogVersionRequest
-	28,  // 98: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceCatalogVersion:input_type -> mycel.admin.v1.GetInferenceCatalogVersionRequest
-	30,  // 99: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceCatalogVersions:input_type -> mycel.admin.v1.ListInferenceCatalogVersionsRequest
-	32,  // 100: mycel.admin.v1.AdminInferenceCatalogService.ActivateInferenceCatalogVersion:input_type -> mycel.admin.v1.ActivateInferenceCatalogVersionRequest
-	34,  // 101: mycel.admin.v1.AdminInferenceCatalogService.RetireInferenceCatalogVersion:input_type -> mycel.admin.v1.RetireInferenceCatalogVersionRequest
-	62,  // 102: mycel.admin.v1.AdminInferenceCatalogService.ApplyInferencePackage:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceApplyInferencePackageRequest
-	63,  // 103: mycel.admin.v1.AdminInferenceCatalogService.ListInferencePackages:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListInferencePackagesRequest
-	64,  // 104: mycel.admin.v1.AdminInferenceCatalogService.ListModelEndpoints:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointsRequest
-	65,  // 105: mycel.admin.v1.AdminInferenceCatalogService.ListModels:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelsRequest
-	66,  // 106: mycel.admin.v1.AdminInferenceCatalogService.ListVectorStores:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListVectorStoresRequest
-	67,  // 107: mycel.admin.v1.AdminInferenceCatalogService.ListModelEndpointCapabilities:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointCapabilitiesRequest
-	68,  // 108: mycel.admin.v1.AdminInferenceCatalogService.SetModelEndpointEnabled:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointEnabledRequest
-	69,  // 109: mycel.admin.v1.AdminInferenceCatalogService.SetVectorStoreEnabled:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetVectorStoreEnabledRequest
-	70,  // 110: mycel.admin.v1.AdminInferenceCatalogService.SetModelEndpointCapabilityEnabled:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledRequest
-	71,  // 111: mycel.admin.v1.AdminInferenceCatalogService.DeleteModelEndpoint:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointRequest
-	72,  // 112: mycel.admin.v1.AdminInferenceCatalogService.DeleteModel:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelRequest
-	73,  // 113: mycel.admin.v1.AdminInferenceCatalogService.DeleteVectorStore:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteVectorStoreRequest
-	74,  // 114: mycel.admin.v1.AdminInferenceCatalogService.DeleteModelEndpointCapability:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointCapabilityRequest
-	9,   // 115: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceEndpoint:output_type -> mycel.admin.v1.CreateInferenceEndpointResponse
-	11,  // 116: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceEndpoint:output_type -> mycel.admin.v1.GetInferenceEndpointResponse
-	13,  // 117: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceEndpoints:output_type -> mycel.admin.v1.ListInferenceEndpointsResponse
-	15,  // 118: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceModel:output_type -> mycel.admin.v1.CreateInferenceModelResponse
-	17,  // 119: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceModel:output_type -> mycel.admin.v1.GetInferenceModelResponse
-	19,  // 120: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceModels:output_type -> mycel.admin.v1.ListInferenceModelsResponse
-	21,  // 121: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceCapability:output_type -> mycel.admin.v1.CreateInferenceCapabilityResponse
-	23,  // 122: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceCapability:output_type -> mycel.admin.v1.GetInferenceCapabilityResponse
-	25,  // 123: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceCapabilities:output_type -> mycel.admin.v1.ListInferenceCapabilitiesResponse
-	27,  // 124: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceCatalogVersion:output_type -> mycel.admin.v1.CreateInferenceCatalogVersionResponse
-	29,  // 125: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceCatalogVersion:output_type -> mycel.admin.v1.GetInferenceCatalogVersionResponse
-	31,  // 126: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceCatalogVersions:output_type -> mycel.admin.v1.ListInferenceCatalogVersionsResponse
-	33,  // 127: mycel.admin.v1.AdminInferenceCatalogService.ActivateInferenceCatalogVersion:output_type -> mycel.admin.v1.ActivateInferenceCatalogVersionResponse
-	35,  // 128: mycel.admin.v1.AdminInferenceCatalogService.RetireInferenceCatalogVersion:output_type -> mycel.admin.v1.RetireInferenceCatalogVersionResponse
-	75,  // 129: mycel.admin.v1.AdminInferenceCatalogService.ApplyInferencePackage:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceApplyInferencePackageResponse
-	76,  // 130: mycel.admin.v1.AdminInferenceCatalogService.ListInferencePackages:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListInferencePackagesResponse
-	77,  // 131: mycel.admin.v1.AdminInferenceCatalogService.ListModelEndpoints:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointsResponse
-	78,  // 132: mycel.admin.v1.AdminInferenceCatalogService.ListModels:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelsResponse
-	79,  // 133: mycel.admin.v1.AdminInferenceCatalogService.ListVectorStores:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListVectorStoresResponse
-	80,  // 134: mycel.admin.v1.AdminInferenceCatalogService.ListModelEndpointCapabilities:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointCapabilitiesResponse
-	81,  // 135: mycel.admin.v1.AdminInferenceCatalogService.SetModelEndpointEnabled:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointEnabledResponse
-	82,  // 136: mycel.admin.v1.AdminInferenceCatalogService.SetVectorStoreEnabled:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetVectorStoreEnabledResponse
-	83,  // 137: mycel.admin.v1.AdminInferenceCatalogService.SetModelEndpointCapabilityEnabled:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledResponse
-	84,  // 138: mycel.admin.v1.AdminInferenceCatalogService.DeleteModelEndpoint:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointResponse
-	85,  // 139: mycel.admin.v1.AdminInferenceCatalogService.DeleteModel:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelResponse
-	86,  // 140: mycel.admin.v1.AdminInferenceCatalogService.DeleteVectorStore:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteVectorStoreResponse
-	87,  // 141: mycel.admin.v1.AdminInferenceCatalogService.DeleteModelEndpointCapability:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointCapabilityResponse
-	115, // [115:142] is the sub-list for method output_type
-	88,  // [88:115] is the sub-list for method input_type
-	88,  // [88:88] is the sub-list for extension type_name
-	88,  // [88:88] is the sub-list for extension extendee
-	0,   // [0:88] is the sub-list for field type_name
+	54,  // 0: mycel.admin.v1.InferenceEndpoint.scope:type_name -> mycel.common.v1.ResourceScope
+	44,  // 1: mycel.admin.v1.InferenceEndpoint.labels:type_name -> mycel.admin.v1.InferenceEndpoint.LabelsEntry
+	55,  // 2: mycel.admin.v1.InferenceEndpoint.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 3: mycel.admin.v1.InferenceEndpoint.update_time:type_name -> google.protobuf.Timestamp
+	54,  // 4: mycel.admin.v1.InferenceCatalogModel.scope:type_name -> mycel.common.v1.ResourceScope
+	45,  // 5: mycel.admin.v1.InferenceCatalogModel.labels:type_name -> mycel.admin.v1.InferenceCatalogModel.LabelsEntry
+	55,  // 6: mycel.admin.v1.InferenceCatalogModel.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 7: mycel.admin.v1.InferenceCatalogModel.update_time:type_name -> google.protobuf.Timestamp
+	54,  // 8: mycel.admin.v1.InferenceCapability.scope:type_name -> mycel.common.v1.ResourceScope
+	46,  // 9: mycel.admin.v1.InferenceCapability.labels:type_name -> mycel.admin.v1.InferenceCapability.LabelsEntry
+	55,  // 10: mycel.admin.v1.InferenceCapability.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 11: mycel.admin.v1.InferenceCapability.update_time:type_name -> google.protobuf.Timestamp
+	54,  // 12: mycel.admin.v1.InferencePriceDefinition.scope:type_name -> mycel.common.v1.ResourceScope
+	47,  // 13: mycel.admin.v1.InferencePriceDefinition.labels:type_name -> mycel.admin.v1.InferencePriceDefinition.LabelsEntry
+	55,  // 14: mycel.admin.v1.InferencePriceDefinition.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 15: mycel.admin.v1.InferencePriceDefinition.update_time:type_name -> google.protobuf.Timestamp
+	56,  // 16: mycel.admin.v1.InferenceEndpointVersion.network_class:type_name -> mycel.common.v1.InferenceNetworkClass
+	57,  // 17: mycel.admin.v1.InferenceEndpointVersion.privacy_class:type_name -> mycel.common.v1.InferencePrivacyClass
+	58,  // 18: mycel.admin.v1.InferenceEndpointVersion.credential_auth_types:type_name -> mycel.common.v1.InferenceCredentialAuthType
+	59,  // 19: mycel.admin.v1.InferenceEndpointVersion.parameter_definitions:type_name -> mycel.common.v1.TypedParameterDefinition
+	48,  // 20: mycel.admin.v1.InferenceEndpointVersion.resolved_parameters:type_name -> mycel.admin.v1.InferenceEndpointVersion.ResolvedParametersEntry
+	60,  // 21: mycel.admin.v1.InferenceModelVersion.kind:type_name -> mycel.common.v1.InferenceModelKind
+	61,  // 22: mycel.admin.v1.InferenceModelVersion.preprocessing_contract:type_name -> mycel.common.v1.InferencePreprocessingContract
+	62,  // 23: mycel.admin.v1.InferenceModelVersion.output_contract:type_name -> mycel.common.v1.InferenceOutputContract
+	63,  // 24: mycel.admin.v1.InferenceCapabilityVersion.operation:type_name -> mycel.common.v1.InferenceOperation
+	64,  // 25: mycel.admin.v1.InferenceCapabilityVersion.batching_mode:type_name -> mycel.common.v1.InferenceBatchingMode
+	59,  // 26: mycel.admin.v1.InferenceCapabilityVersion.parameter_definitions:type_name -> mycel.common.v1.TypedParameterDefinition
+	49,  // 27: mycel.admin.v1.InferenceCapabilityVersion.default_parameters:type_name -> mycel.admin.v1.InferenceCapabilityVersion.DefaultParametersEntry
+	0,   // 28: mycel.admin.v1.InferenceCatalogVersion.resource_kind:type_name -> mycel.admin.v1.InferenceCatalogResourceKind
+	54,  // 29: mycel.admin.v1.InferenceCatalogVersion.scope:type_name -> mycel.common.v1.ResourceScope
+	5,   // 30: mycel.admin.v1.InferenceCatalogVersion.endpoint:type_name -> mycel.admin.v1.InferenceEndpointVersion
+	6,   // 31: mycel.admin.v1.InferenceCatalogVersion.model:type_name -> mycel.admin.v1.InferenceModelVersion
+	7,   // 32: mycel.admin.v1.InferenceCatalogVersion.capability:type_name -> mycel.admin.v1.InferenceCapabilityVersion
+	8,   // 33: mycel.admin.v1.InferenceCatalogVersion.price_definition:type_name -> mycel.admin.v1.InferencePriceDefinitionVersion
+	65,  // 34: mycel.admin.v1.InferenceCatalogVersion.resolved_dependencies:type_name -> mycel.common.v1.ResolvedDependency
+	66,  // 35: mycel.admin.v1.InferenceCatalogVersion.lifecycle:type_name -> mycel.common.v1.ResourceLifecycle
+	67,  // 36: mycel.admin.v1.InferenceCatalogVersion.readiness:type_name -> mycel.common.v1.ResourceReadiness
+	68,  // 37: mycel.admin.v1.InferenceCatalogVersion.diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
+	55,  // 38: mycel.admin.v1.InferenceCatalogVersion.create_time:type_name -> google.protobuf.Timestamp
+	55,  // 39: mycel.admin.v1.InferenceCatalogVersion.update_time:type_name -> google.protobuf.Timestamp
+	54,  // 40: mycel.admin.v1.CreateInferenceEndpointRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	5,   // 41: mycel.admin.v1.CreateInferenceEndpointRequest.initial_version:type_name -> mycel.admin.v1.InferenceEndpointVersion
+	50,  // 42: mycel.admin.v1.CreateInferenceEndpointRequest.labels:type_name -> mycel.admin.v1.CreateInferenceEndpointRequest.LabelsEntry
+	1,   // 43: mycel.admin.v1.CreateInferenceEndpointResponse.inference_endpoint:type_name -> mycel.admin.v1.InferenceEndpoint
+	9,   // 44: mycel.admin.v1.CreateInferenceEndpointResponse.initial_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 45: mycel.admin.v1.GetInferenceEndpointRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	1,   // 46: mycel.admin.v1.GetInferenceEndpointResponse.inference_endpoint:type_name -> mycel.admin.v1.InferenceEndpoint
+	9,   // 47: mycel.admin.v1.GetInferenceEndpointResponse.active_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 48: mycel.admin.v1.ListInferenceEndpointsRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	1,   // 49: mycel.admin.v1.ListInferenceEndpointsResponse.inference_endpoints:type_name -> mycel.admin.v1.InferenceEndpoint
+	54,  // 50: mycel.admin.v1.CreateInferenceModelRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	6,   // 51: mycel.admin.v1.CreateInferenceModelRequest.initial_version:type_name -> mycel.admin.v1.InferenceModelVersion
+	51,  // 52: mycel.admin.v1.CreateInferenceModelRequest.labels:type_name -> mycel.admin.v1.CreateInferenceModelRequest.LabelsEntry
+	2,   // 53: mycel.admin.v1.CreateInferenceModelResponse.inference_model:type_name -> mycel.admin.v1.InferenceCatalogModel
+	9,   // 54: mycel.admin.v1.CreateInferenceModelResponse.initial_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 55: mycel.admin.v1.GetInferenceModelRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	2,   // 56: mycel.admin.v1.GetInferenceModelResponse.inference_model:type_name -> mycel.admin.v1.InferenceCatalogModel
+	9,   // 57: mycel.admin.v1.GetInferenceModelResponse.active_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 58: mycel.admin.v1.ListInferenceModelsRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	60,  // 59: mycel.admin.v1.ListInferenceModelsRequest.kind:type_name -> mycel.common.v1.InferenceModelKind
+	2,   // 60: mycel.admin.v1.ListInferenceModelsResponse.inference_models:type_name -> mycel.admin.v1.InferenceCatalogModel
+	54,  // 61: mycel.admin.v1.CreateInferenceCapabilityRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	7,   // 62: mycel.admin.v1.CreateInferenceCapabilityRequest.initial_version:type_name -> mycel.admin.v1.InferenceCapabilityVersion
+	52,  // 63: mycel.admin.v1.CreateInferenceCapabilityRequest.labels:type_name -> mycel.admin.v1.CreateInferenceCapabilityRequest.LabelsEntry
+	3,   // 64: mycel.admin.v1.CreateInferenceCapabilityResponse.inference_capability:type_name -> mycel.admin.v1.InferenceCapability
+	9,   // 65: mycel.admin.v1.CreateInferenceCapabilityResponse.initial_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 66: mycel.admin.v1.GetInferenceCapabilityRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	3,   // 67: mycel.admin.v1.GetInferenceCapabilityResponse.inference_capability:type_name -> mycel.admin.v1.InferenceCapability
+	9,   // 68: mycel.admin.v1.GetInferenceCapabilityResponse.active_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 69: mycel.admin.v1.ListInferenceCapabilitiesRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	63,  // 70: mycel.admin.v1.ListInferenceCapabilitiesRequest.operation:type_name -> mycel.common.v1.InferenceOperation
+	3,   // 71: mycel.admin.v1.ListInferenceCapabilitiesResponse.inference_capabilities:type_name -> mycel.admin.v1.InferenceCapability
+	54,  // 72: mycel.admin.v1.CreateInferencePriceDefinitionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	8,   // 73: mycel.admin.v1.CreateInferencePriceDefinitionRequest.initial_version:type_name -> mycel.admin.v1.InferencePriceDefinitionVersion
+	53,  // 74: mycel.admin.v1.CreateInferencePriceDefinitionRequest.labels:type_name -> mycel.admin.v1.CreateInferencePriceDefinitionRequest.LabelsEntry
+	4,   // 75: mycel.admin.v1.CreateInferencePriceDefinitionResponse.inference_price_definition:type_name -> mycel.admin.v1.InferencePriceDefinition
+	9,   // 76: mycel.admin.v1.CreateInferencePriceDefinitionResponse.initial_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 77: mycel.admin.v1.GetInferencePriceDefinitionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	4,   // 78: mycel.admin.v1.GetInferencePriceDefinitionResponse.inference_price_definition:type_name -> mycel.admin.v1.InferencePriceDefinition
+	9,   // 79: mycel.admin.v1.GetInferencePriceDefinitionResponse.active_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 80: mycel.admin.v1.ListInferencePriceDefinitionsRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	4,   // 81: mycel.admin.v1.ListInferencePriceDefinitionsResponse.inference_price_definitions:type_name -> mycel.admin.v1.InferencePriceDefinition
+	54,  // 82: mycel.admin.v1.CreateInferenceCatalogVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	0,   // 83: mycel.admin.v1.CreateInferenceCatalogVersionRequest.resource_kind:type_name -> mycel.admin.v1.InferenceCatalogResourceKind
+	5,   // 84: mycel.admin.v1.CreateInferenceCatalogVersionRequest.endpoint:type_name -> mycel.admin.v1.InferenceEndpointVersion
+	6,   // 85: mycel.admin.v1.CreateInferenceCatalogVersionRequest.model:type_name -> mycel.admin.v1.InferenceModelVersion
+	7,   // 86: mycel.admin.v1.CreateInferenceCatalogVersionRequest.capability:type_name -> mycel.admin.v1.InferenceCapabilityVersion
+	8,   // 87: mycel.admin.v1.CreateInferenceCatalogVersionRequest.price_definition:type_name -> mycel.admin.v1.InferencePriceDefinitionVersion
+	69,  // 88: mycel.admin.v1.CreateInferenceCatalogVersionRequest.resource_precondition:type_name -> mycel.common.v1.EtagPrecondition
+	9,   // 89: mycel.admin.v1.CreateInferenceCatalogVersionResponse.inference_catalog_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 90: mycel.admin.v1.GetInferenceCatalogVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	9,   // 91: mycel.admin.v1.GetInferenceCatalogVersionResponse.inference_catalog_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 92: mycel.admin.v1.ListInferenceCatalogVersionsRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	0,   // 93: mycel.admin.v1.ListInferenceCatalogVersionsRequest.resource_kind:type_name -> mycel.admin.v1.InferenceCatalogResourceKind
+	66,  // 94: mycel.admin.v1.ListInferenceCatalogVersionsRequest.lifecycle:type_name -> mycel.common.v1.ResourceLifecycle
+	9,   // 95: mycel.admin.v1.ListInferenceCatalogVersionsResponse.inference_catalog_versions:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 96: mycel.admin.v1.ActivateInferenceCatalogVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	69,  // 97: mycel.admin.v1.ActivateInferenceCatalogVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
+	9,   // 98: mycel.admin.v1.ActivateInferenceCatalogVersionResponse.inference_catalog_version:type_name -> mycel.admin.v1.InferenceCatalogVersion
+	54,  // 99: mycel.admin.v1.RetireInferenceCatalogVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	69,  // 100: mycel.admin.v1.RetireInferenceCatalogVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
+	70,  // 101: mycel.admin.v1.RetireInferenceCatalogVersionResponse.operation:type_name -> mycel.common.v1.LongRunningOperation
+	71,  // 102: mycel.admin.v1.InferenceEndpointVersion.ResolvedParametersEntry.value:type_name -> mycel.common.v1.ParameterValue
+	71,  // 103: mycel.admin.v1.InferenceCapabilityVersion.DefaultParametersEntry.value:type_name -> mycel.common.v1.ParameterValue
+	10,  // 104: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceEndpoint:input_type -> mycel.admin.v1.CreateInferenceEndpointRequest
+	12,  // 105: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceEndpoint:input_type -> mycel.admin.v1.GetInferenceEndpointRequest
+	14,  // 106: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceEndpoints:input_type -> mycel.admin.v1.ListInferenceEndpointsRequest
+	16,  // 107: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceModel:input_type -> mycel.admin.v1.CreateInferenceModelRequest
+	18,  // 108: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceModel:input_type -> mycel.admin.v1.GetInferenceModelRequest
+	20,  // 109: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceModels:input_type -> mycel.admin.v1.ListInferenceModelsRequest
+	22,  // 110: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceCapability:input_type -> mycel.admin.v1.CreateInferenceCapabilityRequest
+	24,  // 111: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceCapability:input_type -> mycel.admin.v1.GetInferenceCapabilityRequest
+	26,  // 112: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceCapabilities:input_type -> mycel.admin.v1.ListInferenceCapabilitiesRequest
+	28,  // 113: mycel.admin.v1.AdminInferenceCatalogService.CreateInferencePriceDefinition:input_type -> mycel.admin.v1.CreateInferencePriceDefinitionRequest
+	30,  // 114: mycel.admin.v1.AdminInferenceCatalogService.GetInferencePriceDefinition:input_type -> mycel.admin.v1.GetInferencePriceDefinitionRequest
+	32,  // 115: mycel.admin.v1.AdminInferenceCatalogService.ListInferencePriceDefinitions:input_type -> mycel.admin.v1.ListInferencePriceDefinitionsRequest
+	34,  // 116: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceCatalogVersion:input_type -> mycel.admin.v1.CreateInferenceCatalogVersionRequest
+	36,  // 117: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceCatalogVersion:input_type -> mycel.admin.v1.GetInferenceCatalogVersionRequest
+	38,  // 118: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceCatalogVersions:input_type -> mycel.admin.v1.ListInferenceCatalogVersionsRequest
+	40,  // 119: mycel.admin.v1.AdminInferenceCatalogService.ActivateInferenceCatalogVersion:input_type -> mycel.admin.v1.ActivateInferenceCatalogVersionRequest
+	42,  // 120: mycel.admin.v1.AdminInferenceCatalogService.RetireInferenceCatalogVersion:input_type -> mycel.admin.v1.RetireInferenceCatalogVersionRequest
+	72,  // 121: mycel.admin.v1.AdminInferenceCatalogService.ApplyInferencePackage:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceApplyInferencePackageRequest
+	73,  // 122: mycel.admin.v1.AdminInferenceCatalogService.ListInferencePackages:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListInferencePackagesRequest
+	74,  // 123: mycel.admin.v1.AdminInferenceCatalogService.ListModelEndpoints:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointsRequest
+	75,  // 124: mycel.admin.v1.AdminInferenceCatalogService.ListModels:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelsRequest
+	76,  // 125: mycel.admin.v1.AdminInferenceCatalogService.ListVectorStores:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListVectorStoresRequest
+	77,  // 126: mycel.admin.v1.AdminInferenceCatalogService.ListModelEndpointCapabilities:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointCapabilitiesRequest
+	78,  // 127: mycel.admin.v1.AdminInferenceCatalogService.SetModelEndpointEnabled:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointEnabledRequest
+	79,  // 128: mycel.admin.v1.AdminInferenceCatalogService.SetVectorStoreEnabled:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetVectorStoreEnabledRequest
+	80,  // 129: mycel.admin.v1.AdminInferenceCatalogService.SetModelEndpointCapabilityEnabled:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledRequest
+	81,  // 130: mycel.admin.v1.AdminInferenceCatalogService.DeleteModelEndpoint:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointRequest
+	82,  // 131: mycel.admin.v1.AdminInferenceCatalogService.DeleteModel:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelRequest
+	83,  // 132: mycel.admin.v1.AdminInferenceCatalogService.DeleteVectorStore:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteVectorStoreRequest
+	84,  // 133: mycel.admin.v1.AdminInferenceCatalogService.DeleteModelEndpointCapability:input_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointCapabilityRequest
+	11,  // 134: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceEndpoint:output_type -> mycel.admin.v1.CreateInferenceEndpointResponse
+	13,  // 135: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceEndpoint:output_type -> mycel.admin.v1.GetInferenceEndpointResponse
+	15,  // 136: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceEndpoints:output_type -> mycel.admin.v1.ListInferenceEndpointsResponse
+	17,  // 137: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceModel:output_type -> mycel.admin.v1.CreateInferenceModelResponse
+	19,  // 138: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceModel:output_type -> mycel.admin.v1.GetInferenceModelResponse
+	21,  // 139: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceModels:output_type -> mycel.admin.v1.ListInferenceModelsResponse
+	23,  // 140: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceCapability:output_type -> mycel.admin.v1.CreateInferenceCapabilityResponse
+	25,  // 141: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceCapability:output_type -> mycel.admin.v1.GetInferenceCapabilityResponse
+	27,  // 142: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceCapabilities:output_type -> mycel.admin.v1.ListInferenceCapabilitiesResponse
+	29,  // 143: mycel.admin.v1.AdminInferenceCatalogService.CreateInferencePriceDefinition:output_type -> mycel.admin.v1.CreateInferencePriceDefinitionResponse
+	31,  // 144: mycel.admin.v1.AdminInferenceCatalogService.GetInferencePriceDefinition:output_type -> mycel.admin.v1.GetInferencePriceDefinitionResponse
+	33,  // 145: mycel.admin.v1.AdminInferenceCatalogService.ListInferencePriceDefinitions:output_type -> mycel.admin.v1.ListInferencePriceDefinitionsResponse
+	35,  // 146: mycel.admin.v1.AdminInferenceCatalogService.CreateInferenceCatalogVersion:output_type -> mycel.admin.v1.CreateInferenceCatalogVersionResponse
+	37,  // 147: mycel.admin.v1.AdminInferenceCatalogService.GetInferenceCatalogVersion:output_type -> mycel.admin.v1.GetInferenceCatalogVersionResponse
+	39,  // 148: mycel.admin.v1.AdminInferenceCatalogService.ListInferenceCatalogVersions:output_type -> mycel.admin.v1.ListInferenceCatalogVersionsResponse
+	41,  // 149: mycel.admin.v1.AdminInferenceCatalogService.ActivateInferenceCatalogVersion:output_type -> mycel.admin.v1.ActivateInferenceCatalogVersionResponse
+	43,  // 150: mycel.admin.v1.AdminInferenceCatalogService.RetireInferenceCatalogVersion:output_type -> mycel.admin.v1.RetireInferenceCatalogVersionResponse
+	85,  // 151: mycel.admin.v1.AdminInferenceCatalogService.ApplyInferencePackage:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceApplyInferencePackageResponse
+	86,  // 152: mycel.admin.v1.AdminInferenceCatalogService.ListInferencePackages:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListInferencePackagesResponse
+	87,  // 153: mycel.admin.v1.AdminInferenceCatalogService.ListModelEndpoints:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointsResponse
+	88,  // 154: mycel.admin.v1.AdminInferenceCatalogService.ListModels:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelsResponse
+	89,  // 155: mycel.admin.v1.AdminInferenceCatalogService.ListVectorStores:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListVectorStoresResponse
+	90,  // 156: mycel.admin.v1.AdminInferenceCatalogService.ListModelEndpointCapabilities:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceListModelEndpointCapabilitiesResponse
+	91,  // 157: mycel.admin.v1.AdminInferenceCatalogService.SetModelEndpointEnabled:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointEnabledResponse
+	92,  // 158: mycel.admin.v1.AdminInferenceCatalogService.SetVectorStoreEnabled:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetVectorStoreEnabledResponse
+	93,  // 159: mycel.admin.v1.AdminInferenceCatalogService.SetModelEndpointCapabilityEnabled:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceSetModelEndpointCapabilityEnabledResponse
+	94,  // 160: mycel.admin.v1.AdminInferenceCatalogService.DeleteModelEndpoint:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointResponse
+	95,  // 161: mycel.admin.v1.AdminInferenceCatalogService.DeleteModel:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelResponse
+	96,  // 162: mycel.admin.v1.AdminInferenceCatalogService.DeleteVectorStore:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteVectorStoreResponse
+	97,  // 163: mycel.admin.v1.AdminInferenceCatalogService.DeleteModelEndpointCapability:output_type -> mycel.admin.v1.AdminInferenceCatalogServiceDeleteModelEndpointCapabilityResponse
+	134, // [134:164] is the sub-list for method output_type
+	104, // [104:134] is the sub-list for method input_type
+	104, // [104:104] is the sub-list for extension type_name
+	104, // [104:104] is the sub-list for extension extendee
+	0,   // [0:104] is the sub-list for field type_name
 }
 
 func init() { file_mycel_admin_v1_inference_catalog_proto_init() }
@@ -3281,15 +3982,17 @@ func file_mycel_admin_v1_inference_catalog_proto_init() {
 		return
 	}
 	file_mycel_admin_v1_inference_proto_init()
-	file_mycel_admin_v1_inference_catalog_proto_msgTypes[6].OneofWrappers = []any{
+	file_mycel_admin_v1_inference_catalog_proto_msgTypes[8].OneofWrappers = []any{
 		(*InferenceCatalogVersion_Endpoint)(nil),
 		(*InferenceCatalogVersion_Model)(nil),
 		(*InferenceCatalogVersion_Capability)(nil),
+		(*InferenceCatalogVersion_PriceDefinition)(nil),
 	}
-	file_mycel_admin_v1_inference_catalog_proto_msgTypes[25].OneofWrappers = []any{
+	file_mycel_admin_v1_inference_catalog_proto_msgTypes[33].OneofWrappers = []any{
 		(*CreateInferenceCatalogVersionRequest_Endpoint)(nil),
 		(*CreateInferenceCatalogVersionRequest_Model)(nil),
 		(*CreateInferenceCatalogVersionRequest_Capability)(nil),
+		(*CreateInferenceCatalogVersionRequest_PriceDefinition)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -3297,7 +4000,7 @@ func file_mycel_admin_v1_inference_catalog_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_admin_v1_inference_catalog_proto_rawDesc), len(file_mycel_admin_v1_inference_catalog_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   43,
+			NumMessages:   53,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
