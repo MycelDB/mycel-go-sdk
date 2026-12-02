@@ -4,7 +4,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             (unknown)
-// source: mycel/admin/v1/inference.proto
+// source: mycel/admin/v1/inference_catalog.proto
 
 package adminv1
 
@@ -21,6 +21,20 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	AdminInferenceCatalogService_CreateInferenceEndpoint_FullMethodName           = "/mycel.admin.v1.AdminInferenceCatalogService/CreateInferenceEndpoint"
+	AdminInferenceCatalogService_GetInferenceEndpoint_FullMethodName              = "/mycel.admin.v1.AdminInferenceCatalogService/GetInferenceEndpoint"
+	AdminInferenceCatalogService_ListInferenceEndpoints_FullMethodName            = "/mycel.admin.v1.AdminInferenceCatalogService/ListInferenceEndpoints"
+	AdminInferenceCatalogService_CreateInferenceModel_FullMethodName              = "/mycel.admin.v1.AdminInferenceCatalogService/CreateInferenceModel"
+	AdminInferenceCatalogService_GetInferenceModel_FullMethodName                 = "/mycel.admin.v1.AdminInferenceCatalogService/GetInferenceModel"
+	AdminInferenceCatalogService_ListInferenceModels_FullMethodName               = "/mycel.admin.v1.AdminInferenceCatalogService/ListInferenceModels"
+	AdminInferenceCatalogService_CreateInferenceCapability_FullMethodName         = "/mycel.admin.v1.AdminInferenceCatalogService/CreateInferenceCapability"
+	AdminInferenceCatalogService_GetInferenceCapability_FullMethodName            = "/mycel.admin.v1.AdminInferenceCatalogService/GetInferenceCapability"
+	AdminInferenceCatalogService_ListInferenceCapabilities_FullMethodName         = "/mycel.admin.v1.AdminInferenceCatalogService/ListInferenceCapabilities"
+	AdminInferenceCatalogService_CreateInferenceCatalogVersion_FullMethodName     = "/mycel.admin.v1.AdminInferenceCatalogService/CreateInferenceCatalogVersion"
+	AdminInferenceCatalogService_GetInferenceCatalogVersion_FullMethodName        = "/mycel.admin.v1.AdminInferenceCatalogService/GetInferenceCatalogVersion"
+	AdminInferenceCatalogService_ListInferenceCatalogVersions_FullMethodName      = "/mycel.admin.v1.AdminInferenceCatalogService/ListInferenceCatalogVersions"
+	AdminInferenceCatalogService_ActivateInferenceCatalogVersion_FullMethodName   = "/mycel.admin.v1.AdminInferenceCatalogService/ActivateInferenceCatalogVersion"
+	AdminInferenceCatalogService_RetireInferenceCatalogVersion_FullMethodName     = "/mycel.admin.v1.AdminInferenceCatalogService/RetireInferenceCatalogVersion"
 	AdminInferenceCatalogService_ApplyInferencePackage_FullMethodName             = "/mycel.admin.v1.AdminInferenceCatalogService/ApplyInferencePackage"
 	AdminInferenceCatalogService_ListInferencePackages_FullMethodName             = "/mycel.admin.v1.AdminInferenceCatalogService/ListInferencePackages"
 	AdminInferenceCatalogService_ListModelEndpoints_FullMethodName                = "/mycel.admin.v1.AdminInferenceCatalogService/ListModelEndpoints"
@@ -40,10 +54,23 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// AdminInferenceCatalogService manages system-level model catalog resources used
-// by intelligence access profiles, semantic generation rules, semantic search,
-// and graph automations.
+// AdminInferenceCatalogService owns replacement versioned inference catalog
+// resources and retains legacy catalog RPCs during migration.
 type AdminInferenceCatalogServiceClient interface {
+	CreateInferenceEndpoint(ctx context.Context, in *CreateInferenceEndpointRequest, opts ...grpc.CallOption) (*CreateInferenceEndpointResponse, error)
+	GetInferenceEndpoint(ctx context.Context, in *GetInferenceEndpointRequest, opts ...grpc.CallOption) (*GetInferenceEndpointResponse, error)
+	ListInferenceEndpoints(ctx context.Context, in *ListInferenceEndpointsRequest, opts ...grpc.CallOption) (*ListInferenceEndpointsResponse, error)
+	CreateInferenceModel(ctx context.Context, in *CreateInferenceModelRequest, opts ...grpc.CallOption) (*CreateInferenceModelResponse, error)
+	GetInferenceModel(ctx context.Context, in *GetInferenceModelRequest, opts ...grpc.CallOption) (*GetInferenceModelResponse, error)
+	ListInferenceModels(ctx context.Context, in *ListInferenceModelsRequest, opts ...grpc.CallOption) (*ListInferenceModelsResponse, error)
+	CreateInferenceCapability(ctx context.Context, in *CreateInferenceCapabilityRequest, opts ...grpc.CallOption) (*CreateInferenceCapabilityResponse, error)
+	GetInferenceCapability(ctx context.Context, in *GetInferenceCapabilityRequest, opts ...grpc.CallOption) (*GetInferenceCapabilityResponse, error)
+	ListInferenceCapabilities(ctx context.Context, in *ListInferenceCapabilitiesRequest, opts ...grpc.CallOption) (*ListInferenceCapabilitiesResponse, error)
+	CreateInferenceCatalogVersion(ctx context.Context, in *CreateInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*CreateInferenceCatalogVersionResponse, error)
+	GetInferenceCatalogVersion(ctx context.Context, in *GetInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*GetInferenceCatalogVersionResponse, error)
+	ListInferenceCatalogVersions(ctx context.Context, in *ListInferenceCatalogVersionsRequest, opts ...grpc.CallOption) (*ListInferenceCatalogVersionsResponse, error)
+	ActivateInferenceCatalogVersion(ctx context.Context, in *ActivateInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*ActivateInferenceCatalogVersionResponse, error)
+	RetireInferenceCatalogVersion(ctx context.Context, in *RetireInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*RetireInferenceCatalogVersionResponse, error)
 	ApplyInferencePackage(ctx context.Context, in *AdminInferenceCatalogServiceApplyInferencePackageRequest, opts ...grpc.CallOption) (*AdminInferenceCatalogServiceApplyInferencePackageResponse, error)
 	ListInferencePackages(ctx context.Context, in *AdminInferenceCatalogServiceListInferencePackagesRequest, opts ...grpc.CallOption) (*AdminInferenceCatalogServiceListInferencePackagesResponse, error)
 	ListModelEndpoints(ctx context.Context, in *AdminInferenceCatalogServiceListModelEndpointsRequest, opts ...grpc.CallOption) (*AdminInferenceCatalogServiceListModelEndpointsResponse, error)
@@ -65,6 +92,146 @@ type adminInferenceCatalogServiceClient struct {
 
 func NewAdminInferenceCatalogServiceClient(cc grpc.ClientConnInterface) AdminInferenceCatalogServiceClient {
 	return &adminInferenceCatalogServiceClient{cc}
+}
+
+func (c *adminInferenceCatalogServiceClient) CreateInferenceEndpoint(ctx context.Context, in *CreateInferenceEndpointRequest, opts ...grpc.CallOption) (*CreateInferenceEndpointResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateInferenceEndpointResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_CreateInferenceEndpoint_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) GetInferenceEndpoint(ctx context.Context, in *GetInferenceEndpointRequest, opts ...grpc.CallOption) (*GetInferenceEndpointResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInferenceEndpointResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_GetInferenceEndpoint_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) ListInferenceEndpoints(ctx context.Context, in *ListInferenceEndpointsRequest, opts ...grpc.CallOption) (*ListInferenceEndpointsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListInferenceEndpointsResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_ListInferenceEndpoints_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) CreateInferenceModel(ctx context.Context, in *CreateInferenceModelRequest, opts ...grpc.CallOption) (*CreateInferenceModelResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateInferenceModelResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_CreateInferenceModel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) GetInferenceModel(ctx context.Context, in *GetInferenceModelRequest, opts ...grpc.CallOption) (*GetInferenceModelResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInferenceModelResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_GetInferenceModel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) ListInferenceModels(ctx context.Context, in *ListInferenceModelsRequest, opts ...grpc.CallOption) (*ListInferenceModelsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListInferenceModelsResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_ListInferenceModels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) CreateInferenceCapability(ctx context.Context, in *CreateInferenceCapabilityRequest, opts ...grpc.CallOption) (*CreateInferenceCapabilityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateInferenceCapabilityResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_CreateInferenceCapability_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) GetInferenceCapability(ctx context.Context, in *GetInferenceCapabilityRequest, opts ...grpc.CallOption) (*GetInferenceCapabilityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInferenceCapabilityResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_GetInferenceCapability_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) ListInferenceCapabilities(ctx context.Context, in *ListInferenceCapabilitiesRequest, opts ...grpc.CallOption) (*ListInferenceCapabilitiesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListInferenceCapabilitiesResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_ListInferenceCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) CreateInferenceCatalogVersion(ctx context.Context, in *CreateInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*CreateInferenceCatalogVersionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateInferenceCatalogVersionResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_CreateInferenceCatalogVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) GetInferenceCatalogVersion(ctx context.Context, in *GetInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*GetInferenceCatalogVersionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInferenceCatalogVersionResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_GetInferenceCatalogVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) ListInferenceCatalogVersions(ctx context.Context, in *ListInferenceCatalogVersionsRequest, opts ...grpc.CallOption) (*ListInferenceCatalogVersionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListInferenceCatalogVersionsResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_ListInferenceCatalogVersions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) ActivateInferenceCatalogVersion(ctx context.Context, in *ActivateInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*ActivateInferenceCatalogVersionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivateInferenceCatalogVersionResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_ActivateInferenceCatalogVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminInferenceCatalogServiceClient) RetireInferenceCatalogVersion(ctx context.Context, in *RetireInferenceCatalogVersionRequest, opts ...grpc.CallOption) (*RetireInferenceCatalogVersionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RetireInferenceCatalogVersionResponse)
+	err := c.cc.Invoke(ctx, AdminInferenceCatalogService_RetireInferenceCatalogVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *adminInferenceCatalogServiceClient) ApplyInferencePackage(ctx context.Context, in *AdminInferenceCatalogServiceApplyInferencePackageRequest, opts ...grpc.CallOption) (*AdminInferenceCatalogServiceApplyInferencePackageResponse, error) {
@@ -201,10 +368,23 @@ func (c *adminInferenceCatalogServiceClient) DeleteModelEndpointCapability(ctx c
 // All implementations must embed UnimplementedAdminInferenceCatalogServiceServer
 // for forward compatibility.
 //
-// AdminInferenceCatalogService manages system-level model catalog resources used
-// by intelligence access profiles, semantic generation rules, semantic search,
-// and graph automations.
+// AdminInferenceCatalogService owns replacement versioned inference catalog
+// resources and retains legacy catalog RPCs during migration.
 type AdminInferenceCatalogServiceServer interface {
+	CreateInferenceEndpoint(context.Context, *CreateInferenceEndpointRequest) (*CreateInferenceEndpointResponse, error)
+	GetInferenceEndpoint(context.Context, *GetInferenceEndpointRequest) (*GetInferenceEndpointResponse, error)
+	ListInferenceEndpoints(context.Context, *ListInferenceEndpointsRequest) (*ListInferenceEndpointsResponse, error)
+	CreateInferenceModel(context.Context, *CreateInferenceModelRequest) (*CreateInferenceModelResponse, error)
+	GetInferenceModel(context.Context, *GetInferenceModelRequest) (*GetInferenceModelResponse, error)
+	ListInferenceModels(context.Context, *ListInferenceModelsRequest) (*ListInferenceModelsResponse, error)
+	CreateInferenceCapability(context.Context, *CreateInferenceCapabilityRequest) (*CreateInferenceCapabilityResponse, error)
+	GetInferenceCapability(context.Context, *GetInferenceCapabilityRequest) (*GetInferenceCapabilityResponse, error)
+	ListInferenceCapabilities(context.Context, *ListInferenceCapabilitiesRequest) (*ListInferenceCapabilitiesResponse, error)
+	CreateInferenceCatalogVersion(context.Context, *CreateInferenceCatalogVersionRequest) (*CreateInferenceCatalogVersionResponse, error)
+	GetInferenceCatalogVersion(context.Context, *GetInferenceCatalogVersionRequest) (*GetInferenceCatalogVersionResponse, error)
+	ListInferenceCatalogVersions(context.Context, *ListInferenceCatalogVersionsRequest) (*ListInferenceCatalogVersionsResponse, error)
+	ActivateInferenceCatalogVersion(context.Context, *ActivateInferenceCatalogVersionRequest) (*ActivateInferenceCatalogVersionResponse, error)
+	RetireInferenceCatalogVersion(context.Context, *RetireInferenceCatalogVersionRequest) (*RetireInferenceCatalogVersionResponse, error)
 	ApplyInferencePackage(context.Context, *AdminInferenceCatalogServiceApplyInferencePackageRequest) (*AdminInferenceCatalogServiceApplyInferencePackageResponse, error)
 	ListInferencePackages(context.Context, *AdminInferenceCatalogServiceListInferencePackagesRequest) (*AdminInferenceCatalogServiceListInferencePackagesResponse, error)
 	ListModelEndpoints(context.Context, *AdminInferenceCatalogServiceListModelEndpointsRequest) (*AdminInferenceCatalogServiceListModelEndpointsResponse, error)
@@ -228,6 +408,48 @@ type AdminInferenceCatalogServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedAdminInferenceCatalogServiceServer struct{}
 
+func (UnimplementedAdminInferenceCatalogServiceServer) CreateInferenceEndpoint(context.Context, *CreateInferenceEndpointRequest) (*CreateInferenceEndpointResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateInferenceEndpoint not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) GetInferenceEndpoint(context.Context, *GetInferenceEndpointRequest) (*GetInferenceEndpointResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInferenceEndpoint not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) ListInferenceEndpoints(context.Context, *ListInferenceEndpointsRequest) (*ListInferenceEndpointsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListInferenceEndpoints not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) CreateInferenceModel(context.Context, *CreateInferenceModelRequest) (*CreateInferenceModelResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateInferenceModel not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) GetInferenceModel(context.Context, *GetInferenceModelRequest) (*GetInferenceModelResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInferenceModel not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) ListInferenceModels(context.Context, *ListInferenceModelsRequest) (*ListInferenceModelsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListInferenceModels not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) CreateInferenceCapability(context.Context, *CreateInferenceCapabilityRequest) (*CreateInferenceCapabilityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateInferenceCapability not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) GetInferenceCapability(context.Context, *GetInferenceCapabilityRequest) (*GetInferenceCapabilityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInferenceCapability not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) ListInferenceCapabilities(context.Context, *ListInferenceCapabilitiesRequest) (*ListInferenceCapabilitiesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListInferenceCapabilities not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) CreateInferenceCatalogVersion(context.Context, *CreateInferenceCatalogVersionRequest) (*CreateInferenceCatalogVersionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateInferenceCatalogVersion not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) GetInferenceCatalogVersion(context.Context, *GetInferenceCatalogVersionRequest) (*GetInferenceCatalogVersionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInferenceCatalogVersion not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) ListInferenceCatalogVersions(context.Context, *ListInferenceCatalogVersionsRequest) (*ListInferenceCatalogVersionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListInferenceCatalogVersions not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) ActivateInferenceCatalogVersion(context.Context, *ActivateInferenceCatalogVersionRequest) (*ActivateInferenceCatalogVersionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ActivateInferenceCatalogVersion not implemented")
+}
+func (UnimplementedAdminInferenceCatalogServiceServer) RetireInferenceCatalogVersion(context.Context, *RetireInferenceCatalogVersionRequest) (*RetireInferenceCatalogVersionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RetireInferenceCatalogVersion not implemented")
+}
 func (UnimplementedAdminInferenceCatalogServiceServer) ApplyInferencePackage(context.Context, *AdminInferenceCatalogServiceApplyInferencePackageRequest) (*AdminInferenceCatalogServiceApplyInferencePackageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ApplyInferencePackage not implemented")
 }
@@ -287,6 +509,258 @@ func RegisterAdminInferenceCatalogServiceServer(s grpc.ServiceRegistrar, srv Adm
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&AdminInferenceCatalogService_ServiceDesc, srv)
+}
+
+func _AdminInferenceCatalogService_CreateInferenceEndpoint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateInferenceEndpointRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferenceEndpoint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_CreateInferenceEndpoint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferenceEndpoint(ctx, req.(*CreateInferenceEndpointRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_GetInferenceEndpoint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInferenceEndpointRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferenceEndpoint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_GetInferenceEndpoint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferenceEndpoint(ctx, req.(*GetInferenceEndpointRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_ListInferenceEndpoints_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListInferenceEndpointsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferenceEndpoints(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_ListInferenceEndpoints_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferenceEndpoints(ctx, req.(*ListInferenceEndpointsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_CreateInferenceModel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateInferenceModelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferenceModel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_CreateInferenceModel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferenceModel(ctx, req.(*CreateInferenceModelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_GetInferenceModel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInferenceModelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferenceModel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_GetInferenceModel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferenceModel(ctx, req.(*GetInferenceModelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_ListInferenceModels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListInferenceModelsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferenceModels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_ListInferenceModels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferenceModels(ctx, req.(*ListInferenceModelsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_CreateInferenceCapability_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateInferenceCapabilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferenceCapability(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_CreateInferenceCapability_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferenceCapability(ctx, req.(*CreateInferenceCapabilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_GetInferenceCapability_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInferenceCapabilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferenceCapability(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_GetInferenceCapability_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferenceCapability(ctx, req.(*GetInferenceCapabilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_ListInferenceCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListInferenceCapabilitiesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferenceCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_ListInferenceCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferenceCapabilities(ctx, req.(*ListInferenceCapabilitiesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_CreateInferenceCatalogVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateInferenceCatalogVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferenceCatalogVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_CreateInferenceCatalogVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).CreateInferenceCatalogVersion(ctx, req.(*CreateInferenceCatalogVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_GetInferenceCatalogVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInferenceCatalogVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferenceCatalogVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_GetInferenceCatalogVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).GetInferenceCatalogVersion(ctx, req.(*GetInferenceCatalogVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_ListInferenceCatalogVersions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListInferenceCatalogVersionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferenceCatalogVersions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_ListInferenceCatalogVersions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).ListInferenceCatalogVersions(ctx, req.(*ListInferenceCatalogVersionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_ActivateInferenceCatalogVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateInferenceCatalogVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).ActivateInferenceCatalogVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_ActivateInferenceCatalogVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).ActivateInferenceCatalogVersion(ctx, req.(*ActivateInferenceCatalogVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminInferenceCatalogService_RetireInferenceCatalogVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RetireInferenceCatalogVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminInferenceCatalogServiceServer).RetireInferenceCatalogVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminInferenceCatalogService_RetireInferenceCatalogVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminInferenceCatalogServiceServer).RetireInferenceCatalogVersion(ctx, req.(*RetireInferenceCatalogVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _AdminInferenceCatalogService_ApplyInferencePackage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -531,6 +1005,62 @@ var AdminInferenceCatalogService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*AdminInferenceCatalogServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
+			MethodName: "CreateInferenceEndpoint",
+			Handler:    _AdminInferenceCatalogService_CreateInferenceEndpoint_Handler,
+		},
+		{
+			MethodName: "GetInferenceEndpoint",
+			Handler:    _AdminInferenceCatalogService_GetInferenceEndpoint_Handler,
+		},
+		{
+			MethodName: "ListInferenceEndpoints",
+			Handler:    _AdminInferenceCatalogService_ListInferenceEndpoints_Handler,
+		},
+		{
+			MethodName: "CreateInferenceModel",
+			Handler:    _AdminInferenceCatalogService_CreateInferenceModel_Handler,
+		},
+		{
+			MethodName: "GetInferenceModel",
+			Handler:    _AdminInferenceCatalogService_GetInferenceModel_Handler,
+		},
+		{
+			MethodName: "ListInferenceModels",
+			Handler:    _AdminInferenceCatalogService_ListInferenceModels_Handler,
+		},
+		{
+			MethodName: "CreateInferenceCapability",
+			Handler:    _AdminInferenceCatalogService_CreateInferenceCapability_Handler,
+		},
+		{
+			MethodName: "GetInferenceCapability",
+			Handler:    _AdminInferenceCatalogService_GetInferenceCapability_Handler,
+		},
+		{
+			MethodName: "ListInferenceCapabilities",
+			Handler:    _AdminInferenceCatalogService_ListInferenceCapabilities_Handler,
+		},
+		{
+			MethodName: "CreateInferenceCatalogVersion",
+			Handler:    _AdminInferenceCatalogService_CreateInferenceCatalogVersion_Handler,
+		},
+		{
+			MethodName: "GetInferenceCatalogVersion",
+			Handler:    _AdminInferenceCatalogService_GetInferenceCatalogVersion_Handler,
+		},
+		{
+			MethodName: "ListInferenceCatalogVersions",
+			Handler:    _AdminInferenceCatalogService_ListInferenceCatalogVersions_Handler,
+		},
+		{
+			MethodName: "ActivateInferenceCatalogVersion",
+			Handler:    _AdminInferenceCatalogService_ActivateInferenceCatalogVersion_Handler,
+		},
+		{
+			MethodName: "RetireInferenceCatalogVersion",
+			Handler:    _AdminInferenceCatalogService_RetireInferenceCatalogVersion_Handler,
+		},
+		{
 			MethodName: "ApplyInferencePackage",
 			Handler:    _AdminInferenceCatalogService_ApplyInferencePackage_Handler,
 		},
@@ -584,5 +1114,5 @@ var AdminInferenceCatalogService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "mycel/admin/v1/inference.proto",
+	Metadata: "mycel/admin/v1/inference_catalog.proto",
 }
