@@ -234,6 +234,10 @@ func (f *fakeTransactionServiceClient) GetTransaction(ctx context.Context, in *c
 	return nil, nil
 }
 
+func (f *fakeTransactionServiceClient) GetCommitOutcome(ctx context.Context, in *clientv1.GetCommitOutcomeRequest, opts ...grpc.CallOption) (*clientv1.GetCommitOutcomeResponse, error) {
+	return nil, nil
+}
+
 func (f *fakeTransactionServiceClient) CommitTransaction(ctx context.Context, in *clientv1.CommitTransactionRequest, opts ...grpc.CallOption) (*clientv1.CommitTransactionResponse, error) {
 	f.commitRequest = in
 	f.commitRequests = append(f.commitRequests, in)

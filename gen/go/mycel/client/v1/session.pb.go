@@ -26,6 +26,58 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type CommitOutcomeStatus int32
+
+const (
+	CommitOutcomeStatus_COMMIT_OUTCOME_STATUS_UNSPECIFIED CommitOutcomeStatus = 0
+	// No exact retained match was found (for example, the record expired, the
+	// key was reused, or the original request did not commit). Do not replay a
+	// write on the strength of this result alone.
+	CommitOutcomeStatus_COMMIT_OUTCOME_STATUS_UNKNOWN   CommitOutcomeStatus = 1
+	CommitOutcomeStatus_COMMIT_OUTCOME_STATUS_COMMITTED CommitOutcomeStatus = 2
+)
+
+// Enum value maps for CommitOutcomeStatus.
+var (
+	CommitOutcomeStatus_name = map[int32]string{
+		0: "COMMIT_OUTCOME_STATUS_UNSPECIFIED",
+		1: "COMMIT_OUTCOME_STATUS_UNKNOWN",
+		2: "COMMIT_OUTCOME_STATUS_COMMITTED",
+	}
+	CommitOutcomeStatus_value = map[string]int32{
+		"COMMIT_OUTCOME_STATUS_UNSPECIFIED": 0,
+		"COMMIT_OUTCOME_STATUS_UNKNOWN":     1,
+		"COMMIT_OUTCOME_STATUS_COMMITTED":   2,
+	}
+)
+
+func (x CommitOutcomeStatus) Enum() *CommitOutcomeStatus {
+	p := new(CommitOutcomeStatus)
+	*p = x
+	return p
+}
+
+func (x CommitOutcomeStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CommitOutcomeStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_client_v1_session_proto_enumTypes[0].Descriptor()
+}
+
+func (CommitOutcomeStatus) Type() protoreflect.EnumType {
+	return &file_mycel_client_v1_session_proto_enumTypes[0]
+}
+
+func (x CommitOutcomeStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CommitOutcomeStatus.Descriptor instead.
+func (CommitOutcomeStatus) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{0}
+}
+
 type SessionState int32
 
 const (
@@ -62,11 +114,11 @@ func (x SessionState) String() string {
 }
 
 func (SessionState) Descriptor() protoreflect.EnumDescriptor {
-	return file_mycel_client_v1_session_proto_enumTypes[0].Descriptor()
+	return file_mycel_client_v1_session_proto_enumTypes[1].Descriptor()
 }
 
 func (SessionState) Type() protoreflect.EnumType {
-	return &file_mycel_client_v1_session_proto_enumTypes[0]
+	return &file_mycel_client_v1_session_proto_enumTypes[1]
 }
 
 func (x SessionState) Number() protoreflect.EnumNumber {
@@ -75,7 +127,7 @@ func (x SessionState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SessionState.Descriptor instead.
 func (SessionState) EnumDescriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{0}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{1}
 }
 
 type TransactionMode int32
@@ -111,11 +163,11 @@ func (x TransactionMode) String() string {
 }
 
 func (TransactionMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_mycel_client_v1_session_proto_enumTypes[1].Descriptor()
+	return file_mycel_client_v1_session_proto_enumTypes[2].Descriptor()
 }
 
 func (TransactionMode) Type() protoreflect.EnumType {
-	return &file_mycel_client_v1_session_proto_enumTypes[1]
+	return &file_mycel_client_v1_session_proto_enumTypes[2]
 }
 
 func (x TransactionMode) Number() protoreflect.EnumNumber {
@@ -124,7 +176,7 @@ func (x TransactionMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TransactionMode.Descriptor instead.
 func (TransactionMode) EnumDescriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{1}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{2}
 }
 
 type TransactionState int32
@@ -172,11 +224,11 @@ func (x TransactionState) String() string {
 }
 
 func (TransactionState) Descriptor() protoreflect.EnumDescriptor {
-	return file_mycel_client_v1_session_proto_enumTypes[2].Descriptor()
+	return file_mycel_client_v1_session_proto_enumTypes[3].Descriptor()
 }
 
 func (TransactionState) Type() protoreflect.EnumType {
-	return &file_mycel_client_v1_session_proto_enumTypes[2]
+	return &file_mycel_client_v1_session_proto_enumTypes[3]
 }
 
 func (x TransactionState) Number() protoreflect.EnumNumber {
@@ -185,7 +237,7 @@ func (x TransactionState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TransactionState.Descriptor instead.
 func (TransactionState) EnumDescriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{2}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{3}
 }
 
 type OpenSessionRequest struct {
@@ -928,6 +980,130 @@ func (x *CommitTransactionResponse) GetIdempotentReplay() bool {
 	return false
 }
 
+type GetCommitOutcomeRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// All four fields are required. Use the original CommitTransaction values.
+	TransactionId string `protobuf:"bytes,1,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	// This is the same opaque, non-secret key accepted by CommitTransaction.
+	IdempotencyKey string `protobuf:"bytes,2,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	SpaceId        string `protobuf:"bytes,3,opt,name=space_id,json=spaceId,proto3" json:"space_id,omitempty"`
+	DomainId       string `protobuf:"bytes,4,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetCommitOutcomeRequest) Reset() {
+	*x = GetCommitOutcomeRequest{}
+	mi := &file_mycel_client_v1_session_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCommitOutcomeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCommitOutcomeRequest) ProtoMessage() {}
+
+func (x *GetCommitOutcomeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_session_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCommitOutcomeRequest.ProtoReflect.Descriptor instead.
+func (*GetCommitOutcomeRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetCommitOutcomeRequest) GetTransactionId() string {
+	if x != nil {
+		return x.TransactionId
+	}
+	return ""
+}
+
+func (x *GetCommitOutcomeRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *GetCommitOutcomeRequest) GetSpaceId() string {
+	if x != nil {
+		return x.SpaceId
+	}
+	return ""
+}
+
+func (x *GetCommitOutcomeRequest) GetDomainId() string {
+	if x != nil {
+		return x.DomainId
+	}
+	return ""
+}
+
+type GetCommitOutcomeResponse struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Status CommitOutcomeStatus    `protobuf:"varint,1,opt,name=status,proto3,enum=mycel.client.v1.CommitOutcomeStatus" json:"status,omitempty"`
+	// Present only for COMMITTED. Contains the original commit metadata; the
+	// lookup itself does not acknowledge or change any server-side state.
+	Commit        *TransactionCommit `protobuf:"bytes,2,opt,name=commit,proto3" json:"commit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCommitOutcomeResponse) Reset() {
+	*x = GetCommitOutcomeResponse{}
+	mi := &file_mycel_client_v1_session_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCommitOutcomeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCommitOutcomeResponse) ProtoMessage() {}
+
+func (x *GetCommitOutcomeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_session_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCommitOutcomeResponse.ProtoReflect.Descriptor instead.
+func (*GetCommitOutcomeResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *GetCommitOutcomeResponse) GetStatus() CommitOutcomeStatus {
+	if x != nil {
+		return x.Status
+	}
+	return CommitOutcomeStatus_COMMIT_OUTCOME_STATUS_UNSPECIFIED
+}
+
+func (x *GetCommitOutcomeResponse) GetCommit() *TransactionCommit {
+	if x != nil {
+		return x.Commit
+	}
+	return nil
+}
+
 type RollbackTransactionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TransactionId string                 `protobuf:"bytes,1,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
@@ -937,7 +1113,7 @@ type RollbackTransactionRequest struct {
 
 func (x *RollbackTransactionRequest) Reset() {
 	*x = RollbackTransactionRequest{}
-	mi := &file_mycel_client_v1_session_proto_msgTypes[14]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -949,7 +1125,7 @@ func (x *RollbackTransactionRequest) String() string {
 func (*RollbackTransactionRequest) ProtoMessage() {}
 
 func (x *RollbackTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_session_proto_msgTypes[14]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -962,7 +1138,7 @@ func (x *RollbackTransactionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RollbackTransactionRequest.ProtoReflect.Descriptor instead.
 func (*RollbackTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{14}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *RollbackTransactionRequest) GetTransactionId() string {
@@ -981,7 +1157,7 @@ type RollbackTransactionResponse struct {
 
 func (x *RollbackTransactionResponse) Reset() {
 	*x = RollbackTransactionResponse{}
-	mi := &file_mycel_client_v1_session_proto_msgTypes[15]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -993,7 +1169,7 @@ func (x *RollbackTransactionResponse) String() string {
 func (*RollbackTransactionResponse) ProtoMessage() {}
 
 func (x *RollbackTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_session_proto_msgTypes[15]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1006,7 +1182,7 @@ func (x *RollbackTransactionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RollbackTransactionResponse.ProtoReflect.Descriptor instead.
 func (*RollbackTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{15}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *RollbackTransactionResponse) GetTransaction() *GraphTransaction {
@@ -1025,7 +1201,7 @@ type CloseTransactionRequest struct {
 
 func (x *CloseTransactionRequest) Reset() {
 	*x = CloseTransactionRequest{}
-	mi := &file_mycel_client_v1_session_proto_msgTypes[16]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1037,7 +1213,7 @@ func (x *CloseTransactionRequest) String() string {
 func (*CloseTransactionRequest) ProtoMessage() {}
 
 func (x *CloseTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_session_proto_msgTypes[16]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1050,7 +1226,7 @@ func (x *CloseTransactionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseTransactionRequest.ProtoReflect.Descriptor instead.
 func (*CloseTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{16}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *CloseTransactionRequest) GetTransactionId() string {
@@ -1069,7 +1245,7 @@ type CloseTransactionResponse struct {
 
 func (x *CloseTransactionResponse) Reset() {
 	*x = CloseTransactionResponse{}
-	mi := &file_mycel_client_v1_session_proto_msgTypes[17]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1081,7 +1257,7 @@ func (x *CloseTransactionResponse) String() string {
 func (*CloseTransactionResponse) ProtoMessage() {}
 
 func (x *CloseTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_session_proto_msgTypes[17]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1094,7 +1270,7 @@ func (x *CloseTransactionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseTransactionResponse.ProtoReflect.Descriptor instead.
 func (*CloseTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{17}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CloseTransactionResponse) GetTransaction() *GraphTransaction {
@@ -1120,7 +1296,7 @@ type GraphSession struct {
 
 func (x *GraphSession) Reset() {
 	*x = GraphSession{}
-	mi := &file_mycel_client_v1_session_proto_msgTypes[18]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1132,7 +1308,7 @@ func (x *GraphSession) String() string {
 func (*GraphSession) ProtoMessage() {}
 
 func (x *GraphSession) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_session_proto_msgTypes[18]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1145,7 +1321,7 @@ func (x *GraphSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GraphSession.ProtoReflect.Descriptor instead.
 func (*GraphSession) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{18}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GraphSession) GetSessionId() string {
@@ -1224,7 +1400,7 @@ type GraphTransaction struct {
 
 func (x *GraphTransaction) Reset() {
 	*x = GraphTransaction{}
-	mi := &file_mycel_client_v1_session_proto_msgTypes[19]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1236,7 +1412,7 @@ func (x *GraphTransaction) String() string {
 func (*GraphTransaction) ProtoMessage() {}
 
 func (x *GraphTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_session_proto_msgTypes[19]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1249,7 +1425,7 @@ func (x *GraphTransaction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GraphTransaction.ProtoReflect.Descriptor instead.
 func (*GraphTransaction) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{19}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GraphTransaction) GetTransactionId() string {
@@ -1356,7 +1532,7 @@ type TransactionCommit struct {
 
 func (x *TransactionCommit) Reset() {
 	*x = TransactionCommit{}
-	mi := &file_mycel_client_v1_session_proto_msgTypes[20]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1368,7 +1544,7 @@ func (x *TransactionCommit) String() string {
 func (*TransactionCommit) ProtoMessage() {}
 
 func (x *TransactionCommit) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_session_proto_msgTypes[20]
+	mi := &file_mycel_client_v1_session_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1381,7 +1557,7 @@ func (x *TransactionCommit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionCommit.ProtoReflect.Descriptor instead.
 func (*TransactionCommit) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{20}
+	return file_mycel_client_v1_session_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *TransactionCommit) GetCommitId() string {
@@ -1515,7 +1691,15 @@ const file_mycel_client_v1_session_proto_rawDesc = "" +
 	"\x12revision_witnesses\x18\x05 \x03(\fR\x11revisionWitnesses\"\x84\x01\n" +
 	"\x19CommitTransactionResponse\x12:\n" +
 	"\x06commit\x18\x01 \x01(\v2\".mycel.client.v1.TransactionCommitR\x06commit\x12+\n" +
-	"\x11idempotent_replay\x18\x02 \x01(\bR\x10idempotentReplay\"C\n" +
+	"\x11idempotent_replay\x18\x02 \x01(\bR\x10idempotentReplay\"\xa1\x01\n" +
+	"\x17GetCommitOutcomeRequest\x12%\n" +
+	"\x0etransaction_id\x18\x01 \x01(\tR\rtransactionId\x12'\n" +
+	"\x0fidempotency_key\x18\x02 \x01(\tR\x0eidempotencyKey\x12\x19\n" +
+	"\bspace_id\x18\x03 \x01(\tR\aspaceId\x12\x1b\n" +
+	"\tdomain_id\x18\x04 \x01(\tR\bdomainId\"\x94\x01\n" +
+	"\x18GetCommitOutcomeResponse\x12<\n" +
+	"\x06status\x18\x01 \x01(\x0e2$.mycel.client.v1.CommitOutcomeStatusR\x06status\x12:\n" +
+	"\x06commit\x18\x02 \x01(\v2\".mycel.client.v1.TransactionCommitR\x06commit\"C\n" +
 	"\x1aRollbackTransactionRequest\x12%\n" +
 	"\x0etransaction_id\x18\x01 \x01(\tR\rtransactionId\"b\n" +
 	"\x1bRollbackTransactionResponse\x12C\n" +
@@ -1566,7 +1750,11 @@ const file_mycel_client_v1_session_proto_rawDesc = "" +
 	"\foperation_id\x18\n" +
 	" \x01(\tR\voperationId\x12'\n" +
 	"\x0fidempotency_key\x18\v \x01(\tR\x0eidempotencyKey\x12R\n" +
-	"\x17idempotency_expire_time\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\x15idempotencyExpireTime*|\n" +
+	"\x17idempotency_expire_time\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\x15idempotencyExpireTime*\x84\x01\n" +
+	"\x13CommitOutcomeStatus\x12%\n" +
+	"!COMMIT_OUTCOME_STATUS_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dCOMMIT_OUTCOME_STATUS_UNKNOWN\x10\x01\x12#\n" +
+	"\x1fCOMMIT_OUTCOME_STATUS_COMMITTED\x10\x02*|\n" +
 	"\fSessionState\x12\x1d\n" +
 	"\x19SESSION_STATE_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14SESSION_STATE_ACTIVE\x10\x01\x12\x18\n" +
@@ -1589,11 +1777,12 @@ const file_mycel_client_v1_session_proto_rawDesc = "" +
 	"\n" +
 	"GetSession\x12\".mycel.client.v1.GetSessionRequest\x1a#.mycel.client.v1.GetSessionResponse\x12g\n" +
 	"\x10HeartbeatSession\x12(.mycel.client.v1.HeartbeatSessionRequest\x1a).mycel.client.v1.HeartbeatSessionResponse\x12[\n" +
-	"\fCloseSession\x12$.mycel.client.v1.CloseSessionRequest\x1a%.mycel.client.v1.CloseSessionResponse2\xa7\x04\n" +
+	"\fCloseSession\x12$.mycel.client.v1.CloseSessionRequest\x1a%.mycel.client.v1.CloseSessionResponse2\x90\x05\n" +
 	"\x12TransactionService\x12g\n" +
 	"\x10BeginTransaction\x12(.mycel.client.v1.BeginTransactionRequest\x1a).mycel.client.v1.BeginTransactionResponse\x12a\n" +
 	"\x0eGetTransaction\x12&.mycel.client.v1.GetTransactionRequest\x1a'.mycel.client.v1.GetTransactionResponse\x12j\n" +
-	"\x11CommitTransaction\x12).mycel.client.v1.CommitTransactionRequest\x1a*.mycel.client.v1.CommitTransactionResponse\x12p\n" +
+	"\x11CommitTransaction\x12).mycel.client.v1.CommitTransactionRequest\x1a*.mycel.client.v1.CommitTransactionResponse\x12g\n" +
+	"\x10GetCommitOutcome\x12(.mycel.client.v1.GetCommitOutcomeRequest\x1a).mycel.client.v1.GetCommitOutcomeResponse\x12p\n" +
 	"\x13RollbackTransaction\x12+.mycel.client.v1.RollbackTransactionRequest\x1a,.mycel.client.v1.RollbackTransactionResponse\x12g\n" +
 	"\x10CloseTransaction\x12(.mycel.client.v1.CloseTransactionRequest\x1a).mycel.client.v1.CloseTransactionResponseB\xc2\x01\n" +
 	"\x13com.mycel.client.v1B\fSessionProtoP\x01Z?github.com/myceldb/mycel-go-sdk/gen/go/mycel/client/v1;clientv1\xa2\x02\x03MCX\xaa\x02\x0fMycel.Client.V1\xca\x02\x0fMycel\\Client\\V1\xe2\x02\x1bMycel\\Client\\V1\\GPBMetadata\xea\x02\x11Mycel::Client::V1b\x06proto3"
@@ -1610,85 +1799,92 @@ func file_mycel_client_v1_session_proto_rawDescGZIP() []byte {
 	return file_mycel_client_v1_session_proto_rawDescData
 }
 
-var file_mycel_client_v1_session_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_mycel_client_v1_session_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_mycel_client_v1_session_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_mycel_client_v1_session_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_mycel_client_v1_session_proto_goTypes = []any{
-	(SessionState)(0),                   // 0: mycel.client.v1.SessionState
-	(TransactionMode)(0),                // 1: mycel.client.v1.TransactionMode
-	(TransactionState)(0),               // 2: mycel.client.v1.TransactionState
-	(*OpenSessionRequest)(nil),          // 3: mycel.client.v1.OpenSessionRequest
-	(*OpenSessionResponse)(nil),         // 4: mycel.client.v1.OpenSessionResponse
-	(*GetSessionRequest)(nil),           // 5: mycel.client.v1.GetSessionRequest
-	(*GetSessionResponse)(nil),          // 6: mycel.client.v1.GetSessionResponse
-	(*HeartbeatSessionRequest)(nil),     // 7: mycel.client.v1.HeartbeatSessionRequest
-	(*HeartbeatSessionResponse)(nil),    // 8: mycel.client.v1.HeartbeatSessionResponse
-	(*CloseSessionRequest)(nil),         // 9: mycel.client.v1.CloseSessionRequest
-	(*CloseSessionResponse)(nil),        // 10: mycel.client.v1.CloseSessionResponse
-	(*BeginTransactionRequest)(nil),     // 11: mycel.client.v1.BeginTransactionRequest
-	(*BeginTransactionResponse)(nil),    // 12: mycel.client.v1.BeginTransactionResponse
-	(*GetTransactionRequest)(nil),       // 13: mycel.client.v1.GetTransactionRequest
-	(*GetTransactionResponse)(nil),      // 14: mycel.client.v1.GetTransactionResponse
-	(*CommitTransactionRequest)(nil),    // 15: mycel.client.v1.CommitTransactionRequest
-	(*CommitTransactionResponse)(nil),   // 16: mycel.client.v1.CommitTransactionResponse
-	(*RollbackTransactionRequest)(nil),  // 17: mycel.client.v1.RollbackTransactionRequest
-	(*RollbackTransactionResponse)(nil), // 18: mycel.client.v1.RollbackTransactionResponse
-	(*CloseTransactionRequest)(nil),     // 19: mycel.client.v1.CloseTransactionRequest
-	(*CloseTransactionResponse)(nil),    // 20: mycel.client.v1.CloseTransactionResponse
-	(*GraphSession)(nil),                // 21: mycel.client.v1.GraphSession
-	(*GraphTransaction)(nil),            // 22: mycel.client.v1.GraphTransaction
-	(*TransactionCommit)(nil),           // 23: mycel.client.v1.TransactionCommit
-	(*durationpb.Duration)(nil),         // 24: google.protobuf.Duration
-	(*v1.ReadContext)(nil),              // 25: mycel.common.v1.ReadContext
-	(*timestamppb.Timestamp)(nil),       // 26: google.protobuf.Timestamp
+	(CommitOutcomeStatus)(0),            // 0: mycel.client.v1.CommitOutcomeStatus
+	(SessionState)(0),                   // 1: mycel.client.v1.SessionState
+	(TransactionMode)(0),                // 2: mycel.client.v1.TransactionMode
+	(TransactionState)(0),               // 3: mycel.client.v1.TransactionState
+	(*OpenSessionRequest)(nil),          // 4: mycel.client.v1.OpenSessionRequest
+	(*OpenSessionResponse)(nil),         // 5: mycel.client.v1.OpenSessionResponse
+	(*GetSessionRequest)(nil),           // 6: mycel.client.v1.GetSessionRequest
+	(*GetSessionResponse)(nil),          // 7: mycel.client.v1.GetSessionResponse
+	(*HeartbeatSessionRequest)(nil),     // 8: mycel.client.v1.HeartbeatSessionRequest
+	(*HeartbeatSessionResponse)(nil),    // 9: mycel.client.v1.HeartbeatSessionResponse
+	(*CloseSessionRequest)(nil),         // 10: mycel.client.v1.CloseSessionRequest
+	(*CloseSessionResponse)(nil),        // 11: mycel.client.v1.CloseSessionResponse
+	(*BeginTransactionRequest)(nil),     // 12: mycel.client.v1.BeginTransactionRequest
+	(*BeginTransactionResponse)(nil),    // 13: mycel.client.v1.BeginTransactionResponse
+	(*GetTransactionRequest)(nil),       // 14: mycel.client.v1.GetTransactionRequest
+	(*GetTransactionResponse)(nil),      // 15: mycel.client.v1.GetTransactionResponse
+	(*CommitTransactionRequest)(nil),    // 16: mycel.client.v1.CommitTransactionRequest
+	(*CommitTransactionResponse)(nil),   // 17: mycel.client.v1.CommitTransactionResponse
+	(*GetCommitOutcomeRequest)(nil),     // 18: mycel.client.v1.GetCommitOutcomeRequest
+	(*GetCommitOutcomeResponse)(nil),    // 19: mycel.client.v1.GetCommitOutcomeResponse
+	(*RollbackTransactionRequest)(nil),  // 20: mycel.client.v1.RollbackTransactionRequest
+	(*RollbackTransactionResponse)(nil), // 21: mycel.client.v1.RollbackTransactionResponse
+	(*CloseTransactionRequest)(nil),     // 22: mycel.client.v1.CloseTransactionRequest
+	(*CloseTransactionResponse)(nil),    // 23: mycel.client.v1.CloseTransactionResponse
+	(*GraphSession)(nil),                // 24: mycel.client.v1.GraphSession
+	(*GraphTransaction)(nil),            // 25: mycel.client.v1.GraphTransaction
+	(*TransactionCommit)(nil),           // 26: mycel.client.v1.TransactionCommit
+	(*durationpb.Duration)(nil),         // 27: google.protobuf.Duration
+	(*v1.ReadContext)(nil),              // 28: mycel.common.v1.ReadContext
+	(*timestamppb.Timestamp)(nil),       // 29: google.protobuf.Timestamp
 }
 var file_mycel_client_v1_session_proto_depIdxs = []int32{
-	24, // 0: mycel.client.v1.OpenSessionRequest.requested_idle_timeout:type_name -> google.protobuf.Duration
-	21, // 1: mycel.client.v1.OpenSessionResponse.session:type_name -> mycel.client.v1.GraphSession
-	21, // 2: mycel.client.v1.GetSessionResponse.session:type_name -> mycel.client.v1.GraphSession
-	24, // 3: mycel.client.v1.HeartbeatSessionRequest.requested_extension:type_name -> google.protobuf.Duration
-	21, // 4: mycel.client.v1.HeartbeatSessionResponse.session:type_name -> mycel.client.v1.GraphSession
-	21, // 5: mycel.client.v1.CloseSessionResponse.session:type_name -> mycel.client.v1.GraphSession
-	1,  // 6: mycel.client.v1.BeginTransactionRequest.mode:type_name -> mycel.client.v1.TransactionMode
-	25, // 7: mycel.client.v1.BeginTransactionRequest.read_context:type_name -> mycel.common.v1.ReadContext
-	22, // 8: mycel.client.v1.BeginTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
-	22, // 9: mycel.client.v1.GetTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
-	23, // 10: mycel.client.v1.CommitTransactionResponse.commit:type_name -> mycel.client.v1.TransactionCommit
-	22, // 11: mycel.client.v1.RollbackTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
-	22, // 12: mycel.client.v1.CloseTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
-	0,  // 13: mycel.client.v1.GraphSession.state:type_name -> mycel.client.v1.SessionState
-	26, // 14: mycel.client.v1.GraphSession.create_time:type_name -> google.protobuf.Timestamp
-	26, // 15: mycel.client.v1.GraphSession.last_seen_time:type_name -> google.protobuf.Timestamp
-	26, // 16: mycel.client.v1.GraphSession.expire_time:type_name -> google.protobuf.Timestamp
-	1,  // 17: mycel.client.v1.GraphTransaction.mode:type_name -> mycel.client.v1.TransactionMode
-	2,  // 18: mycel.client.v1.GraphTransaction.state:type_name -> mycel.client.v1.TransactionState
-	26, // 19: mycel.client.v1.GraphTransaction.create_time:type_name -> google.protobuf.Timestamp
-	26, // 20: mycel.client.v1.GraphTransaction.last_seen_time:type_name -> google.protobuf.Timestamp
-	26, // 21: mycel.client.v1.GraphTransaction.expire_time:type_name -> google.protobuf.Timestamp
-	26, // 22: mycel.client.v1.TransactionCommit.commit_time:type_name -> google.protobuf.Timestamp
-	26, // 23: mycel.client.v1.TransactionCommit.idempotency_expire_time:type_name -> google.protobuf.Timestamp
-	3,  // 24: mycel.client.v1.SessionService.OpenSession:input_type -> mycel.client.v1.OpenSessionRequest
-	5,  // 25: mycel.client.v1.SessionService.GetSession:input_type -> mycel.client.v1.GetSessionRequest
-	7,  // 26: mycel.client.v1.SessionService.HeartbeatSession:input_type -> mycel.client.v1.HeartbeatSessionRequest
-	9,  // 27: mycel.client.v1.SessionService.CloseSession:input_type -> mycel.client.v1.CloseSessionRequest
-	11, // 28: mycel.client.v1.TransactionService.BeginTransaction:input_type -> mycel.client.v1.BeginTransactionRequest
-	13, // 29: mycel.client.v1.TransactionService.GetTransaction:input_type -> mycel.client.v1.GetTransactionRequest
-	15, // 30: mycel.client.v1.TransactionService.CommitTransaction:input_type -> mycel.client.v1.CommitTransactionRequest
-	17, // 31: mycel.client.v1.TransactionService.RollbackTransaction:input_type -> mycel.client.v1.RollbackTransactionRequest
-	19, // 32: mycel.client.v1.TransactionService.CloseTransaction:input_type -> mycel.client.v1.CloseTransactionRequest
-	4,  // 33: mycel.client.v1.SessionService.OpenSession:output_type -> mycel.client.v1.OpenSessionResponse
-	6,  // 34: mycel.client.v1.SessionService.GetSession:output_type -> mycel.client.v1.GetSessionResponse
-	8,  // 35: mycel.client.v1.SessionService.HeartbeatSession:output_type -> mycel.client.v1.HeartbeatSessionResponse
-	10, // 36: mycel.client.v1.SessionService.CloseSession:output_type -> mycel.client.v1.CloseSessionResponse
-	12, // 37: mycel.client.v1.TransactionService.BeginTransaction:output_type -> mycel.client.v1.BeginTransactionResponse
-	14, // 38: mycel.client.v1.TransactionService.GetTransaction:output_type -> mycel.client.v1.GetTransactionResponse
-	16, // 39: mycel.client.v1.TransactionService.CommitTransaction:output_type -> mycel.client.v1.CommitTransactionResponse
-	18, // 40: mycel.client.v1.TransactionService.RollbackTransaction:output_type -> mycel.client.v1.RollbackTransactionResponse
-	20, // 41: mycel.client.v1.TransactionService.CloseTransaction:output_type -> mycel.client.v1.CloseTransactionResponse
-	33, // [33:42] is the sub-list for method output_type
-	24, // [24:33] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	27, // 0: mycel.client.v1.OpenSessionRequest.requested_idle_timeout:type_name -> google.protobuf.Duration
+	24, // 1: mycel.client.v1.OpenSessionResponse.session:type_name -> mycel.client.v1.GraphSession
+	24, // 2: mycel.client.v1.GetSessionResponse.session:type_name -> mycel.client.v1.GraphSession
+	27, // 3: mycel.client.v1.HeartbeatSessionRequest.requested_extension:type_name -> google.protobuf.Duration
+	24, // 4: mycel.client.v1.HeartbeatSessionResponse.session:type_name -> mycel.client.v1.GraphSession
+	24, // 5: mycel.client.v1.CloseSessionResponse.session:type_name -> mycel.client.v1.GraphSession
+	2,  // 6: mycel.client.v1.BeginTransactionRequest.mode:type_name -> mycel.client.v1.TransactionMode
+	28, // 7: mycel.client.v1.BeginTransactionRequest.read_context:type_name -> mycel.common.v1.ReadContext
+	25, // 8: mycel.client.v1.BeginTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
+	25, // 9: mycel.client.v1.GetTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
+	26, // 10: mycel.client.v1.CommitTransactionResponse.commit:type_name -> mycel.client.v1.TransactionCommit
+	0,  // 11: mycel.client.v1.GetCommitOutcomeResponse.status:type_name -> mycel.client.v1.CommitOutcomeStatus
+	26, // 12: mycel.client.v1.GetCommitOutcomeResponse.commit:type_name -> mycel.client.v1.TransactionCommit
+	25, // 13: mycel.client.v1.RollbackTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
+	25, // 14: mycel.client.v1.CloseTransactionResponse.transaction:type_name -> mycel.client.v1.GraphTransaction
+	1,  // 15: mycel.client.v1.GraphSession.state:type_name -> mycel.client.v1.SessionState
+	29, // 16: mycel.client.v1.GraphSession.create_time:type_name -> google.protobuf.Timestamp
+	29, // 17: mycel.client.v1.GraphSession.last_seen_time:type_name -> google.protobuf.Timestamp
+	29, // 18: mycel.client.v1.GraphSession.expire_time:type_name -> google.protobuf.Timestamp
+	2,  // 19: mycel.client.v1.GraphTransaction.mode:type_name -> mycel.client.v1.TransactionMode
+	3,  // 20: mycel.client.v1.GraphTransaction.state:type_name -> mycel.client.v1.TransactionState
+	29, // 21: mycel.client.v1.GraphTransaction.create_time:type_name -> google.protobuf.Timestamp
+	29, // 22: mycel.client.v1.GraphTransaction.last_seen_time:type_name -> google.protobuf.Timestamp
+	29, // 23: mycel.client.v1.GraphTransaction.expire_time:type_name -> google.protobuf.Timestamp
+	29, // 24: mycel.client.v1.TransactionCommit.commit_time:type_name -> google.protobuf.Timestamp
+	29, // 25: mycel.client.v1.TransactionCommit.idempotency_expire_time:type_name -> google.protobuf.Timestamp
+	4,  // 26: mycel.client.v1.SessionService.OpenSession:input_type -> mycel.client.v1.OpenSessionRequest
+	6,  // 27: mycel.client.v1.SessionService.GetSession:input_type -> mycel.client.v1.GetSessionRequest
+	8,  // 28: mycel.client.v1.SessionService.HeartbeatSession:input_type -> mycel.client.v1.HeartbeatSessionRequest
+	10, // 29: mycel.client.v1.SessionService.CloseSession:input_type -> mycel.client.v1.CloseSessionRequest
+	12, // 30: mycel.client.v1.TransactionService.BeginTransaction:input_type -> mycel.client.v1.BeginTransactionRequest
+	14, // 31: mycel.client.v1.TransactionService.GetTransaction:input_type -> mycel.client.v1.GetTransactionRequest
+	16, // 32: mycel.client.v1.TransactionService.CommitTransaction:input_type -> mycel.client.v1.CommitTransactionRequest
+	18, // 33: mycel.client.v1.TransactionService.GetCommitOutcome:input_type -> mycel.client.v1.GetCommitOutcomeRequest
+	20, // 34: mycel.client.v1.TransactionService.RollbackTransaction:input_type -> mycel.client.v1.RollbackTransactionRequest
+	22, // 35: mycel.client.v1.TransactionService.CloseTransaction:input_type -> mycel.client.v1.CloseTransactionRequest
+	5,  // 36: mycel.client.v1.SessionService.OpenSession:output_type -> mycel.client.v1.OpenSessionResponse
+	7,  // 37: mycel.client.v1.SessionService.GetSession:output_type -> mycel.client.v1.GetSessionResponse
+	9,  // 38: mycel.client.v1.SessionService.HeartbeatSession:output_type -> mycel.client.v1.HeartbeatSessionResponse
+	11, // 39: mycel.client.v1.SessionService.CloseSession:output_type -> mycel.client.v1.CloseSessionResponse
+	13, // 40: mycel.client.v1.TransactionService.BeginTransaction:output_type -> mycel.client.v1.BeginTransactionResponse
+	15, // 41: mycel.client.v1.TransactionService.GetTransaction:output_type -> mycel.client.v1.GetTransactionResponse
+	17, // 42: mycel.client.v1.TransactionService.CommitTransaction:output_type -> mycel.client.v1.CommitTransactionResponse
+	19, // 43: mycel.client.v1.TransactionService.GetCommitOutcome:output_type -> mycel.client.v1.GetCommitOutcomeResponse
+	21, // 44: mycel.client.v1.TransactionService.RollbackTransaction:output_type -> mycel.client.v1.RollbackTransactionResponse
+	23, // 45: mycel.client.v1.TransactionService.CloseTransaction:output_type -> mycel.client.v1.CloseTransactionResponse
+	36, // [36:46] is the sub-list for method output_type
+	26, // [26:36] is the sub-list for method input_type
+	26, // [26:26] is the sub-list for extension type_name
+	26, // [26:26] is the sub-list for extension extendee
+	0,  // [0:26] is the sub-list for field type_name
 }
 
 func init() { file_mycel_client_v1_session_proto_init() }
@@ -1701,8 +1897,8 @@ func file_mycel_client_v1_session_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_client_v1_session_proto_rawDesc), len(file_mycel_client_v1_session_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   21,
+			NumEnums:      4,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   2,
 		},
