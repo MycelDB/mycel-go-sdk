@@ -14,7 +14,7 @@ type OpaqueETag struct {
 	value []byte
 }
 
-func NewOpaqueETag(value []byte) OpaqueETag {
+func opaqueETagFromServer(value []byte) OpaqueETag {
 	return OpaqueETag{value: append([]byte(nil), value...)}
 }
 
@@ -32,32 +32,22 @@ func EmbeddingTypeETag(value *adminv1.EmbeddingType) OpaqueETag {
 	if value == nil {
 		return OpaqueETag{}
 	}
-	return NewOpaqueETag(value.GetEtag())
+	return opaqueETagFromServer(value.GetEtag())
 }
 
-// EmbeddingTypeLifecycle is the typed public lifecycle used by catalog helpers.
-type EmbeddingTypeLifecycle string
+// EmbeddingTypeLifecycle is retained as a source-compatible alias for the
+// shared Phase 3 resource lifecycle.
+type EmbeddingTypeLifecycle = ResourceLifecycle
 
 const (
-	EmbeddingTypeActive     EmbeddingTypeLifecycle = "ACTIVE"
-	EmbeddingTypeDeprecated EmbeddingTypeLifecycle = "DEPRECATED"
-	EmbeddingTypeRetired    EmbeddingTypeLifecycle = "RETIRED"
-	EmbeddingTypeDeleted    EmbeddingTypeLifecycle = "DELETED"
+	EmbeddingTypeActive     = ResourceActive
+	EmbeddingTypeDeprecated = ResourceDeprecated
+	EmbeddingTypeRetired    = ResourceRetired
+	EmbeddingTypeDeleted    = ResourceDeleted
 )
 
 func ParseEmbeddingTypeLifecycle(value commonv1.ResourceLifecycle) (EmbeddingTypeLifecycle, error) {
-	switch value {
-	case commonv1.ResourceLifecycle_RESOURCE_LIFECYCLE_ACTIVE:
-		return EmbeddingTypeActive, nil
-	case commonv1.ResourceLifecycle_RESOURCE_LIFECYCLE_DEPRECATED:
-		return EmbeddingTypeDeprecated, nil
-	case commonv1.ResourceLifecycle_RESOURCE_LIFECYCLE_RETIRED:
-		return EmbeddingTypeRetired, nil
-	case commonv1.ResourceLifecycle_RESOURCE_LIFECYCLE_DELETED:
-		return EmbeddingTypeDeleted, nil
-	default:
-		return "", fmt.Errorf("unsupported embedding type lifecycle %s", value.String())
-	}
+	return ParseResourceLifecycle(value)
 }
 
 // ListAllEmbeddingTypes follows bounded server pagination until completion.
@@ -71,15 +61,21 @@ func (c *AdminClient) ListAllEmbeddingTypes(ctx context.Context, request *adminv
 		request = &adminv1.ListEmbeddingTypesRequest{PageSize: request.GetPageSize(), PageToken: request.GetPageToken(), Lifecycle: append([]commonv1.ResourceLifecycle(nil), request.GetLifecycle()...), IncludeDeleted: request.GetIncludeDeleted()}
 	}
 	var items []*adminv1.EmbeddingType
+	seen := map[string]struct{}{}
 	for {
 		response, err := c.EmbeddingTypes.ListEmbeddingTypes(ctx, request)
 		if err != nil {
 			return nil, err
 		}
 		items = append(items, response.GetEmbeddingTypes()...)
-		if response.GetNextPageToken() == "" {
+		next := response.GetNextPageToken()
+		if next == "" {
 			return items, nil
 		}
-		request.PageToken = response.GetNextPageToken()
+		if _, exists := seen[next]; exists {
+			return nil, fmt.Errorf("embedding type pagination returned a repeated page token")
+		}
+		seen[next] = struct{}{}
+		request.PageToken = next
 	}
 }

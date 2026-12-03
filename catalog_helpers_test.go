@@ -10,7 +10,8 @@ import (
 
 func TestOpaqueETagCopiesBytesAndBuildsPrecondition(t *testing.T) {
 	raw := []byte{1, 2, 3}
-	etag := NewOpaqueETag(raw)
+	resource := &adminv1.EmbeddingType{Etag: raw}
+	etag := EmbeddingTypeETag(resource)
 	raw[0] = 9
 	if got := etag.Bytes(); !bytes.Equal(got, []byte{1, 2, 3}) {
 		t.Fatalf("etag bytes = %v", got)

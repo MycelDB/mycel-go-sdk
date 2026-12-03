@@ -320,6 +320,19 @@ for {
 
 Watch helpers refresh/retry only while opening the stream. They do not automatically reconnect or resume if a long-lived stream ends later. Track the last received `event.revision`, reconnect with `after_revision`, and handle `gap` by invalidating or rebuilding local derived state. If you stop reading early, cancel the parent context. Global `CallTimeout` / `MYCEL_CALL_TIMEOUT` applies to watch streams, so long-lived watchers should usually avoid a short global call timeout.
 
+### Managed catalog and inference helpers
+
+Phase 3 helpers keep etags, authorization revisions, and watch cursors opaque;
+preserve list requests while following pagination; and provide typed schema-plan,
+resource-lifecycle, capability, and write-only credential operations. For example,
+use `SchemaPlanHandleFromProto(plan).ApplyRequest(key)` rather than constructing
+plan fingerprints, `InferenceAttemptWatchCursorFromProto` plus
+`ResumeInferenceAttemptWatchRequest` to reconnect, and
+`CreateManagedInferenceCredential` / `RotateManagedInferenceCredential` so the
+SDK-owned request copy is cleared after the RPC. `ListAllEmbeddingDefinitions`,
+`ListAllAnalyzers`, and the `ListAllInference*` helpers consume every page without
+mutating the caller's request.
+
 Admin backup helpers wrap the repository-backed `mycel.admin.v1.AdminBackupService`. Deployment backup archive formats use `adminv1` from `github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1`:
 
 ```go
