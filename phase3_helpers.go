@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"unicode/utf8"
 
 	adminv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1"
 	commonv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
@@ -241,20 +242,155 @@ func (c *AdminClient) CreateManagedInferenceCredential(ctx context.Context, requ
 	return c.ManagedCredentials.CreateInferenceCredential(ctx, cloned)
 }
 
-func (c *AdminClient) RotateManagedInferenceCredential(ctx context.Context, request *adminv1.RotateInferenceCredentialRequest, secret []byte) (*adminv1.RotateInferenceCredentialResponse, error) {
+func (c *AdminClient) GetManagedInferenceCredential(ctx context.Context, scope *commonv1.ResourceScope, credentialID string) (*adminv1.InferenceCredentialMetadata, error) {
 	if c == nil || c.ManagedCredentials == nil {
 		return nil, errors.New("managed inference credential client is not configured")
 	}
+	credentialID = strings.TrimSpace(credentialID)
+	if scope == nil || credentialID == "" {
+		return nil, errors.New("inference credential scope and id are required")
+	}
+	if strings.TrimSpace(scope.GetDomainId()) != "" && strings.TrimSpace(scope.GetSpaceId()) == "" {
+		return nil, errors.New("domain-scoped inference credentials require a space id")
+	}
+	response, err := c.ManagedCredentials.GetInferenceCredentialMetadata(ctx, &adminv1.GetInferenceCredentialMetadataRequest{
+		Scope:                 proto.Clone(scope).(*commonv1.ResourceScope),
+		InferenceCredentialId: credentialID,
+	})
+	if err != nil {
+		return nil, err
+	}
+	current := response.GetCredential()
+	if current == nil || current.GetInferenceCredentialId() != credentialID || current.GetScope() == nil || !proto.Equal(current.GetScope(), scope) {
+		return nil, errors.New("inference credential response did not include matching scoped metadata")
+	}
+	return current, nil
+}
+
+func (c *AdminClient) RotateManagedInferenceCredential(ctx context.Context, request *adminv1.RotateInferenceCredentialRequest, secret []byte) (*adminv1.RotateInferenceCredentialResponse, error) {
 	if request == nil {
 		return nil, errors.New("rotate inference credential request is required")
 	}
 	if len(request.GetSecretValue()) != 0 {
 		return nil, errors.New("credential secret must be supplied through the write-only secret argument")
 	}
+	if request.GetPrecondition() != nil {
+		return nil, errors.New("credential precondition is derived from current server metadata")
+	}
+	if len(secret) == 0 {
+		return nil, errors.New("credential secret is required")
+	}
+	idempotencyKey := strings.TrimSpace(request.GetIdempotencyKey())
+	if idempotencyKey == "" {
+		return nil, errors.New("credential rotation idempotency key is required")
+	}
+	current, err := c.GetManagedInferenceCredential(ctx, request.GetScope(), request.GetInferenceCredentialId())
+	if err != nil {
+		return nil, err
+	}
+	precondition, err := managedInferenceCredentialPrecondition(current)
+	if err != nil {
+		return nil, err
+	}
 	cloned := proto.Clone(request).(*adminv1.RotateInferenceCredentialRequest)
+	cloned.Scope = cloneResourceScope(current.GetScope())
+	cloned.InferenceCredentialId = current.GetInferenceCredentialId()
+	cloned.Precondition = precondition
+	cloned.IdempotencyKey = idempotencyKey
 	cloned.SecretValue = append([]byte(nil), secret...)
 	defer zeroBytes(cloned.SecretValue)
 	return c.ManagedCredentials.RotateInferenceCredential(ctx, cloned)
+}
+
+func (c *AdminClient) SetManagedInferenceCredentialStatus(ctx context.Context, request *adminv1.SetInferenceCredentialStatusRequest) (*adminv1.SetInferenceCredentialStatusResponse, error) {
+	if request == nil {
+		return nil, errors.New("set inference credential status request is required")
+	}
+	if request.GetPrecondition() != nil {
+		return nil, errors.New("credential precondition is derived from current server metadata")
+	}
+	switch request.GetStatus() {
+	case commonv1.InferenceCredentialStatus_INFERENCE_CREDENTIAL_STATUS_ACTIVE,
+		commonv1.InferenceCredentialStatus_INFERENCE_CREDENTIAL_STATUS_DISABLED,
+		commonv1.InferenceCredentialStatus_INFERENCE_CREDENTIAL_STATUS_REVOKED:
+	default:
+		return nil, errors.New("unsupported inference credential status")
+	}
+	reason := strings.TrimSpace(request.GetReason())
+	if utf8.RuneCountInString(reason) > 512 {
+		return nil, errors.New("inference credential status reason must not exceed 512 characters")
+	}
+	if request.GetStatus() == commonv1.InferenceCredentialStatus_INFERENCE_CREDENTIAL_STATUS_REVOKED && reason == "" {
+		return nil, errors.New("inference credential revocation reason is required")
+	}
+	idempotencyKey := strings.TrimSpace(request.GetIdempotencyKey())
+	if idempotencyKey == "" {
+		return nil, errors.New("credential status idempotency key is required")
+	}
+	current, err := c.GetManagedInferenceCredential(ctx, request.GetScope(), request.GetInferenceCredentialId())
+	if err != nil {
+		return nil, err
+	}
+	precondition, err := managedInferenceCredentialPrecondition(current)
+	if err != nil {
+		return nil, err
+	}
+	cloned := proto.Clone(request).(*adminv1.SetInferenceCredentialStatusRequest)
+	cloned.Scope = cloneResourceScope(current.GetScope())
+	cloned.InferenceCredentialId = current.GetInferenceCredentialId()
+	cloned.Reason = reason
+	cloned.Precondition = precondition
+	cloned.IdempotencyKey = idempotencyKey
+	return c.ManagedCredentials.SetInferenceCredentialStatus(ctx, cloned)
+}
+
+func (c *AdminClient) DeleteManagedInferenceCredential(ctx context.Context, request *adminv1.DeleteInferenceCredentialRequest) (*adminv1.DeleteInferenceCredentialResponse, error) {
+	if request == nil {
+		return nil, errors.New("delete inference credential request is required")
+	}
+	if request.GetPrecondition() != nil {
+		return nil, errors.New("credential precondition is derived from current server metadata")
+	}
+	idempotencyKey := strings.TrimSpace(request.GetIdempotencyKey())
+	if idempotencyKey == "" {
+		return nil, errors.New("credential deletion idempotency key is required")
+	}
+	current, err := c.GetManagedInferenceCredential(ctx, request.GetScope(), request.GetInferenceCredentialId())
+	if err != nil {
+		return nil, err
+	}
+	precondition, err := managedInferenceCredentialPrecondition(current)
+	if err != nil {
+		return nil, err
+	}
+	cloned := proto.Clone(request).(*adminv1.DeleteInferenceCredentialRequest)
+	cloned.Scope = cloneResourceScope(current.GetScope())
+	cloned.InferenceCredentialId = current.GetInferenceCredentialId()
+	cloned.Precondition = precondition
+	cloned.IdempotencyKey = idempotencyKey
+	response, err := c.ManagedCredentials.DeleteInferenceCredential(ctx, cloned)
+	if err != nil {
+		return nil, err
+	}
+	if response.GetInferenceCredentialId() != current.GetInferenceCredentialId() || response.GetDeleteTime() == nil {
+		return nil, errors.New("delete inference credential response did not include matching identity and delete time")
+	}
+	return response, nil
+}
+
+func managedInferenceCredentialPrecondition(current *adminv1.InferenceCredentialMetadata) (*commonv1.EtagPrecondition, error) {
+	precondition := InferenceCredentialETag(current).Precondition()
+	if precondition == nil {
+		return nil, errors.New("inference credential metadata does not include an etag")
+	}
+	return precondition, nil
+}
+
+func cloneResourceScope(scope *commonv1.ResourceScope) *commonv1.ResourceScope {
+	if scope == nil {
+		return nil
+	}
+	return proto.Clone(scope).(*commonv1.ResourceScope)
 }
 
 func zeroBytes(value []byte) {

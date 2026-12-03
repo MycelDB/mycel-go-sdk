@@ -9,6 +9,7 @@ import (
 	adminv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1"
 	commonv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
 	"google.golang.org/grpc"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
@@ -68,7 +69,18 @@ func TestInferenceAttemptWatchCursorRoundTripAndResume(t *testing.T) {
 
 type fakeCredentialClient struct {
 	adminv1.AdminInferenceCredentialServiceClient
-	createRequest *adminv1.CreateInferenceCredentialRequest
+	current         *adminv1.InferenceCredentialMetadata
+	getRequests     []*adminv1.GetInferenceCredentialMetadataRequest
+	createRequest   *adminv1.CreateInferenceCredentialRequest
+	rotateRequest   *adminv1.RotateInferenceCredentialRequest
+	statusRequest   *adminv1.SetInferenceCredentialStatusRequest
+	deleteRequest   *adminv1.DeleteInferenceCredentialRequest
+	sawRotateSecret bool
+}
+
+func (f *fakeCredentialClient) GetInferenceCredentialMetadata(_ context.Context, request *adminv1.GetInferenceCredentialMetadataRequest, _ ...grpc.CallOption) (*adminv1.GetInferenceCredentialMetadataResponse, error) {
+	f.getRequests = append(f.getRequests, request)
+	return &adminv1.GetInferenceCredentialMetadataResponse{Credential: proto.Clone(f.current).(*adminv1.InferenceCredentialMetadata)}, nil
 }
 
 func (f *fakeCredentialClient) CreateInferenceCredential(_ context.Context, request *adminv1.CreateInferenceCredentialRequest, _ ...grpc.CallOption) (*adminv1.CreateInferenceCredentialResponse, error) {
@@ -77,6 +89,22 @@ func (f *fakeCredentialClient) CreateInferenceCredential(_ context.Context, requ
 		return nil, context.Canceled
 	}
 	return &adminv1.CreateInferenceCredentialResponse{}, nil
+}
+
+func (f *fakeCredentialClient) RotateInferenceCredential(_ context.Context, request *adminv1.RotateInferenceCredentialRequest, _ ...grpc.CallOption) (*adminv1.RotateInferenceCredentialResponse, error) {
+	f.rotateRequest = request
+	f.sawRotateSecret = bytes.Equal(request.GetSecretValue(), []byte("replacement"))
+	return &adminv1.RotateInferenceCredentialResponse{Credential: proto.Clone(f.current).(*adminv1.InferenceCredentialMetadata)}, nil
+}
+
+func (f *fakeCredentialClient) SetInferenceCredentialStatus(_ context.Context, request *adminv1.SetInferenceCredentialStatusRequest, _ ...grpc.CallOption) (*adminv1.SetInferenceCredentialStatusResponse, error) {
+	f.statusRequest = request
+	return &adminv1.SetInferenceCredentialStatusResponse{Credential: proto.Clone(f.current).(*adminv1.InferenceCredentialMetadata)}, nil
+}
+
+func (f *fakeCredentialClient) DeleteInferenceCredential(_ context.Context, request *adminv1.DeleteInferenceCredentialRequest, _ ...grpc.CallOption) (*adminv1.DeleteInferenceCredentialResponse, error) {
+	f.deleteRequest = request
+	return &adminv1.DeleteInferenceCredentialResponse{InferenceCredentialId: request.GetInferenceCredentialId(), DeleteTime: timestamppb.Now()}, nil
 }
 
 func TestCreateManagedInferenceCredentialUsesAndClearsPrivateRequestCopy(t *testing.T) {
@@ -95,6 +123,79 @@ func TestCreateManagedInferenceCredentialUsesAndClearsPrivateRequestCopy(t *test
 	}
 	if _, err := client.CreateManagedInferenceCredential(context.Background(), &adminv1.CreateInferenceCredentialRequest{SecretValue: []byte("embedded")}, secret); err == nil {
 		t.Fatal("embedded generated-request secret was accepted")
+	}
+}
+
+func TestManagedInferenceCredentialMutationsFetchFreshServerPreconditions(t *testing.T) {
+	scope := &commonv1.ResourceScope{SpaceId: "space-1"}
+	fake := &fakeCredentialClient{current: &adminv1.InferenceCredentialMetadata{
+		Scope:                 proto.Clone(scope).(*commonv1.ResourceScope),
+		InferenceCredentialId: "credential-1",
+		Etag:                  []byte{7, 8, 9},
+	}}
+	client := &AdminClient{ManagedCredentials: fake}
+
+	rotate := &adminv1.RotateInferenceCredentialRequest{
+		Scope:                 proto.Clone(scope).(*commonv1.ResourceScope),
+		InferenceCredentialId: "credential-1",
+		IdempotencyKey:        "rotate-1",
+	}
+	secret := []byte("replacement")
+	if _, err := client.RotateManagedInferenceCredential(context.Background(), rotate, secret); err != nil {
+		t.Fatal(err)
+	}
+	if rotate.GetPrecondition() != nil || len(rotate.GetSecretValue()) != 0 || !bytes.Equal(secret, []byte("replacement")) {
+		t.Fatalf("caller-owned rotation inputs were mutated: %+v %q", rotate, secret)
+	}
+	if !fake.sawRotateSecret || fake.rotateRequest == nil || !bytes.Equal(fake.rotateRequest.GetPrecondition().GetEtag(), []byte{7, 8, 9}) {
+		t.Fatalf("rotation did not use fresh server evidence: %+v", fake.rotateRequest)
+	}
+	if !bytes.Equal(fake.rotateRequest.GetSecretValue(), make([]byte, len("replacement"))) {
+		t.Fatalf("SDK-owned rotation secret was retained: %v", fake.rotateRequest.GetSecretValue())
+	}
+
+	status := &adminv1.SetInferenceCredentialStatusRequest{
+		Scope:                 proto.Clone(scope).(*commonv1.ResourceScope),
+		InferenceCredentialId: "credential-1",
+		Status:                commonv1.InferenceCredentialStatus_INFERENCE_CREDENTIAL_STATUS_REVOKED,
+		Reason:                " access withdrawn ",
+		IdempotencyKey:        "status-1",
+	}
+	if _, err := client.SetManagedInferenceCredentialStatus(context.Background(), status); err != nil {
+		t.Fatal(err)
+	}
+	if status.GetPrecondition() != nil || fake.statusRequest.GetReason() != "access withdrawn" || !bytes.Equal(fake.statusRequest.GetPrecondition().GetEtag(), []byte{7, 8, 9}) {
+		t.Fatalf("status mutation did not derive fresh server evidence: input=%+v sent=%+v", status, fake.statusRequest)
+	}
+
+	deleteRequest := &adminv1.DeleteInferenceCredentialRequest{
+		Scope:                 proto.Clone(scope).(*commonv1.ResourceScope),
+		InferenceCredentialId: "credential-1",
+		IdempotencyKey:        "delete-1",
+	}
+	if _, err := client.DeleteManagedInferenceCredential(context.Background(), deleteRequest); err != nil {
+		t.Fatal(err)
+	}
+	if deleteRequest.GetPrecondition() != nil || !bytes.Equal(fake.deleteRequest.GetPrecondition().GetEtag(), []byte{7, 8, 9}) {
+		t.Fatalf("deletion did not derive fresh server evidence: input=%+v sent=%+v", deleteRequest, fake.deleteRequest)
+	}
+	if len(fake.getRequests) != 3 {
+		t.Fatalf("expected one current metadata read per mutation, got %d", len(fake.getRequests))
+	}
+
+	withClientEvidence := proto.Clone(deleteRequest).(*adminv1.DeleteInferenceCredentialRequest)
+	withClientEvidence.Precondition = &commonv1.EtagPrecondition{Etag: []byte{1}}
+	if _, err := client.DeleteManagedInferenceCredential(context.Background(), withClientEvidence); err == nil {
+		t.Fatal("client-supplied credential precondition was accepted")
+	}
+	unknownStatus := proto.Clone(status).(*adminv1.SetInferenceCredentialStatusRequest)
+	unknownStatus.Status = 999
+	if _, err := client.SetManagedInferenceCredentialStatus(context.Background(), unknownStatus); err == nil {
+		t.Fatal("unknown credential status was accepted")
+	}
+	fake.current.Etag = nil
+	if _, err := client.DeleteManagedInferenceCredential(context.Background(), deleteRequest); err == nil {
+		t.Fatal("credential mutation accepted missing current server etag")
 	}
 }
 

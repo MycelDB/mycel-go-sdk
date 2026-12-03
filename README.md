@@ -324,12 +324,15 @@ Watch helpers refresh/retry only while opening the stream. They do not automatic
 
 Phase 3 helpers keep etags, authorization revisions, and watch cursors opaque;
 preserve list requests while following pagination; and provide typed schema-plan,
-resource-lifecycle, capability, and write-only credential operations. For example,
+resource-lifecycle, capability, and managed credential lifecycle operations. For example,
 use `SchemaPlanHandleFromProto(plan).ApplyRequest(key)` rather than constructing
 plan fingerprints, `InferenceAttemptWatchCursorFromProto` plus
 `ResumeInferenceAttemptWatchRequest` to reconnect, and
 `CreateManagedInferenceCredential` / `RotateManagedInferenceCredential` so the
-SDK-owned request copy is cleared after the RPC. `ListAllEmbeddingDefinitions`,
+SDK-owned request copy is cleared after the RPC. Rotation,
+`SetManagedInferenceCredentialStatus`, and `DeleteManagedInferenceCredential`
+fetch current metadata and derive mandatory etag preconditions on every mutation;
+caller-supplied preconditions are rejected. `ListAllEmbeddingDefinitions`,
 `ListAllAnalyzers`, and the `ListAllInference*` helpers consume every page without
 mutating the caller's request.
 
