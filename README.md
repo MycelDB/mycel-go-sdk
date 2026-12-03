@@ -332,7 +332,11 @@ plan fingerprints, `InferenceAttemptWatchCursorFromProto` plus
 SDK-owned request copy is cleared after the RPC. Rotation,
 `SetManagedInferenceCredentialStatus`, and `DeleteManagedInferenceCredential`
 fetch current metadata and derive mandatory etag preconditions on every mutation;
-caller-supplied preconditions are rejected. `ListAllEmbeddingDefinitions`,
+caller-supplied preconditions are rejected. Replacement inference endpoint,
+model, capability, price-definition, and catalog-version helpers cover root
+creation, version creation, activation, and retirement. Version mutations fetch
+current roots or versions and reject caller-supplied etag preconditions.
+`ListAllEmbeddingDefinitions`,
 `ListAllAnalyzers`, and the `ListAllInference*` helpers consume every page without
 mutating the caller's request.
 
