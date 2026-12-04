@@ -26,6 +26,7 @@ The SDK generates Go protobuf/gRPC stubs from the language-independent `mycel-ap
 - thin graph/query convenience methods
 - structured query builders and explain helpers for common indexed/text/semantic/path/aggregate shapes
 - graph-change watch helpers
+- authoritative embedding-set and derived-data helpers with exact Float32 bytes, replay-safe bounded uploads, validated export streams, opaque publication/source evidence, and repeated-token/cursor rejection
 - Admin repository-backed deployment backup helpers for repository catalog, backup operations, backup-set validation/deletion, retention, observability, and restore planning/operations
 - Admin usage-accounting helpers for read-only space/domain usage snapshots, accounting health, hard usage limit CRUD, and stable usage-admission error reasons
 
@@ -339,6 +340,10 @@ current roots or versions and reject caller-supplied etag preconditions.
 `ListAllEmbeddingDefinitions`,
 `ListAllAnalyzers`, and the `ListAllInference*` helpers consume every page without
 mutating the caller's request.
+
+### Authoritative embedding sets
+
+`Client.Embedding` and `Client.DerivedData` expose the generated Phase 4 services. Prefer `EncodeEmbeddingFloat32LE` (or the explicitly checked `EncodeEmbeddingFloat64LE` convenience), `PrepareEmbeddingUploadBatches`, `UploadEmbeddingBatches`, `NewFinalizeEmbeddingSetRequest`, and the opaque `EmbeddingSetHandle` / `DerivedSourceSnapshotHandle` request builders. Prepared uploads retain stable batch IDs, SHA-256 content digests, and idempotency keys across retries. `ListAllEmbeddingSets` and `ListAllDerivedDataWork` preserve the caller request and reject repeated page tokens; `OpenEmbeddingSetExport` validates stream order and canonical chunk digests. Opaque revision, publication, source-snapshot, page, and cursor evidence is retained for retransmission but has no SDK construction or parsing API.
 
 Admin backup helpers wrap the repository-backed `mycel.admin.v1.AdminBackupService`. Deployment backup archive formats use `adminv1` from `github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1`:
 

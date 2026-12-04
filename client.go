@@ -28,6 +28,8 @@ type Client struct {
 	Search       clientv1.SearchServiceClient
 	Semantic     clientv1.SemanticServiceClient
 	GraphChange  clientv1.GraphChangeServiceClient
+	Embedding    clientv1.EmbeddingServiceClient
+	DerivedData  clientv1.DerivedDataServiceClient
 
 	tokens *tokenSource
 	cfg    Config
@@ -92,6 +94,8 @@ func Dial(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Client, er
 	c.Search = clientv1.NewSearchServiceClient(conn)
 	c.Semantic = clientv1.NewSemanticServiceClient(conn)
 	c.GraphChange = clientv1.NewGraphChangeServiceClient(conn)
+	c.Embedding = clientv1.NewEmbeddingServiceClient(conn)
+	c.DerivedData = clientv1.NewDerivedDataServiceClient(conn)
 	if cfg.Username != "" || cfg.Password != "" {
 		if _, err := c.Login(ctx, cfg.Username, cfg.Password); err != nil {
 			_ = conn.Close()
