@@ -94,6 +94,9 @@ type MycelErrorDetail struct {
 	Revision         *DomainRevision        `protobuf:"bytes,4,opt,name=revision,proto3" json:"revision,omitempty"`
 	ResourceType     string                 `protobuf:"bytes,5,opt,name=resource_type,json=resourceType,proto3" json:"resource_type,omitempty"`
 	ResourceId       string                 `protobuf:"bytes,6,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	Retrieval        *RetrievalErrorDetail  `protobuf:"bytes,7,opt,name=retrieval,proto3" json:"retrieval,omitempty"`
+	Limit            *LimitErrorDetail      `protobuf:"bytes,8,opt,name=limit,proto3" json:"limit,omitempty"`
+	Inference        *InferenceErrorDetail  `protobuf:"bytes,9,opt,name=inference,proto3" json:"inference,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -170,11 +173,280 @@ func (x *MycelErrorDetail) GetResourceId() string {
 	return ""
 }
 
+func (x *MycelErrorDetail) GetRetrieval() *RetrievalErrorDetail {
+	if x != nil {
+		return x.Retrieval
+	}
+	return nil
+}
+
+func (x *MycelErrorDetail) GetLimit() *LimitErrorDetail {
+	if x != nil {
+		return x.Limit
+	}
+	return nil
+}
+
+func (x *MycelErrorDetail) GetInference() *InferenceErrorDetail {
+	if x != nil {
+		return x.Inference
+	}
+	return nil
+}
+
+// RetrievalErrorDetail carries bounded policy and revision evidence without
+// unauthorized population statistics or query inputs.
+type RetrievalErrorDetail struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	RequestedCoverage  IndexCoveragePolicy    `protobuf:"varint,1,opt,name=requested_coverage,json=requestedCoverage,proto3,enum=mycel.common.v1.IndexCoveragePolicy" json:"requested_coverage,omitempty"`
+	RequestedAccuracy  AccuracyPolicy         `protobuf:"varint,2,opt,name=requested_accuracy,json=requestedAccuracy,proto3,enum=mycel.common.v1.AccuracyPolicy" json:"requested_accuracy,omitempty"`
+	IndexId            string                 `protobuf:"bytes,3,opt,name=index_id,json=indexId,proto3" json:"index_id,omitempty"`
+	IndexVersionId     string                 `protobuf:"bytes,4,opt,name=index_version_id,json=indexVersionId,proto3" json:"index_version_id,omitempty"`
+	RequestedRevision  *DomainRevision        `protobuf:"bytes,5,opt,name=requested_revision,json=requestedRevision,proto3" json:"requested_revision,omitempty"`
+	SearchableRevision *DomainRevision        `protobuf:"bytes,6,opt,name=searchable_revision,json=searchableRevision,proto3" json:"searchable_revision,omitempty"`
+	DurableRevision    *DomainRevision        `protobuf:"bytes,7,opt,name=durable_revision,json=durableRevision,proto3" json:"durable_revision,omitempty"`
+	AttemptedFallback  RetrievalFallback      `protobuf:"varint,8,opt,name=attempted_fallback,json=attemptedFallback,proto3,enum=mycel.common.v1.RetrievalFallback" json:"attempted_fallback,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *RetrievalErrorDetail) Reset() {
+	*x = RetrievalErrorDetail{}
+	mi := &file_mycel_common_v1_error_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalErrorDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalErrorDetail) ProtoMessage() {}
+
+func (x *RetrievalErrorDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_common_v1_error_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalErrorDetail.ProtoReflect.Descriptor instead.
+func (*RetrievalErrorDetail) Descriptor() ([]byte, []int) {
+	return file_mycel_common_v1_error_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *RetrievalErrorDetail) GetRequestedCoverage() IndexCoveragePolicy {
+	if x != nil {
+		return x.RequestedCoverage
+	}
+	return IndexCoveragePolicy_INDEX_COVERAGE_POLICY_UNSPECIFIED
+}
+
+func (x *RetrievalErrorDetail) GetRequestedAccuracy() AccuracyPolicy {
+	if x != nil {
+		return x.RequestedAccuracy
+	}
+	return AccuracyPolicy_ACCURACY_POLICY_UNSPECIFIED
+}
+
+func (x *RetrievalErrorDetail) GetIndexId() string {
+	if x != nil {
+		return x.IndexId
+	}
+	return ""
+}
+
+func (x *RetrievalErrorDetail) GetIndexVersionId() string {
+	if x != nil {
+		return x.IndexVersionId
+	}
+	return ""
+}
+
+func (x *RetrievalErrorDetail) GetRequestedRevision() *DomainRevision {
+	if x != nil {
+		return x.RequestedRevision
+	}
+	return nil
+}
+
+func (x *RetrievalErrorDetail) GetSearchableRevision() *DomainRevision {
+	if x != nil {
+		return x.SearchableRevision
+	}
+	return nil
+}
+
+func (x *RetrievalErrorDetail) GetDurableRevision() *DomainRevision {
+	if x != nil {
+		return x.DurableRevision
+	}
+	return nil
+}
+
+func (x *RetrievalErrorDetail) GetAttemptedFallback() RetrievalFallback {
+	if x != nil {
+		return x.AttemptedFallback
+	}
+	return RetrievalFallback_RETRIEVAL_FALLBACK_UNSPECIFIED
+}
+
+type LimitErrorDetail struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	LimitName      string                 `protobuf:"bytes,1,opt,name=limit_name,json=limitName,proto3" json:"limit_name,omitempty"`
+	Requested      uint64                 `protobuf:"varint,2,opt,name=requested,proto3" json:"requested,omitempty"`
+	EffectiveLimit uint64                 `protobuf:"varint,3,opt,name=effective_limit,json=effectiveLimit,proto3" json:"effective_limit,omitempty"`
+	Unit           string                 `protobuf:"bytes,4,opt,name=unit,proto3" json:"unit,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *LimitErrorDetail) Reset() {
+	*x = LimitErrorDetail{}
+	mi := &file_mycel_common_v1_error_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LimitErrorDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LimitErrorDetail) ProtoMessage() {}
+
+func (x *LimitErrorDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_common_v1_error_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LimitErrorDetail.ProtoReflect.Descriptor instead.
+func (*LimitErrorDetail) Descriptor() ([]byte, []int) {
+	return file_mycel_common_v1_error_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *LimitErrorDetail) GetLimitName() string {
+	if x != nil {
+		return x.LimitName
+	}
+	return ""
+}
+
+func (x *LimitErrorDetail) GetRequested() uint64 {
+	if x != nil {
+		return x.Requested
+	}
+	return 0
+}
+
+func (x *LimitErrorDetail) GetEffectiveLimit() uint64 {
+	if x != nil {
+		return x.EffectiveLimit
+	}
+	return 0
+}
+
+func (x *LimitErrorDetail) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
+// InferenceErrorDetail contains stable resource and attempt identities only.
+// It never contains prompts, query text, provider bodies or credentials.
+type InferenceErrorDetail struct {
+	state                        protoimpl.MessageState `protogen:"open.v1"`
+	InferenceProfileVersionId    string                 `protobuf:"bytes,1,opt,name=inference_profile_version_id,json=inferenceProfileVersionId,proto3" json:"inference_profile_version_id,omitempty"`
+	InferenceAttemptId           string                 `protobuf:"bytes,2,opt,name=inference_attempt_id,json=inferenceAttemptId,proto3" json:"inference_attempt_id,omitempty"`
+	EndpointVersionId            string                 `protobuf:"bytes,3,opt,name=endpoint_version_id,json=endpointVersionId,proto3" json:"endpoint_version_id,omitempty"`
+	ModelVersionId               string                 `protobuf:"bytes,4,opt,name=model_version_id,json=modelVersionId,proto3" json:"model_version_id,omitempty"`
+	ProviderEffectMayHaveStarted bool                   `protobuf:"varint,5,opt,name=provider_effect_may_have_started,json=providerEffectMayHaveStarted,proto3" json:"provider_effect_may_have_started,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *InferenceErrorDetail) Reset() {
+	*x = InferenceErrorDetail{}
+	mi := &file_mycel_common_v1_error_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InferenceErrorDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InferenceErrorDetail) ProtoMessage() {}
+
+func (x *InferenceErrorDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_common_v1_error_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InferenceErrorDetail.ProtoReflect.Descriptor instead.
+func (*InferenceErrorDetail) Descriptor() ([]byte, []int) {
+	return file_mycel_common_v1_error_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *InferenceErrorDetail) GetInferenceProfileVersionId() string {
+	if x != nil {
+		return x.InferenceProfileVersionId
+	}
+	return ""
+}
+
+func (x *InferenceErrorDetail) GetInferenceAttemptId() string {
+	if x != nil {
+		return x.InferenceAttemptId
+	}
+	return ""
+}
+
+func (x *InferenceErrorDetail) GetEndpointVersionId() string {
+	if x != nil {
+		return x.EndpointVersionId
+	}
+	return ""
+}
+
+func (x *InferenceErrorDetail) GetModelVersionId() string {
+	if x != nil {
+		return x.ModelVersionId
+	}
+	return ""
+}
+
+func (x *InferenceErrorDetail) GetProviderEffectMayHaveStarted() bool {
+	if x != nil {
+		return x.ProviderEffectMayHaveStarted
+	}
+	return false
+}
+
 var File_mycel_common_v1_error_proto protoreflect.FileDescriptor
 
 const file_mycel_common_v1_error_proto_rawDesc = "" +
 	"\n" +
-	"\x1bmycel/common/v1/error.proto\x12\x0fmycel.common.v1\x1a\x1emycel/common/v1/revision.proto\"\x87\x03\n" +
+	"\x1bmycel/common/v1/error.proto\x12\x0fmycel.common.v1\x1a\x1fmycel/common/v1/retrieval.proto\x1a\x1emycel/common/v1/revision.proto\"\xca\x04\n" +
 	"\x10MycelErrorDetail\x12\x16\n" +
 	"\x06reason\x18\x01 \x01(\tR\x06reason\x12N\n" +
 	"\x11retry_disposition\x18\x02 \x01(\x0e2!.mycel.common.v1.RetryDispositionR\x10retryDisposition\x12K\n" +
@@ -182,10 +454,34 @@ const file_mycel_common_v1_error_proto_rawDesc = "" +
 	"\brevision\x18\x04 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\brevision\x12#\n" +
 	"\rresource_type\x18\x05 \x01(\tR\fresourceType\x12\x1f\n" +
 	"\vresource_id\x18\x06 \x01(\tR\n" +
-	"resourceId\x1a;\n" +
+	"resourceId\x12C\n" +
+	"\tretrieval\x18\a \x01(\v2%.mycel.common.v1.RetrievalErrorDetailR\tretrieval\x127\n" +
+	"\x05limit\x18\b \x01(\v2!.mycel.common.v1.LimitErrorDetailR\x05limit\x12C\n" +
+	"\tinference\x18\t \x01(\v2%.mycel.common.v1.InferenceErrorDetailR\tinference\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01*\xef\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc1\x04\n" +
+	"\x14RetrievalErrorDetail\x12S\n" +
+	"\x12requested_coverage\x18\x01 \x01(\x0e2$.mycel.common.v1.IndexCoveragePolicyR\x11requestedCoverage\x12N\n" +
+	"\x12requested_accuracy\x18\x02 \x01(\x0e2\x1f.mycel.common.v1.AccuracyPolicyR\x11requestedAccuracy\x12\x19\n" +
+	"\bindex_id\x18\x03 \x01(\tR\aindexId\x12(\n" +
+	"\x10index_version_id\x18\x04 \x01(\tR\x0eindexVersionId\x12N\n" +
+	"\x12requested_revision\x18\x05 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x11requestedRevision\x12P\n" +
+	"\x13searchable_revision\x18\x06 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x12searchableRevision\x12J\n" +
+	"\x10durable_revision\x18\a \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x0fdurableRevision\x12Q\n" +
+	"\x12attempted_fallback\x18\b \x01(\x0e2\".mycel.common.v1.RetrievalFallbackR\x11attemptedFallback\"\x8c\x01\n" +
+	"\x10LimitErrorDetail\x12\x1d\n" +
+	"\n" +
+	"limit_name\x18\x01 \x01(\tR\tlimitName\x12\x1c\n" +
+	"\trequested\x18\x02 \x01(\x04R\trequested\x12'\n" +
+	"\x0feffective_limit\x18\x03 \x01(\x04R\x0eeffectiveLimit\x12\x12\n" +
+	"\x04unit\x18\x04 \x01(\tR\x04unit\"\xab\x02\n" +
+	"\x14InferenceErrorDetail\x12?\n" +
+	"\x1cinference_profile_version_id\x18\x01 \x01(\tR\x19inferenceProfileVersionId\x120\n" +
+	"\x14inference_attempt_id\x18\x02 \x01(\tR\x12inferenceAttemptId\x12.\n" +
+	"\x13endpoint_version_id\x18\x03 \x01(\tR\x11endpointVersionId\x12(\n" +
+	"\x10model_version_id\x18\x04 \x01(\tR\x0emodelVersionId\x12F\n" +
+	" provider_effect_may_have_started\x18\x05 \x01(\bR\x1cproviderEffectMayHaveStarted*\xef\x01\n" +
 	"\x10RetryDisposition\x12!\n" +
 	"\x1dRETRY_DISPOSITION_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fRETRY_DISPOSITION_SAME_IDENTITY\x10\x01\x12\"\n" +
@@ -209,22 +505,37 @@ func file_mycel_common_v1_error_proto_rawDescGZIP() []byte {
 }
 
 var file_mycel_common_v1_error_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_mycel_common_v1_error_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_mycel_common_v1_error_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_mycel_common_v1_error_proto_goTypes = []any{
-	(RetryDisposition)(0),    // 0: mycel.common.v1.RetryDisposition
-	(*MycelErrorDetail)(nil), // 1: mycel.common.v1.MycelErrorDetail
-	nil,                      // 2: mycel.common.v1.MycelErrorDetail.MetadataEntry
-	(*DomainRevision)(nil),   // 3: mycel.common.v1.DomainRevision
+	(RetryDisposition)(0),        // 0: mycel.common.v1.RetryDisposition
+	(*MycelErrorDetail)(nil),     // 1: mycel.common.v1.MycelErrorDetail
+	(*RetrievalErrorDetail)(nil), // 2: mycel.common.v1.RetrievalErrorDetail
+	(*LimitErrorDetail)(nil),     // 3: mycel.common.v1.LimitErrorDetail
+	(*InferenceErrorDetail)(nil), // 4: mycel.common.v1.InferenceErrorDetail
+	nil,                          // 5: mycel.common.v1.MycelErrorDetail.MetadataEntry
+	(*DomainRevision)(nil),       // 6: mycel.common.v1.DomainRevision
+	(IndexCoveragePolicy)(0),     // 7: mycel.common.v1.IndexCoveragePolicy
+	(AccuracyPolicy)(0),          // 8: mycel.common.v1.AccuracyPolicy
+	(RetrievalFallback)(0),       // 9: mycel.common.v1.RetrievalFallback
 }
 var file_mycel_common_v1_error_proto_depIdxs = []int32{
-	0, // 0: mycel.common.v1.MycelErrorDetail.retry_disposition:type_name -> mycel.common.v1.RetryDisposition
-	2, // 1: mycel.common.v1.MycelErrorDetail.metadata:type_name -> mycel.common.v1.MycelErrorDetail.MetadataEntry
-	3, // 2: mycel.common.v1.MycelErrorDetail.revision:type_name -> mycel.common.v1.DomainRevision
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	0,  // 0: mycel.common.v1.MycelErrorDetail.retry_disposition:type_name -> mycel.common.v1.RetryDisposition
+	5,  // 1: mycel.common.v1.MycelErrorDetail.metadata:type_name -> mycel.common.v1.MycelErrorDetail.MetadataEntry
+	6,  // 2: mycel.common.v1.MycelErrorDetail.revision:type_name -> mycel.common.v1.DomainRevision
+	2,  // 3: mycel.common.v1.MycelErrorDetail.retrieval:type_name -> mycel.common.v1.RetrievalErrorDetail
+	3,  // 4: mycel.common.v1.MycelErrorDetail.limit:type_name -> mycel.common.v1.LimitErrorDetail
+	4,  // 5: mycel.common.v1.MycelErrorDetail.inference:type_name -> mycel.common.v1.InferenceErrorDetail
+	7,  // 6: mycel.common.v1.RetrievalErrorDetail.requested_coverage:type_name -> mycel.common.v1.IndexCoveragePolicy
+	8,  // 7: mycel.common.v1.RetrievalErrorDetail.requested_accuracy:type_name -> mycel.common.v1.AccuracyPolicy
+	6,  // 8: mycel.common.v1.RetrievalErrorDetail.requested_revision:type_name -> mycel.common.v1.DomainRevision
+	6,  // 9: mycel.common.v1.RetrievalErrorDetail.searchable_revision:type_name -> mycel.common.v1.DomainRevision
+	6,  // 10: mycel.common.v1.RetrievalErrorDetail.durable_revision:type_name -> mycel.common.v1.DomainRevision
+	9,  // 11: mycel.common.v1.RetrievalErrorDetail.attempted_fallback:type_name -> mycel.common.v1.RetrievalFallback
+	12, // [12:12] is the sub-list for method output_type
+	12, // [12:12] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_mycel_common_v1_error_proto_init() }
@@ -232,6 +543,7 @@ func file_mycel_common_v1_error_proto_init() {
 	if File_mycel_common_v1_error_proto != nil {
 		return
 	}
+	file_mycel_common_v1_retrieval_proto_init()
 	file_mycel_common_v1_revision_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -239,7 +551,7 @@ func file_mycel_common_v1_error_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_common_v1_error_proto_rawDesc), len(file_mycel_common_v1_error_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   2,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
