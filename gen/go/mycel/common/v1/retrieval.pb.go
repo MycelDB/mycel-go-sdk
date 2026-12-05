@@ -130,8 +130,9 @@ func (IndexCoveragePolicy) EnumDescriptor() ([]byte, []int) {
 }
 
 // AccuracyPolicy controls exact versus approximate candidate discovery.
-// Phase 5 implements exact vector retrieval; unsupported approximate requests
-// fail explicitly rather than silently changing policy.
+// Unsupported approximate requests fail explicitly rather than silently
+// changing policy. Exact candidate reranking does not upgrade approximate
+// discovery to exact accuracy.
 type AccuracyPolicy int32
 
 const (

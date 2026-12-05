@@ -512,19 +512,82 @@ func (x *IndexSecurityPopulationBinding) GetMembershipPolicyFingerprint() []byte
 	return nil
 }
 
+// HnswConstructionConfiguration is immutable index-version structure. Omitted
+// values are resolved to explicit server defaults before the version's
+// structural fingerprint is computed and returned.
+type HnswConstructionConfiguration struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// maximum_connections is HNSW M. The accepted range is 4 through 64 and the
+	// initial default is 16.
+	MaximumConnections *uint32 `protobuf:"varint,1,opt,name=maximum_connections,json=maximumConnections,proto3,oneof" json:"maximum_connections,omitempty"`
+	// construction_effort is HNSW efConstruction. The accepted range is 16
+	// through 4,096, must be at least maximum_connections and initially defaults
+	// to 200.
+	ConstructionEffort *uint32 `protobuf:"varint,2,opt,name=construction_effort,json=constructionEffort,proto3,oneof" json:"construction_effort,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *HnswConstructionConfiguration) Reset() {
+	*x = HnswConstructionConfiguration{}
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HnswConstructionConfiguration) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HnswConstructionConfiguration) ProtoMessage() {}
+
+func (x *HnswConstructionConfiguration) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HnswConstructionConfiguration.ProtoReflect.Descriptor instead.
+func (*HnswConstructionConfiguration) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *HnswConstructionConfiguration) GetMaximumConnections() uint32 {
+	if x != nil && x.MaximumConnections != nil {
+		return *x.MaximumConnections
+	}
+	return 0
+}
+
+func (x *HnswConstructionConfiguration) GetConstructionEffort() uint32 {
+	if x != nil && x.ConstructionEffort != nil {
+		return *x.ConstructionEffort
+	}
+	return 0
+}
+
 type VectorIndexConfiguration struct {
 	state                    protoimpl.MessageState `protogen:"open.v1"`
 	EmbeddingTypeId          string                 `protobuf:"bytes,1,opt,name=embedding_type_id,json=embeddingTypeId,proto3" json:"embedding_type_id,omitempty"`
 	EmbeddingTypeFingerprint []byte                 `protobuf:"bytes,2,opt,name=embedding_type_fingerprint,json=embeddingTypeFingerprint,proto3" json:"embedding_type_fingerprint,omitempty"`
 	Metric                   v1.VectorMetric        `protobuf:"varint,3,opt,name=metric,proto3,enum=mycel.common.v1.VectorMetric" json:"metric,omitempty"`
 	PermittedAlgorithms      []IndexAlgorithm       `protobuf:"varint,4,rep,packed,name=permitted_algorithms,json=permittedAlgorithms,proto3,enum=mycel.admin.v1.IndexAlgorithm" json:"permitted_algorithms,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	// hnsw is present only when INDEX_ALGORITHM_HNSW is permitted. Changing its
+	// resolved values creates a new immutable index version.
+	Hnsw          *HnswConstructionConfiguration `protobuf:"bytes,5,opt,name=hnsw,proto3" json:"hnsw,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *VectorIndexConfiguration) Reset() {
 	*x = VectorIndexConfiguration{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[3]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -536,7 +599,7 @@ func (x *VectorIndexConfiguration) String() string {
 func (*VectorIndexConfiguration) ProtoMessage() {}
 
 func (x *VectorIndexConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[3]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -549,7 +612,7 @@ func (x *VectorIndexConfiguration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VectorIndexConfiguration.ProtoReflect.Descriptor instead.
 func (*VectorIndexConfiguration) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{3}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *VectorIndexConfiguration) GetEmbeddingTypeId() string {
@@ -580,6 +643,13 @@ func (x *VectorIndexConfiguration) GetPermittedAlgorithms() []IndexAlgorithm {
 	return nil
 }
 
+func (x *VectorIndexConfiguration) GetHnsw() *HnswConstructionConfiguration {
+	if x != nil {
+		return x.Hnsw
+	}
+	return nil
+}
+
 type Index struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	IndexId         string                 `protobuf:"bytes,1,opt,name=index_id,json=indexId,proto3" json:"index_id,omitempty"`
@@ -600,7 +670,7 @@ type Index struct {
 
 func (x *Index) Reset() {
 	*x = Index{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[4]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -612,7 +682,7 @@ func (x *Index) String() string {
 func (*Index) ProtoMessage() {}
 
 func (x *Index) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[4]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -625,7 +695,7 @@ func (x *Index) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Index.ProtoReflect.Descriptor instead.
 func (*Index) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{4}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Index) GetIndexId() string {
@@ -738,7 +808,7 @@ type IndexVersion struct {
 
 func (x *IndexVersion) Reset() {
 	*x = IndexVersion{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[5]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -750,7 +820,7 @@ func (x *IndexVersion) String() string {
 func (*IndexVersion) ProtoMessage() {}
 
 func (x *IndexVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[5]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -763,7 +833,7 @@ func (x *IndexVersion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IndexVersion.ProtoReflect.Descriptor instead.
 func (*IndexVersion) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{5}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *IndexVersion) GetIndexVersionId() string {
@@ -917,7 +987,7 @@ type IndexGeneration struct {
 
 func (x *IndexGeneration) Reset() {
 	*x = IndexGeneration{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[6]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -929,7 +999,7 @@ func (x *IndexGeneration) String() string {
 func (*IndexGeneration) ProtoMessage() {}
 
 func (x *IndexGeneration) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[6]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -942,7 +1012,7 @@ func (x *IndexGeneration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IndexGeneration.ProtoReflect.Descriptor instead.
 func (*IndexGeneration) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{6}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *IndexGeneration) GetIndexGenerationId() string {
@@ -1073,7 +1143,7 @@ type CreateIndexRequest struct {
 
 func (x *CreateIndexRequest) Reset() {
 	*x = CreateIndexRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[7]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1085,7 +1155,7 @@ func (x *CreateIndexRequest) String() string {
 func (*CreateIndexRequest) ProtoMessage() {}
 
 func (x *CreateIndexRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[7]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1098,7 +1168,7 @@ func (x *CreateIndexRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIndexRequest.ProtoReflect.Descriptor instead.
 func (*CreateIndexRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{7}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *CreateIndexRequest) GetScope() *v1.ResourceScope {
@@ -1166,7 +1236,7 @@ type CreateIndexResponse struct {
 
 func (x *CreateIndexResponse) Reset() {
 	*x = CreateIndexResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[8]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1178,7 +1248,7 @@ func (x *CreateIndexResponse) String() string {
 func (*CreateIndexResponse) ProtoMessage() {}
 
 func (x *CreateIndexResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[8]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1191,7 +1261,7 @@ func (x *CreateIndexResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIndexResponse.ProtoReflect.Descriptor instead.
 func (*CreateIndexResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{8}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CreateIndexResponse) GetIndex() *Index {
@@ -1211,7 +1281,7 @@ type GetIndexRequest struct {
 
 func (x *GetIndexRequest) Reset() {
 	*x = GetIndexRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[9]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1223,7 +1293,7 @@ func (x *GetIndexRequest) String() string {
 func (*GetIndexRequest) ProtoMessage() {}
 
 func (x *GetIndexRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[9]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1236,7 +1306,7 @@ func (x *GetIndexRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexRequest.ProtoReflect.Descriptor instead.
 func (*GetIndexRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{9}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetIndexRequest) GetScope() *v1.ResourceScope {
@@ -1262,7 +1332,7 @@ type GetIndexResponse struct {
 
 func (x *GetIndexResponse) Reset() {
 	*x = GetIndexResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[10]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1274,7 +1344,7 @@ func (x *GetIndexResponse) String() string {
 func (*GetIndexResponse) ProtoMessage() {}
 
 func (x *GetIndexResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[10]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1287,7 +1357,7 @@ func (x *GetIndexResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexResponse.ProtoReflect.Descriptor instead.
 func (*GetIndexResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{10}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetIndexResponse) GetIndex() *Index {
@@ -1310,7 +1380,7 @@ type ListIndexesRequest struct {
 
 func (x *ListIndexesRequest) Reset() {
 	*x = ListIndexesRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[11]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1322,7 +1392,7 @@ func (x *ListIndexesRequest) String() string {
 func (*ListIndexesRequest) ProtoMessage() {}
 
 func (x *ListIndexesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[11]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1335,7 +1405,7 @@ func (x *ListIndexesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexesRequest.ProtoReflect.Descriptor instead.
 func (*ListIndexesRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{11}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListIndexesRequest) GetScope() *v1.ResourceScope {
@@ -1383,7 +1453,7 @@ type ListIndexesResponse struct {
 
 func (x *ListIndexesResponse) Reset() {
 	*x = ListIndexesResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[12]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1395,7 +1465,7 @@ func (x *ListIndexesResponse) String() string {
 func (*ListIndexesResponse) ProtoMessage() {}
 
 func (x *ListIndexesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[12]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1408,7 +1478,7 @@ func (x *ListIndexesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexesResponse.ProtoReflect.Descriptor instead.
 func (*ListIndexesResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{12}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ListIndexesResponse) GetIndexes() []*Index {
@@ -1442,7 +1512,7 @@ type CreateIndexVersionRequest struct {
 
 func (x *CreateIndexVersionRequest) Reset() {
 	*x = CreateIndexVersionRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[13]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1454,7 +1524,7 @@ func (x *CreateIndexVersionRequest) String() string {
 func (*CreateIndexVersionRequest) ProtoMessage() {}
 
 func (x *CreateIndexVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[13]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1467,7 +1537,7 @@ func (x *CreateIndexVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIndexVersionRequest.ProtoReflect.Descriptor instead.
 func (*CreateIndexVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{13}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CreateIndexVersionRequest) GetScope() *v1.ResourceScope {
@@ -1543,7 +1613,7 @@ type CreateIndexVersionResponse struct {
 
 func (x *CreateIndexVersionResponse) Reset() {
 	*x = CreateIndexVersionResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[14]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1555,7 +1625,7 @@ func (x *CreateIndexVersionResponse) String() string {
 func (*CreateIndexVersionResponse) ProtoMessage() {}
 
 func (x *CreateIndexVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[14]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1568,7 +1638,7 @@ func (x *CreateIndexVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateIndexVersionResponse.ProtoReflect.Descriptor instead.
 func (*CreateIndexVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{14}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CreateIndexVersionResponse) GetIndexVersion() *IndexVersion {
@@ -1595,7 +1665,7 @@ type GetIndexVersionRequest struct {
 
 func (x *GetIndexVersionRequest) Reset() {
 	*x = GetIndexVersionRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[15]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1607,7 +1677,7 @@ func (x *GetIndexVersionRequest) String() string {
 func (*GetIndexVersionRequest) ProtoMessage() {}
 
 func (x *GetIndexVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[15]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1620,7 +1690,7 @@ func (x *GetIndexVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexVersionRequest.ProtoReflect.Descriptor instead.
 func (*GetIndexVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{15}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetIndexVersionRequest) GetScope() *v1.ResourceScope {
@@ -1646,7 +1716,7 @@ type GetIndexVersionResponse struct {
 
 func (x *GetIndexVersionResponse) Reset() {
 	*x = GetIndexVersionResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[16]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1658,7 +1728,7 @@ func (x *GetIndexVersionResponse) String() string {
 func (*GetIndexVersionResponse) ProtoMessage() {}
 
 func (x *GetIndexVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[16]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1671,7 +1741,7 @@ func (x *GetIndexVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexVersionResponse.ProtoReflect.Descriptor instead.
 func (*GetIndexVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{16}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetIndexVersionResponse) GetIndexVersion() *IndexVersion {
@@ -1694,7 +1764,7 @@ type ListIndexVersionsRequest struct {
 
 func (x *ListIndexVersionsRequest) Reset() {
 	*x = ListIndexVersionsRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[17]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1706,7 +1776,7 @@ func (x *ListIndexVersionsRequest) String() string {
 func (*ListIndexVersionsRequest) ProtoMessage() {}
 
 func (x *ListIndexVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[17]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1719,7 +1789,7 @@ func (x *ListIndexVersionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexVersionsRequest.ProtoReflect.Descriptor instead.
 func (*ListIndexVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{17}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ListIndexVersionsRequest) GetScope() *v1.ResourceScope {
@@ -1767,7 +1837,7 @@ type ListIndexVersionsResponse struct {
 
 func (x *ListIndexVersionsResponse) Reset() {
 	*x = ListIndexVersionsResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[18]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1779,7 +1849,7 @@ func (x *ListIndexVersionsResponse) String() string {
 func (*ListIndexVersionsResponse) ProtoMessage() {}
 
 func (x *ListIndexVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[18]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1792,7 +1862,7 @@ func (x *ListIndexVersionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexVersionsResponse.ProtoReflect.Descriptor instead.
 func (*ListIndexVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{18}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListIndexVersionsResponse) GetIndexVersions() []*IndexVersion {
@@ -1821,7 +1891,7 @@ type ActivateIndexVersionRequest struct {
 
 func (x *ActivateIndexVersionRequest) Reset() {
 	*x = ActivateIndexVersionRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[19]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1833,7 +1903,7 @@ func (x *ActivateIndexVersionRequest) String() string {
 func (*ActivateIndexVersionRequest) ProtoMessage() {}
 
 func (x *ActivateIndexVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[19]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1846,7 +1916,7 @@ func (x *ActivateIndexVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateIndexVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateIndexVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{19}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ActivateIndexVersionRequest) GetScope() *v1.ResourceScope {
@@ -1889,7 +1959,7 @@ type ActivateIndexVersionResponse struct {
 
 func (x *ActivateIndexVersionResponse) Reset() {
 	*x = ActivateIndexVersionResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[20]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1901,7 +1971,7 @@ func (x *ActivateIndexVersionResponse) String() string {
 func (*ActivateIndexVersionResponse) ProtoMessage() {}
 
 func (x *ActivateIndexVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[20]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1914,7 +1984,7 @@ func (x *ActivateIndexVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateIndexVersionResponse.ProtoReflect.Descriptor instead.
 func (*ActivateIndexVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{20}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ActivateIndexVersionResponse) GetIndex() *Index {
@@ -1958,7 +2028,7 @@ type DeprecateIndexVersionRequest struct {
 
 func (x *DeprecateIndexVersionRequest) Reset() {
 	*x = DeprecateIndexVersionRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[21]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1970,7 +2040,7 @@ func (x *DeprecateIndexVersionRequest) String() string {
 func (*DeprecateIndexVersionRequest) ProtoMessage() {}
 
 func (x *DeprecateIndexVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[21]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1983,7 +2053,7 @@ func (x *DeprecateIndexVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeprecateIndexVersionRequest.ProtoReflect.Descriptor instead.
 func (*DeprecateIndexVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{21}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DeprecateIndexVersionRequest) GetScope() *v1.ResourceScope {
@@ -2030,7 +2100,7 @@ type DeprecateIndexVersionResponse struct {
 
 func (x *DeprecateIndexVersionResponse) Reset() {
 	*x = DeprecateIndexVersionResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[22]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2042,7 +2112,7 @@ func (x *DeprecateIndexVersionResponse) String() string {
 func (*DeprecateIndexVersionResponse) ProtoMessage() {}
 
 func (x *DeprecateIndexVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[22]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2055,7 +2125,7 @@ func (x *DeprecateIndexVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeprecateIndexVersionResponse.ProtoReflect.Descriptor instead.
 func (*DeprecateIndexVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{22}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DeprecateIndexVersionResponse) GetIndexVersion() *IndexVersion {
@@ -2077,7 +2147,7 @@ type ReactivateIndexVersionRequest struct {
 
 func (x *ReactivateIndexVersionRequest) Reset() {
 	*x = ReactivateIndexVersionRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[23]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2089,7 +2159,7 @@ func (x *ReactivateIndexVersionRequest) String() string {
 func (*ReactivateIndexVersionRequest) ProtoMessage() {}
 
 func (x *ReactivateIndexVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[23]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2102,7 +2172,7 @@ func (x *ReactivateIndexVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReactivateIndexVersionRequest.ProtoReflect.Descriptor instead.
 func (*ReactivateIndexVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{23}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ReactivateIndexVersionRequest) GetScope() *v1.ResourceScope {
@@ -2142,7 +2212,7 @@ type ReactivateIndexVersionResponse struct {
 
 func (x *ReactivateIndexVersionResponse) Reset() {
 	*x = ReactivateIndexVersionResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[24]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2154,7 +2224,7 @@ func (x *ReactivateIndexVersionResponse) String() string {
 func (*ReactivateIndexVersionResponse) ProtoMessage() {}
 
 func (x *ReactivateIndexVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[24]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2167,7 +2237,7 @@ func (x *ReactivateIndexVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReactivateIndexVersionResponse.ProtoReflect.Descriptor instead.
 func (*ReactivateIndexVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{24}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ReactivateIndexVersionResponse) GetIndexVersion() *IndexVersion {
@@ -2189,7 +2259,7 @@ type RetireIndexVersionRequest struct {
 
 func (x *RetireIndexVersionRequest) Reset() {
 	*x = RetireIndexVersionRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[25]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2201,7 +2271,7 @@ func (x *RetireIndexVersionRequest) String() string {
 func (*RetireIndexVersionRequest) ProtoMessage() {}
 
 func (x *RetireIndexVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[25]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2214,7 +2284,7 @@ func (x *RetireIndexVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetireIndexVersionRequest.ProtoReflect.Descriptor instead.
 func (*RetireIndexVersionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{25}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RetireIndexVersionRequest) GetScope() *v1.ResourceScope {
@@ -2254,7 +2324,7 @@ type RetireIndexVersionResponse struct {
 
 func (x *RetireIndexVersionResponse) Reset() {
 	*x = RetireIndexVersionResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[26]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2266,7 +2336,7 @@ func (x *RetireIndexVersionResponse) String() string {
 func (*RetireIndexVersionResponse) ProtoMessage() {}
 
 func (x *RetireIndexVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[26]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2279,7 +2349,7 @@ func (x *RetireIndexVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetireIndexVersionResponse.ProtoReflect.Descriptor instead.
 func (*RetireIndexVersionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{26}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RetireIndexVersionResponse) GetOperation() *v1.LongRunningOperation {
@@ -2301,7 +2371,7 @@ type DeleteIndexRequest struct {
 
 func (x *DeleteIndexRequest) Reset() {
 	*x = DeleteIndexRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[27]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2313,7 +2383,7 @@ func (x *DeleteIndexRequest) String() string {
 func (*DeleteIndexRequest) ProtoMessage() {}
 
 func (x *DeleteIndexRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[27]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2326,7 +2396,7 @@ func (x *DeleteIndexRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIndexRequest.ProtoReflect.Descriptor instead.
 func (*DeleteIndexRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{27}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *DeleteIndexRequest) GetScope() *v1.ResourceScope {
@@ -2366,7 +2436,7 @@ type DeleteIndexResponse struct {
 
 func (x *DeleteIndexResponse) Reset() {
 	*x = DeleteIndexResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[28]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2378,7 +2448,7 @@ func (x *DeleteIndexResponse) String() string {
 func (*DeleteIndexResponse) ProtoMessage() {}
 
 func (x *DeleteIndexResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[28]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2391,7 +2461,7 @@ func (x *DeleteIndexResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIndexResponse.ProtoReflect.Descriptor instead.
 func (*DeleteIndexResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{28}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DeleteIndexResponse) GetOperation() *v1.LongRunningOperation {
@@ -2414,7 +2484,7 @@ type ListIndexUsageRequest struct {
 
 func (x *ListIndexUsageRequest) Reset() {
 	*x = ListIndexUsageRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[29]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2426,7 +2496,7 @@ func (x *ListIndexUsageRequest) String() string {
 func (*ListIndexUsageRequest) ProtoMessage() {}
 
 func (x *ListIndexUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[29]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2439,7 +2509,7 @@ func (x *ListIndexUsageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexUsageRequest.ProtoReflect.Descriptor instead.
 func (*ListIndexUsageRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{29}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListIndexUsageRequest) GetScope() *v1.ResourceScope {
@@ -2487,7 +2557,7 @@ type ListIndexUsageResponse struct {
 
 func (x *ListIndexUsageResponse) Reset() {
 	*x = ListIndexUsageResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[30]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2499,7 +2569,7 @@ func (x *ListIndexUsageResponse) String() string {
 func (*ListIndexUsageResponse) ProtoMessage() {}
 
 func (x *ListIndexUsageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[30]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2512,7 +2582,7 @@ func (x *ListIndexUsageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexUsageResponse.ProtoReflect.Descriptor instead.
 func (*ListIndexUsageResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{30}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListIndexUsageResponse) GetUsage() []*v1.UsageReference {
@@ -2540,7 +2610,7 @@ type GetIndexGenerationRequest struct {
 
 func (x *GetIndexGenerationRequest) Reset() {
 	*x = GetIndexGenerationRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[31]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2552,7 +2622,7 @@ func (x *GetIndexGenerationRequest) String() string {
 func (*GetIndexGenerationRequest) ProtoMessage() {}
 
 func (x *GetIndexGenerationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[31]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2565,7 +2635,7 @@ func (x *GetIndexGenerationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexGenerationRequest.ProtoReflect.Descriptor instead.
 func (*GetIndexGenerationRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{31}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *GetIndexGenerationRequest) GetScope() *v1.ResourceScope {
@@ -2598,7 +2668,7 @@ type GetIndexGenerationResponse struct {
 
 func (x *GetIndexGenerationResponse) Reset() {
 	*x = GetIndexGenerationResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[32]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2610,7 +2680,7 @@ func (x *GetIndexGenerationResponse) String() string {
 func (*GetIndexGenerationResponse) ProtoMessage() {}
 
 func (x *GetIndexGenerationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[32]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2623,7 +2693,7 @@ func (x *GetIndexGenerationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexGenerationResponse.ProtoReflect.Descriptor instead.
 func (*GetIndexGenerationResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{32}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetIndexGenerationResponse) GetIndexGeneration() *IndexGeneration {
@@ -2649,7 +2719,7 @@ type ListIndexGenerationsRequest struct {
 
 func (x *ListIndexGenerationsRequest) Reset() {
 	*x = ListIndexGenerationsRequest{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[33]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2661,7 +2731,7 @@ func (x *ListIndexGenerationsRequest) String() string {
 func (*ListIndexGenerationsRequest) ProtoMessage() {}
 
 func (x *ListIndexGenerationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[33]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2674,7 +2744,7 @@ func (x *ListIndexGenerationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexGenerationsRequest.ProtoReflect.Descriptor instead.
 func (*ListIndexGenerationsRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{33}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ListIndexGenerationsRequest) GetScope() *v1.ResourceScope {
@@ -2743,7 +2813,7 @@ type ListIndexGenerationsResponse struct {
 
 func (x *ListIndexGenerationsResponse) Reset() {
 	*x = ListIndexGenerationsResponse{}
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[34]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2755,7 +2825,7 @@ func (x *ListIndexGenerationsResponse) String() string {
 func (*ListIndexGenerationsResponse) ProtoMessage() {}
 
 func (x *ListIndexGenerationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_admin_v1_index_proto_msgTypes[34]
+	mi := &file_mycel_admin_v1_index_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2768,7 +2838,7 @@ func (x *ListIndexGenerationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexGenerationsResponse.ProtoReflect.Descriptor instead.
 func (*ListIndexGenerationsResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{34}
+	return file_mycel_admin_v1_index_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ListIndexGenerationsResponse) GetIndexGenerations() []*IndexGeneration {
@@ -2800,12 +2870,18 @@ const file_mycel_admin_v1_index_proto_rawDesc = "" +
 	"\x1eIndexSecurityPopulationBinding\x124\n" +
 	"\x16security_population_id\x18\x01 \x01(\tR\x14securityPopulationId\x12C\n" +
 	"\x1esecurity_population_version_id\x18\x02 \x01(\tR\x1bsecurityPopulationVersionId\x12B\n" +
-	"\x1dmembership_policy_fingerprint\x18\x03 \x01(\fR\x1bmembershipPolicyFingerprint\"\x8e\x02\n" +
+	"\x1dmembership_policy_fingerprint\x18\x03 \x01(\fR\x1bmembershipPolicyFingerprint\"\xbb\x01\n" +
+	"\x1dHnswConstructionConfiguration\x124\n" +
+	"\x13maximum_connections\x18\x01 \x01(\rH\x00R\x12maximumConnections\x88\x01\x01\x124\n" +
+	"\x13construction_effort\x18\x02 \x01(\rH\x01R\x12constructionEffort\x88\x01\x01B\x16\n" +
+	"\x14_maximum_connectionsB\x16\n" +
+	"\x14_construction_effort\"\xd1\x02\n" +
 	"\x18VectorIndexConfiguration\x12*\n" +
 	"\x11embedding_type_id\x18\x01 \x01(\tR\x0fembeddingTypeId\x12<\n" +
 	"\x1aembedding_type_fingerprint\x18\x02 \x01(\fR\x18embeddingTypeFingerprint\x125\n" +
 	"\x06metric\x18\x03 \x01(\x0e2\x1d.mycel.common.v1.VectorMetricR\x06metric\x12Q\n" +
-	"\x14permitted_algorithms\x18\x04 \x03(\x0e2\x1e.mycel.admin.v1.IndexAlgorithmR\x13permittedAlgorithms\"\xcb\x04\n" +
+	"\x14permitted_algorithms\x18\x04 \x03(\x0e2\x1e.mycel.admin.v1.IndexAlgorithmR\x13permittedAlgorithms\x12A\n" +
+	"\x04hnsw\x18\x05 \x01(\v2-.mycel.admin.v1.HnswConstructionConfigurationR\x04hnsw\"\xcb\x04\n" +
 	"\x05Index\x12\x19\n" +
 	"\bindex_id\x18\x01 \x01(\tR\aindexId\x124\n" +
 	"\x05scope\x18\x02 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12\x10\n" +
@@ -3060,7 +3136,7 @@ func file_mycel_admin_v1_index_proto_rawDescGZIP() []byte {
 }
 
 var file_mycel_admin_v1_index_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_mycel_admin_v1_index_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_mycel_admin_v1_index_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_mycel_admin_v1_index_proto_goTypes = []any{
 	(IndexKind)(0),                         // 0: mycel.admin.v1.IndexKind
 	(IndexVersionLifecycle)(0),             // 1: mycel.admin.v1.IndexVersionLifecycle
@@ -3071,163 +3147,165 @@ var file_mycel_admin_v1_index_proto_goTypes = []any{
 	(*IndexMembershipDefinition)(nil),      // 6: mycel.admin.v1.IndexMembershipDefinition
 	(*IndexPartitionDefinition)(nil),       // 7: mycel.admin.v1.IndexPartitionDefinition
 	(*IndexSecurityPopulationBinding)(nil), // 8: mycel.admin.v1.IndexSecurityPopulationBinding
-	(*VectorIndexConfiguration)(nil),       // 9: mycel.admin.v1.VectorIndexConfiguration
-	(*Index)(nil),                          // 10: mycel.admin.v1.Index
-	(*IndexVersion)(nil),                   // 11: mycel.admin.v1.IndexVersion
-	(*IndexGeneration)(nil),                // 12: mycel.admin.v1.IndexGeneration
-	(*CreateIndexRequest)(nil),             // 13: mycel.admin.v1.CreateIndexRequest
-	(*CreateIndexResponse)(nil),            // 14: mycel.admin.v1.CreateIndexResponse
-	(*GetIndexRequest)(nil),                // 15: mycel.admin.v1.GetIndexRequest
-	(*GetIndexResponse)(nil),               // 16: mycel.admin.v1.GetIndexResponse
-	(*ListIndexesRequest)(nil),             // 17: mycel.admin.v1.ListIndexesRequest
-	(*ListIndexesResponse)(nil),            // 18: mycel.admin.v1.ListIndexesResponse
-	(*CreateIndexVersionRequest)(nil),      // 19: mycel.admin.v1.CreateIndexVersionRequest
-	(*CreateIndexVersionResponse)(nil),     // 20: mycel.admin.v1.CreateIndexVersionResponse
-	(*GetIndexVersionRequest)(nil),         // 21: mycel.admin.v1.GetIndexVersionRequest
-	(*GetIndexVersionResponse)(nil),        // 22: mycel.admin.v1.GetIndexVersionResponse
-	(*ListIndexVersionsRequest)(nil),       // 23: mycel.admin.v1.ListIndexVersionsRequest
-	(*ListIndexVersionsResponse)(nil),      // 24: mycel.admin.v1.ListIndexVersionsResponse
-	(*ActivateIndexVersionRequest)(nil),    // 25: mycel.admin.v1.ActivateIndexVersionRequest
-	(*ActivateIndexVersionResponse)(nil),   // 26: mycel.admin.v1.ActivateIndexVersionResponse
-	(*DeprecateIndexVersionRequest)(nil),   // 27: mycel.admin.v1.DeprecateIndexVersionRequest
-	(*DeprecateIndexVersionResponse)(nil),  // 28: mycel.admin.v1.DeprecateIndexVersionResponse
-	(*ReactivateIndexVersionRequest)(nil),  // 29: mycel.admin.v1.ReactivateIndexVersionRequest
-	(*ReactivateIndexVersionResponse)(nil), // 30: mycel.admin.v1.ReactivateIndexVersionResponse
-	(*RetireIndexVersionRequest)(nil),      // 31: mycel.admin.v1.RetireIndexVersionRequest
-	(*RetireIndexVersionResponse)(nil),     // 32: mycel.admin.v1.RetireIndexVersionResponse
-	(*DeleteIndexRequest)(nil),             // 33: mycel.admin.v1.DeleteIndexRequest
-	(*DeleteIndexResponse)(nil),            // 34: mycel.admin.v1.DeleteIndexResponse
-	(*ListIndexUsageRequest)(nil),          // 35: mycel.admin.v1.ListIndexUsageRequest
-	(*ListIndexUsageResponse)(nil),         // 36: mycel.admin.v1.ListIndexUsageResponse
-	(*GetIndexGenerationRequest)(nil),      // 37: mycel.admin.v1.GetIndexGenerationRequest
-	(*GetIndexGenerationResponse)(nil),     // 38: mycel.admin.v1.GetIndexGenerationResponse
-	(*ListIndexGenerationsRequest)(nil),    // 39: mycel.admin.v1.ListIndexGenerationsRequest
-	(*ListIndexGenerationsResponse)(nil),   // 40: mycel.admin.v1.ListIndexGenerationsResponse
-	nil,                                    // 41: mycel.admin.v1.Index.LabelsEntry
-	nil,                                    // 42: mycel.admin.v1.CreateIndexRequest.LabelsEntry
-	(v1.VectorMetric)(0),                   // 43: mycel.common.v1.VectorMetric
-	(*v1.ResourceScope)(nil),               // 44: mycel.common.v1.ResourceScope
-	(*timestamppb.Timestamp)(nil),          // 45: google.protobuf.Timestamp
-	(*v1.ResolvedDependency)(nil),          // 46: mycel.common.v1.ResolvedDependency
-	(v1.ResourceReadiness)(0),              // 47: mycel.common.v1.ResourceReadiness
-	(*v1.ValidationDiagnostic)(nil),        // 48: mycel.common.v1.ValidationDiagnostic
-	(*v1.DomainRevision)(nil),              // 49: mycel.common.v1.DomainRevision
-	(*v1.EtagPrecondition)(nil),            // 50: mycel.common.v1.EtagPrecondition
-	(*v1.LongRunningOperation)(nil),        // 51: mycel.common.v1.LongRunningOperation
-	(*v1.UsageReference)(nil),              // 52: mycel.common.v1.UsageReference
+	(*HnswConstructionConfiguration)(nil),  // 9: mycel.admin.v1.HnswConstructionConfiguration
+	(*VectorIndexConfiguration)(nil),       // 10: mycel.admin.v1.VectorIndexConfiguration
+	(*Index)(nil),                          // 11: mycel.admin.v1.Index
+	(*IndexVersion)(nil),                   // 12: mycel.admin.v1.IndexVersion
+	(*IndexGeneration)(nil),                // 13: mycel.admin.v1.IndexGeneration
+	(*CreateIndexRequest)(nil),             // 14: mycel.admin.v1.CreateIndexRequest
+	(*CreateIndexResponse)(nil),            // 15: mycel.admin.v1.CreateIndexResponse
+	(*GetIndexRequest)(nil),                // 16: mycel.admin.v1.GetIndexRequest
+	(*GetIndexResponse)(nil),               // 17: mycel.admin.v1.GetIndexResponse
+	(*ListIndexesRequest)(nil),             // 18: mycel.admin.v1.ListIndexesRequest
+	(*ListIndexesResponse)(nil),            // 19: mycel.admin.v1.ListIndexesResponse
+	(*CreateIndexVersionRequest)(nil),      // 20: mycel.admin.v1.CreateIndexVersionRequest
+	(*CreateIndexVersionResponse)(nil),     // 21: mycel.admin.v1.CreateIndexVersionResponse
+	(*GetIndexVersionRequest)(nil),         // 22: mycel.admin.v1.GetIndexVersionRequest
+	(*GetIndexVersionResponse)(nil),        // 23: mycel.admin.v1.GetIndexVersionResponse
+	(*ListIndexVersionsRequest)(nil),       // 24: mycel.admin.v1.ListIndexVersionsRequest
+	(*ListIndexVersionsResponse)(nil),      // 25: mycel.admin.v1.ListIndexVersionsResponse
+	(*ActivateIndexVersionRequest)(nil),    // 26: mycel.admin.v1.ActivateIndexVersionRequest
+	(*ActivateIndexVersionResponse)(nil),   // 27: mycel.admin.v1.ActivateIndexVersionResponse
+	(*DeprecateIndexVersionRequest)(nil),   // 28: mycel.admin.v1.DeprecateIndexVersionRequest
+	(*DeprecateIndexVersionResponse)(nil),  // 29: mycel.admin.v1.DeprecateIndexVersionResponse
+	(*ReactivateIndexVersionRequest)(nil),  // 30: mycel.admin.v1.ReactivateIndexVersionRequest
+	(*ReactivateIndexVersionResponse)(nil), // 31: mycel.admin.v1.ReactivateIndexVersionResponse
+	(*RetireIndexVersionRequest)(nil),      // 32: mycel.admin.v1.RetireIndexVersionRequest
+	(*RetireIndexVersionResponse)(nil),     // 33: mycel.admin.v1.RetireIndexVersionResponse
+	(*DeleteIndexRequest)(nil),             // 34: mycel.admin.v1.DeleteIndexRequest
+	(*DeleteIndexResponse)(nil),            // 35: mycel.admin.v1.DeleteIndexResponse
+	(*ListIndexUsageRequest)(nil),          // 36: mycel.admin.v1.ListIndexUsageRequest
+	(*ListIndexUsageResponse)(nil),         // 37: mycel.admin.v1.ListIndexUsageResponse
+	(*GetIndexGenerationRequest)(nil),      // 38: mycel.admin.v1.GetIndexGenerationRequest
+	(*GetIndexGenerationResponse)(nil),     // 39: mycel.admin.v1.GetIndexGenerationResponse
+	(*ListIndexGenerationsRequest)(nil),    // 40: mycel.admin.v1.ListIndexGenerationsRequest
+	(*ListIndexGenerationsResponse)(nil),   // 41: mycel.admin.v1.ListIndexGenerationsResponse
+	nil,                                    // 42: mycel.admin.v1.Index.LabelsEntry
+	nil,                                    // 43: mycel.admin.v1.CreateIndexRequest.LabelsEntry
+	(v1.VectorMetric)(0),                   // 44: mycel.common.v1.VectorMetric
+	(*v1.ResourceScope)(nil),               // 45: mycel.common.v1.ResourceScope
+	(*timestamppb.Timestamp)(nil),          // 46: google.protobuf.Timestamp
+	(*v1.ResolvedDependency)(nil),          // 47: mycel.common.v1.ResolvedDependency
+	(v1.ResourceReadiness)(0),              // 48: mycel.common.v1.ResourceReadiness
+	(*v1.ValidationDiagnostic)(nil),        // 49: mycel.common.v1.ValidationDiagnostic
+	(*v1.DomainRevision)(nil),              // 50: mycel.common.v1.DomainRevision
+	(*v1.EtagPrecondition)(nil),            // 51: mycel.common.v1.EtagPrecondition
+	(*v1.LongRunningOperation)(nil),        // 52: mycel.common.v1.LongRunningOperation
+	(*v1.UsageReference)(nil),              // 53: mycel.common.v1.UsageReference
 }
 var file_mycel_admin_v1_index_proto_depIdxs = []int32{
 	4,  // 0: mycel.admin.v1.IndexPartitionDefinition.mode:type_name -> mycel.admin.v1.IndexPartitionMode
 	5,  // 1: mycel.admin.v1.IndexPartitionDefinition.missing_value_policy:type_name -> mycel.admin.v1.MissingPartitionValuePolicy
-	43, // 2: mycel.admin.v1.VectorIndexConfiguration.metric:type_name -> mycel.common.v1.VectorMetric
+	44, // 2: mycel.admin.v1.VectorIndexConfiguration.metric:type_name -> mycel.common.v1.VectorMetric
 	2,  // 3: mycel.admin.v1.VectorIndexConfiguration.permitted_algorithms:type_name -> mycel.admin.v1.IndexAlgorithm
-	44, // 4: mycel.admin.v1.Index.scope:type_name -> mycel.common.v1.ResourceScope
-	0,  // 5: mycel.admin.v1.Index.kind:type_name -> mycel.admin.v1.IndexKind
-	41, // 6: mycel.admin.v1.Index.labels:type_name -> mycel.admin.v1.Index.LabelsEntry
-	45, // 7: mycel.admin.v1.Index.create_time:type_name -> google.protobuf.Timestamp
-	45, // 8: mycel.admin.v1.Index.update_time:type_name -> google.protobuf.Timestamp
-	45, // 9: mycel.admin.v1.Index.delete_time:type_name -> google.protobuf.Timestamp
-	44, // 10: mycel.admin.v1.IndexVersion.scope:type_name -> mycel.common.v1.ResourceScope
-	0,  // 11: mycel.admin.v1.IndexVersion.kind:type_name -> mycel.admin.v1.IndexKind
-	6,  // 12: mycel.admin.v1.IndexVersion.membership:type_name -> mycel.admin.v1.IndexMembershipDefinition
-	7,  // 13: mycel.admin.v1.IndexVersion.partitioning:type_name -> mycel.admin.v1.IndexPartitionDefinition
-	9,  // 14: mycel.admin.v1.IndexVersion.vector_configuration:type_name -> mycel.admin.v1.VectorIndexConfiguration
-	8,  // 15: mycel.admin.v1.IndexVersion.security_population:type_name -> mycel.admin.v1.IndexSecurityPopulationBinding
-	46, // 16: mycel.admin.v1.IndexVersion.resolved_dependencies:type_name -> mycel.common.v1.ResolvedDependency
-	1,  // 17: mycel.admin.v1.IndexVersion.lifecycle:type_name -> mycel.admin.v1.IndexVersionLifecycle
-	47, // 18: mycel.admin.v1.IndexVersion.readiness:type_name -> mycel.common.v1.ResourceReadiness
-	48, // 19: mycel.admin.v1.IndexVersion.diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
-	49, // 20: mycel.admin.v1.IndexVersion.activation_revision:type_name -> mycel.common.v1.DomainRevision
-	45, // 21: mycel.admin.v1.IndexVersion.create_time:type_name -> google.protobuf.Timestamp
-	45, // 22: mycel.admin.v1.IndexVersion.update_time:type_name -> google.protobuf.Timestamp
-	2,  // 23: mycel.admin.v1.IndexGeneration.algorithm:type_name -> mycel.admin.v1.IndexAlgorithm
-	3,  // 24: mycel.admin.v1.IndexGeneration.state:type_name -> mycel.admin.v1.IndexGenerationState
-	49, // 25: mycel.admin.v1.IndexGeneration.build_revision:type_name -> mycel.common.v1.DomainRevision
-	49, // 26: mycel.admin.v1.IndexGeneration.applied_revision:type_name -> mycel.common.v1.DomainRevision
-	49, // 27: mycel.admin.v1.IndexGeneration.durable_revision:type_name -> mycel.common.v1.DomainRevision
-	8,  // 28: mycel.admin.v1.IndexGeneration.security_population:type_name -> mycel.admin.v1.IndexSecurityPopulationBinding
-	48, // 29: mycel.admin.v1.IndexGeneration.diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
-	45, // 30: mycel.admin.v1.IndexGeneration.create_time:type_name -> google.protobuf.Timestamp
-	45, // 31: mycel.admin.v1.IndexGeneration.update_time:type_name -> google.protobuf.Timestamp
-	44, // 32: mycel.admin.v1.CreateIndexRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	0,  // 33: mycel.admin.v1.CreateIndexRequest.kind:type_name -> mycel.admin.v1.IndexKind
-	42, // 34: mycel.admin.v1.CreateIndexRequest.labels:type_name -> mycel.admin.v1.CreateIndexRequest.LabelsEntry
-	10, // 35: mycel.admin.v1.CreateIndexResponse.index:type_name -> mycel.admin.v1.Index
-	44, // 36: mycel.admin.v1.GetIndexRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	10, // 37: mycel.admin.v1.GetIndexResponse.index:type_name -> mycel.admin.v1.Index
-	44, // 38: mycel.admin.v1.ListIndexesRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	0,  // 39: mycel.admin.v1.ListIndexesRequest.kind:type_name -> mycel.admin.v1.IndexKind
-	10, // 40: mycel.admin.v1.ListIndexesResponse.indexes:type_name -> mycel.admin.v1.Index
-	44, // 41: mycel.admin.v1.CreateIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	6,  // 42: mycel.admin.v1.CreateIndexVersionRequest.membership:type_name -> mycel.admin.v1.IndexMembershipDefinition
-	7,  // 43: mycel.admin.v1.CreateIndexVersionRequest.partitioning:type_name -> mycel.admin.v1.IndexPartitionDefinition
-	9,  // 44: mycel.admin.v1.CreateIndexVersionRequest.vector_configuration:type_name -> mycel.admin.v1.VectorIndexConfiguration
-	8,  // 45: mycel.admin.v1.CreateIndexVersionRequest.security_population:type_name -> mycel.admin.v1.IndexSecurityPopulationBinding
-	50, // 46: mycel.admin.v1.CreateIndexVersionRequest.index_precondition:type_name -> mycel.common.v1.EtagPrecondition
-	11, // 47: mycel.admin.v1.CreateIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
-	51, // 48: mycel.admin.v1.CreateIndexVersionResponse.build_operation:type_name -> mycel.common.v1.LongRunningOperation
-	44, // 49: mycel.admin.v1.GetIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	11, // 50: mycel.admin.v1.GetIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
-	44, // 51: mycel.admin.v1.ListIndexVersionsRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	1,  // 52: mycel.admin.v1.ListIndexVersionsRequest.lifecycle:type_name -> mycel.admin.v1.IndexVersionLifecycle
-	11, // 53: mycel.admin.v1.ListIndexVersionsResponse.index_versions:type_name -> mycel.admin.v1.IndexVersion
-	44, // 54: mycel.admin.v1.ActivateIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	50, // 55: mycel.admin.v1.ActivateIndexVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
-	10, // 56: mycel.admin.v1.ActivateIndexVersionResponse.index:type_name -> mycel.admin.v1.Index
-	11, // 57: mycel.admin.v1.ActivateIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
-	49, // 58: mycel.admin.v1.ActivateIndexVersionResponse.activation_revision:type_name -> mycel.common.v1.DomainRevision
-	44, // 59: mycel.admin.v1.DeprecateIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	50, // 60: mycel.admin.v1.DeprecateIndexVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
-	11, // 61: mycel.admin.v1.DeprecateIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
-	44, // 62: mycel.admin.v1.ReactivateIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	50, // 63: mycel.admin.v1.ReactivateIndexVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
-	11, // 64: mycel.admin.v1.ReactivateIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
-	44, // 65: mycel.admin.v1.RetireIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	50, // 66: mycel.admin.v1.RetireIndexVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
-	51, // 67: mycel.admin.v1.RetireIndexVersionResponse.operation:type_name -> mycel.common.v1.LongRunningOperation
-	44, // 68: mycel.admin.v1.DeleteIndexRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	50, // 69: mycel.admin.v1.DeleteIndexRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
-	51, // 70: mycel.admin.v1.DeleteIndexResponse.operation:type_name -> mycel.common.v1.LongRunningOperation
-	44, // 71: mycel.admin.v1.ListIndexUsageRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	52, // 72: mycel.admin.v1.ListIndexUsageResponse.usage:type_name -> mycel.common.v1.UsageReference
-	44, // 73: mycel.admin.v1.GetIndexGenerationRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	12, // 74: mycel.admin.v1.GetIndexGenerationResponse.index_generation:type_name -> mycel.admin.v1.IndexGeneration
-	44, // 75: mycel.admin.v1.ListIndexGenerationsRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	3,  // 76: mycel.admin.v1.ListIndexGenerationsRequest.state:type_name -> mycel.admin.v1.IndexGenerationState
-	12, // 77: mycel.admin.v1.ListIndexGenerationsResponse.index_generations:type_name -> mycel.admin.v1.IndexGeneration
-	13, // 78: mycel.admin.v1.AdminIndexService.CreateIndex:input_type -> mycel.admin.v1.CreateIndexRequest
-	15, // 79: mycel.admin.v1.AdminIndexService.GetIndex:input_type -> mycel.admin.v1.GetIndexRequest
-	17, // 80: mycel.admin.v1.AdminIndexService.ListIndexes:input_type -> mycel.admin.v1.ListIndexesRequest
-	19, // 81: mycel.admin.v1.AdminIndexService.CreateIndexVersion:input_type -> mycel.admin.v1.CreateIndexVersionRequest
-	21, // 82: mycel.admin.v1.AdminIndexService.GetIndexVersion:input_type -> mycel.admin.v1.GetIndexVersionRequest
-	23, // 83: mycel.admin.v1.AdminIndexService.ListIndexVersions:input_type -> mycel.admin.v1.ListIndexVersionsRequest
-	25, // 84: mycel.admin.v1.AdminIndexService.ActivateIndexVersion:input_type -> mycel.admin.v1.ActivateIndexVersionRequest
-	27, // 85: mycel.admin.v1.AdminIndexService.DeprecateIndexVersion:input_type -> mycel.admin.v1.DeprecateIndexVersionRequest
-	29, // 86: mycel.admin.v1.AdminIndexService.ReactivateIndexVersion:input_type -> mycel.admin.v1.ReactivateIndexVersionRequest
-	31, // 87: mycel.admin.v1.AdminIndexService.RetireIndexVersion:input_type -> mycel.admin.v1.RetireIndexVersionRequest
-	33, // 88: mycel.admin.v1.AdminIndexService.DeleteIndex:input_type -> mycel.admin.v1.DeleteIndexRequest
-	35, // 89: mycel.admin.v1.AdminIndexService.ListIndexUsage:input_type -> mycel.admin.v1.ListIndexUsageRequest
-	37, // 90: mycel.admin.v1.AdminIndexService.GetIndexGeneration:input_type -> mycel.admin.v1.GetIndexGenerationRequest
-	39, // 91: mycel.admin.v1.AdminIndexService.ListIndexGenerations:input_type -> mycel.admin.v1.ListIndexGenerationsRequest
-	14, // 92: mycel.admin.v1.AdminIndexService.CreateIndex:output_type -> mycel.admin.v1.CreateIndexResponse
-	16, // 93: mycel.admin.v1.AdminIndexService.GetIndex:output_type -> mycel.admin.v1.GetIndexResponse
-	18, // 94: mycel.admin.v1.AdminIndexService.ListIndexes:output_type -> mycel.admin.v1.ListIndexesResponse
-	20, // 95: mycel.admin.v1.AdminIndexService.CreateIndexVersion:output_type -> mycel.admin.v1.CreateIndexVersionResponse
-	22, // 96: mycel.admin.v1.AdminIndexService.GetIndexVersion:output_type -> mycel.admin.v1.GetIndexVersionResponse
-	24, // 97: mycel.admin.v1.AdminIndexService.ListIndexVersions:output_type -> mycel.admin.v1.ListIndexVersionsResponse
-	26, // 98: mycel.admin.v1.AdminIndexService.ActivateIndexVersion:output_type -> mycel.admin.v1.ActivateIndexVersionResponse
-	28, // 99: mycel.admin.v1.AdminIndexService.DeprecateIndexVersion:output_type -> mycel.admin.v1.DeprecateIndexVersionResponse
-	30, // 100: mycel.admin.v1.AdminIndexService.ReactivateIndexVersion:output_type -> mycel.admin.v1.ReactivateIndexVersionResponse
-	32, // 101: mycel.admin.v1.AdminIndexService.RetireIndexVersion:output_type -> mycel.admin.v1.RetireIndexVersionResponse
-	34, // 102: mycel.admin.v1.AdminIndexService.DeleteIndex:output_type -> mycel.admin.v1.DeleteIndexResponse
-	36, // 103: mycel.admin.v1.AdminIndexService.ListIndexUsage:output_type -> mycel.admin.v1.ListIndexUsageResponse
-	38, // 104: mycel.admin.v1.AdminIndexService.GetIndexGeneration:output_type -> mycel.admin.v1.GetIndexGenerationResponse
-	40, // 105: mycel.admin.v1.AdminIndexService.ListIndexGenerations:output_type -> mycel.admin.v1.ListIndexGenerationsResponse
-	92, // [92:106] is the sub-list for method output_type
-	78, // [78:92] is the sub-list for method input_type
-	78, // [78:78] is the sub-list for extension type_name
-	78, // [78:78] is the sub-list for extension extendee
-	0,  // [0:78] is the sub-list for field type_name
+	9,  // 4: mycel.admin.v1.VectorIndexConfiguration.hnsw:type_name -> mycel.admin.v1.HnswConstructionConfiguration
+	45, // 5: mycel.admin.v1.Index.scope:type_name -> mycel.common.v1.ResourceScope
+	0,  // 6: mycel.admin.v1.Index.kind:type_name -> mycel.admin.v1.IndexKind
+	42, // 7: mycel.admin.v1.Index.labels:type_name -> mycel.admin.v1.Index.LabelsEntry
+	46, // 8: mycel.admin.v1.Index.create_time:type_name -> google.protobuf.Timestamp
+	46, // 9: mycel.admin.v1.Index.update_time:type_name -> google.protobuf.Timestamp
+	46, // 10: mycel.admin.v1.Index.delete_time:type_name -> google.protobuf.Timestamp
+	45, // 11: mycel.admin.v1.IndexVersion.scope:type_name -> mycel.common.v1.ResourceScope
+	0,  // 12: mycel.admin.v1.IndexVersion.kind:type_name -> mycel.admin.v1.IndexKind
+	6,  // 13: mycel.admin.v1.IndexVersion.membership:type_name -> mycel.admin.v1.IndexMembershipDefinition
+	7,  // 14: mycel.admin.v1.IndexVersion.partitioning:type_name -> mycel.admin.v1.IndexPartitionDefinition
+	10, // 15: mycel.admin.v1.IndexVersion.vector_configuration:type_name -> mycel.admin.v1.VectorIndexConfiguration
+	8,  // 16: mycel.admin.v1.IndexVersion.security_population:type_name -> mycel.admin.v1.IndexSecurityPopulationBinding
+	47, // 17: mycel.admin.v1.IndexVersion.resolved_dependencies:type_name -> mycel.common.v1.ResolvedDependency
+	1,  // 18: mycel.admin.v1.IndexVersion.lifecycle:type_name -> mycel.admin.v1.IndexVersionLifecycle
+	48, // 19: mycel.admin.v1.IndexVersion.readiness:type_name -> mycel.common.v1.ResourceReadiness
+	49, // 20: mycel.admin.v1.IndexVersion.diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
+	50, // 21: mycel.admin.v1.IndexVersion.activation_revision:type_name -> mycel.common.v1.DomainRevision
+	46, // 22: mycel.admin.v1.IndexVersion.create_time:type_name -> google.protobuf.Timestamp
+	46, // 23: mycel.admin.v1.IndexVersion.update_time:type_name -> google.protobuf.Timestamp
+	2,  // 24: mycel.admin.v1.IndexGeneration.algorithm:type_name -> mycel.admin.v1.IndexAlgorithm
+	3,  // 25: mycel.admin.v1.IndexGeneration.state:type_name -> mycel.admin.v1.IndexGenerationState
+	50, // 26: mycel.admin.v1.IndexGeneration.build_revision:type_name -> mycel.common.v1.DomainRevision
+	50, // 27: mycel.admin.v1.IndexGeneration.applied_revision:type_name -> mycel.common.v1.DomainRevision
+	50, // 28: mycel.admin.v1.IndexGeneration.durable_revision:type_name -> mycel.common.v1.DomainRevision
+	8,  // 29: mycel.admin.v1.IndexGeneration.security_population:type_name -> mycel.admin.v1.IndexSecurityPopulationBinding
+	49, // 30: mycel.admin.v1.IndexGeneration.diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
+	46, // 31: mycel.admin.v1.IndexGeneration.create_time:type_name -> google.protobuf.Timestamp
+	46, // 32: mycel.admin.v1.IndexGeneration.update_time:type_name -> google.protobuf.Timestamp
+	45, // 33: mycel.admin.v1.CreateIndexRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	0,  // 34: mycel.admin.v1.CreateIndexRequest.kind:type_name -> mycel.admin.v1.IndexKind
+	43, // 35: mycel.admin.v1.CreateIndexRequest.labels:type_name -> mycel.admin.v1.CreateIndexRequest.LabelsEntry
+	11, // 36: mycel.admin.v1.CreateIndexResponse.index:type_name -> mycel.admin.v1.Index
+	45, // 37: mycel.admin.v1.GetIndexRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	11, // 38: mycel.admin.v1.GetIndexResponse.index:type_name -> mycel.admin.v1.Index
+	45, // 39: mycel.admin.v1.ListIndexesRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	0,  // 40: mycel.admin.v1.ListIndexesRequest.kind:type_name -> mycel.admin.v1.IndexKind
+	11, // 41: mycel.admin.v1.ListIndexesResponse.indexes:type_name -> mycel.admin.v1.Index
+	45, // 42: mycel.admin.v1.CreateIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	6,  // 43: mycel.admin.v1.CreateIndexVersionRequest.membership:type_name -> mycel.admin.v1.IndexMembershipDefinition
+	7,  // 44: mycel.admin.v1.CreateIndexVersionRequest.partitioning:type_name -> mycel.admin.v1.IndexPartitionDefinition
+	10, // 45: mycel.admin.v1.CreateIndexVersionRequest.vector_configuration:type_name -> mycel.admin.v1.VectorIndexConfiguration
+	8,  // 46: mycel.admin.v1.CreateIndexVersionRequest.security_population:type_name -> mycel.admin.v1.IndexSecurityPopulationBinding
+	51, // 47: mycel.admin.v1.CreateIndexVersionRequest.index_precondition:type_name -> mycel.common.v1.EtagPrecondition
+	12, // 48: mycel.admin.v1.CreateIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
+	52, // 49: mycel.admin.v1.CreateIndexVersionResponse.build_operation:type_name -> mycel.common.v1.LongRunningOperation
+	45, // 50: mycel.admin.v1.GetIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	12, // 51: mycel.admin.v1.GetIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
+	45, // 52: mycel.admin.v1.ListIndexVersionsRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	1,  // 53: mycel.admin.v1.ListIndexVersionsRequest.lifecycle:type_name -> mycel.admin.v1.IndexVersionLifecycle
+	12, // 54: mycel.admin.v1.ListIndexVersionsResponse.index_versions:type_name -> mycel.admin.v1.IndexVersion
+	45, // 55: mycel.admin.v1.ActivateIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	51, // 56: mycel.admin.v1.ActivateIndexVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
+	11, // 57: mycel.admin.v1.ActivateIndexVersionResponse.index:type_name -> mycel.admin.v1.Index
+	12, // 58: mycel.admin.v1.ActivateIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
+	50, // 59: mycel.admin.v1.ActivateIndexVersionResponse.activation_revision:type_name -> mycel.common.v1.DomainRevision
+	45, // 60: mycel.admin.v1.DeprecateIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	51, // 61: mycel.admin.v1.DeprecateIndexVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
+	12, // 62: mycel.admin.v1.DeprecateIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
+	45, // 63: mycel.admin.v1.ReactivateIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	51, // 64: mycel.admin.v1.ReactivateIndexVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
+	12, // 65: mycel.admin.v1.ReactivateIndexVersionResponse.index_version:type_name -> mycel.admin.v1.IndexVersion
+	45, // 66: mycel.admin.v1.RetireIndexVersionRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	51, // 67: mycel.admin.v1.RetireIndexVersionRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
+	52, // 68: mycel.admin.v1.RetireIndexVersionResponse.operation:type_name -> mycel.common.v1.LongRunningOperation
+	45, // 69: mycel.admin.v1.DeleteIndexRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	51, // 70: mycel.admin.v1.DeleteIndexRequest.precondition:type_name -> mycel.common.v1.EtagPrecondition
+	52, // 71: mycel.admin.v1.DeleteIndexResponse.operation:type_name -> mycel.common.v1.LongRunningOperation
+	45, // 72: mycel.admin.v1.ListIndexUsageRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	53, // 73: mycel.admin.v1.ListIndexUsageResponse.usage:type_name -> mycel.common.v1.UsageReference
+	45, // 74: mycel.admin.v1.GetIndexGenerationRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	13, // 75: mycel.admin.v1.GetIndexGenerationResponse.index_generation:type_name -> mycel.admin.v1.IndexGeneration
+	45, // 76: mycel.admin.v1.ListIndexGenerationsRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	3,  // 77: mycel.admin.v1.ListIndexGenerationsRequest.state:type_name -> mycel.admin.v1.IndexGenerationState
+	13, // 78: mycel.admin.v1.ListIndexGenerationsResponse.index_generations:type_name -> mycel.admin.v1.IndexGeneration
+	14, // 79: mycel.admin.v1.AdminIndexService.CreateIndex:input_type -> mycel.admin.v1.CreateIndexRequest
+	16, // 80: mycel.admin.v1.AdminIndexService.GetIndex:input_type -> mycel.admin.v1.GetIndexRequest
+	18, // 81: mycel.admin.v1.AdminIndexService.ListIndexes:input_type -> mycel.admin.v1.ListIndexesRequest
+	20, // 82: mycel.admin.v1.AdminIndexService.CreateIndexVersion:input_type -> mycel.admin.v1.CreateIndexVersionRequest
+	22, // 83: mycel.admin.v1.AdminIndexService.GetIndexVersion:input_type -> mycel.admin.v1.GetIndexVersionRequest
+	24, // 84: mycel.admin.v1.AdminIndexService.ListIndexVersions:input_type -> mycel.admin.v1.ListIndexVersionsRequest
+	26, // 85: mycel.admin.v1.AdminIndexService.ActivateIndexVersion:input_type -> mycel.admin.v1.ActivateIndexVersionRequest
+	28, // 86: mycel.admin.v1.AdminIndexService.DeprecateIndexVersion:input_type -> mycel.admin.v1.DeprecateIndexVersionRequest
+	30, // 87: mycel.admin.v1.AdminIndexService.ReactivateIndexVersion:input_type -> mycel.admin.v1.ReactivateIndexVersionRequest
+	32, // 88: mycel.admin.v1.AdminIndexService.RetireIndexVersion:input_type -> mycel.admin.v1.RetireIndexVersionRequest
+	34, // 89: mycel.admin.v1.AdminIndexService.DeleteIndex:input_type -> mycel.admin.v1.DeleteIndexRequest
+	36, // 90: mycel.admin.v1.AdminIndexService.ListIndexUsage:input_type -> mycel.admin.v1.ListIndexUsageRequest
+	38, // 91: mycel.admin.v1.AdminIndexService.GetIndexGeneration:input_type -> mycel.admin.v1.GetIndexGenerationRequest
+	40, // 92: mycel.admin.v1.AdminIndexService.ListIndexGenerations:input_type -> mycel.admin.v1.ListIndexGenerationsRequest
+	15, // 93: mycel.admin.v1.AdminIndexService.CreateIndex:output_type -> mycel.admin.v1.CreateIndexResponse
+	17, // 94: mycel.admin.v1.AdminIndexService.GetIndex:output_type -> mycel.admin.v1.GetIndexResponse
+	19, // 95: mycel.admin.v1.AdminIndexService.ListIndexes:output_type -> mycel.admin.v1.ListIndexesResponse
+	21, // 96: mycel.admin.v1.AdminIndexService.CreateIndexVersion:output_type -> mycel.admin.v1.CreateIndexVersionResponse
+	23, // 97: mycel.admin.v1.AdminIndexService.GetIndexVersion:output_type -> mycel.admin.v1.GetIndexVersionResponse
+	25, // 98: mycel.admin.v1.AdminIndexService.ListIndexVersions:output_type -> mycel.admin.v1.ListIndexVersionsResponse
+	27, // 99: mycel.admin.v1.AdminIndexService.ActivateIndexVersion:output_type -> mycel.admin.v1.ActivateIndexVersionResponse
+	29, // 100: mycel.admin.v1.AdminIndexService.DeprecateIndexVersion:output_type -> mycel.admin.v1.DeprecateIndexVersionResponse
+	31, // 101: mycel.admin.v1.AdminIndexService.ReactivateIndexVersion:output_type -> mycel.admin.v1.ReactivateIndexVersionResponse
+	33, // 102: mycel.admin.v1.AdminIndexService.RetireIndexVersion:output_type -> mycel.admin.v1.RetireIndexVersionResponse
+	35, // 103: mycel.admin.v1.AdminIndexService.DeleteIndex:output_type -> mycel.admin.v1.DeleteIndexResponse
+	37, // 104: mycel.admin.v1.AdminIndexService.ListIndexUsage:output_type -> mycel.admin.v1.ListIndexUsageResponse
+	39, // 105: mycel.admin.v1.AdminIndexService.GetIndexGeneration:output_type -> mycel.admin.v1.GetIndexGenerationResponse
+	41, // 106: mycel.admin.v1.AdminIndexService.ListIndexGenerations:output_type -> mycel.admin.v1.ListIndexGenerationsResponse
+	93, // [93:107] is the sub-list for method output_type
+	79, // [79:93] is the sub-list for method input_type
+	79, // [79:79] is the sub-list for extension type_name
+	79, // [79:79] is the sub-list for extension extendee
+	0,  // [0:79] is the sub-list for field type_name
 }
 
 func init() { file_mycel_admin_v1_index_proto_init() }
@@ -3235,13 +3313,14 @@ func file_mycel_admin_v1_index_proto_init() {
 	if File_mycel_admin_v1_index_proto != nil {
 		return
 	}
+	file_mycel_admin_v1_index_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_admin_v1_index_proto_rawDesc), len(file_mycel_admin_v1_index_proto_rawDesc)),
 			NumEnums:      6,
-			NumMessages:   37,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
