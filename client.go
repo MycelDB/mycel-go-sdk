@@ -30,6 +30,7 @@ type Client struct {
 	GraphChange  clientv1.GraphChangeServiceClient
 	Embedding    clientv1.EmbeddingServiceClient
 	DerivedData  clientv1.DerivedDataServiceClient
+	Retrieval    clientv1.RetrievalServiceClient
 
 	tokens *tokenSource
 	cfg    Config
@@ -66,6 +67,8 @@ type AdminClient struct {
 	UsageAdmission         adminv1.AdminUsageAdmissionServiceClient
 	Schema                 adminv1.AdminSchemaServiceClient
 	Automation             adminv1.AdminAutomationServiceClient
+	Indexes                adminv1.AdminIndexServiceClient
+	RetrievalMaintenance   adminv1.AdminRetrievalMaintenanceServiceClient
 
 	tokens *tokenSource
 	cfg    Config
@@ -96,6 +99,7 @@ func Dial(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Client, er
 	c.GraphChange = clientv1.NewGraphChangeServiceClient(conn)
 	c.Embedding = clientv1.NewEmbeddingServiceClient(conn)
 	c.DerivedData = clientv1.NewDerivedDataServiceClient(conn)
+	c.Retrieval = clientv1.NewRetrievalServiceClient(conn)
 	if cfg.Username != "" || cfg.Password != "" {
 		if _, err := c.Login(ctx, cfg.Username, cfg.Password); err != nil {
 			_ = conn.Close()
@@ -141,6 +145,8 @@ func DialAdmin(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Admin
 	c.UsageAdmission = adminv1.NewAdminUsageAdmissionServiceClient(conn)
 	c.Schema = adminv1.NewAdminSchemaServiceClient(conn)
 	c.Automation = adminv1.NewAdminAutomationServiceClient(conn)
+	c.Indexes = adminv1.NewAdminIndexServiceClient(conn)
+	c.RetrievalMaintenance = adminv1.NewAdminRetrievalMaintenanceServiceClient(conn)
 	if cfg.Username != "" || cfg.Password != "" {
 		if _, err := c.Login(ctx, cfg.Username, cfg.Password); err != nil {
 			_ = conn.Close()

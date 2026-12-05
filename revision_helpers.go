@@ -98,13 +98,52 @@ func OpaqueAuthorizationRevision(evidence *commonv1.ReadSecurityEvidence) string
 	return base64.RawURLEncoding.EncodeToString(evidence.GetAuthorizationRevision())
 }
 
+type StructuredDomainRevision struct {
+	ConsistencyDomainID string
+	Revision            string
+}
+
+type StructuredRetrievalErrorDetail struct {
+	RequestedCoverage  commonv1.IndexCoveragePolicy
+	RequestedAccuracy  commonv1.AccuracyPolicy
+	IndexID            string
+	IndexVersionID     string
+	RequestedRevision  *StructuredDomainRevision
+	SearchableRevision *StructuredDomainRevision
+	DurableRevision    *StructuredDomainRevision
+	AttemptedFallback  commonv1.RetrievalFallback
+}
+
+type StructuredLimitErrorDetail struct {
+	LimitName      string
+	Requested      string
+	EffectiveLimit string
+	Unit           string
+}
+
+type StructuredInferenceErrorDetail struct {
+	InferenceProfileVersionID    string
+	InferenceAttemptID           string
+	EndpointVersionID            string
+	ModelVersionID               string
+	ProviderEffectMayHaveStarted bool
+}
+
 // StructuredError is the stable expected-error shape used by SDK callers.
+// Numeric revision and limit evidence is projected as decimal strings so it is
+// safe to forward through JavaScript or JSON without precision loss.
 type StructuredError struct {
 	Code             string
 	Reason           string
 	Domain           string
 	RetryDisposition commonv1.RetryDisposition
 	Metadata         map[string]string
+	Revision         *StructuredDomainRevision
+	ResourceType     string
+	ResourceID       string
+	Retrieval        *StructuredRetrievalErrorDetail
+	Limit            *StructuredLimitErrorDetail
+	Inference        *StructuredInferenceErrorDetail
 }
 
 func ParseStructuredError(err error) (StructuredError, bool) {
@@ -127,9 +166,51 @@ func ParseStructuredError(err error) (StructuredError, bool) {
 			if out.Metadata == nil {
 				out.Metadata = value.GetMetadata()
 			}
+			out.ResourceType = value.GetResourceType()
+			out.ResourceID = value.GetResourceId()
+			out.Revision = structuredDomainRevision(value.GetRevision())
+			if detail := value.GetRetrieval(); detail != nil {
+				out.Retrieval = &StructuredRetrievalErrorDetail{
+					RequestedCoverage:  detail.GetRequestedCoverage(),
+					RequestedAccuracy:  detail.GetRequestedAccuracy(),
+					IndexID:            detail.GetIndexId(),
+					IndexVersionID:     detail.GetIndexVersionId(),
+					RequestedRevision:  structuredDomainRevision(detail.GetRequestedRevision()),
+					SearchableRevision: structuredDomainRevision(detail.GetSearchableRevision()),
+					DurableRevision:    structuredDomainRevision(detail.GetDurableRevision()),
+					AttemptedFallback:  detail.GetAttemptedFallback(),
+				}
+			}
+			if detail := value.GetLimit(); detail != nil {
+				out.Limit = &StructuredLimitErrorDetail{
+					LimitName:      detail.GetLimitName(),
+					Requested:      strconv.FormatUint(detail.GetRequested(), 10),
+					EffectiveLimit: strconv.FormatUint(detail.GetEffectiveLimit(), 10),
+					Unit:           detail.GetUnit(),
+				}
+			}
+			if detail := value.GetInference(); detail != nil {
+				out.Inference = &StructuredInferenceErrorDetail{
+					InferenceProfileVersionID:    detail.GetInferenceProfileVersionId(),
+					InferenceAttemptID:           detail.GetInferenceAttemptId(),
+					EndpointVersionID:            detail.GetEndpointVersionId(),
+					ModelVersionID:               detail.GetModelVersionId(),
+					ProviderEffectMayHaveStarted: detail.GetProviderEffectMayHaveStarted(),
+				}
+			}
 		}
 	}
 	return out, out.Reason != ""
+}
+
+func structuredDomainRevision(value *commonv1.DomainRevision) *StructuredDomainRevision {
+	if value == nil {
+		return nil
+	}
+	return &StructuredDomainRevision{
+		ConsistencyDomainID: value.GetConsistencyDomainId(),
+		Revision:            strconv.FormatUint(value.GetRevision(), 10),
+	}
 }
 
 func (c *Client) GetServerCompatibility(ctx context.Context) (*commonv1.ServerCompatibility, error) {

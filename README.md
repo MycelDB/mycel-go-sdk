@@ -27,6 +27,7 @@ The SDK generates Go protobuf/gRPC stubs from the language-independent `mycel-ap
 - structured query builders and explain helpers for common indexed/text/semantic/path/aggregate shapes
 - graph-change watch helpers
 - authoritative embedding-set and derived-data helpers with exact Float32 bytes, replay-safe bounded uploads, validated export streams, opaque publication/source evidence, and repeated-token/cursor rejection
+- exact vector retrieval helpers with independent freshness/coverage/accuracy/partial policies, caller-lowered budgets, managed natural-language query embeddings, request-preserving opaque pagination, structured typed failures, and index/retrieval-maintenance operation helpers
 - Admin repository-backed deployment backup helpers for repository catalog, backup operations, backup-set validation/deletion, retention, observability, and restore planning/operations
 - Admin usage-accounting helpers for read-only space/domain usage snapshots, accounting health, hard usage limit CRUD, and stable usage-admission error reasons
 
@@ -119,6 +120,47 @@ MYCEL_API_ROOT=/path/to/mycel-api make generate
 ```
 
 Generated files are written to `gen/go/` and should be committed when API contracts change.
+
+## Exact retrieval and index maintenance
+
+Phase 5 exact retrieval helpers validate typed Float32 bytes, force exact
+accuracy, keep freshness/coverage/partial-result choices independent, reject
+budgets above the accepted Phase 5 hard ceilings, and never expose a client
+fingerprint channel. `RetrievalPager` sends natural-language
+query text only on the first request and uses only the opaque continuation on
+later pages:
+
+```go
+request, err := mycel.NewNaturalLanguageRetrievalRequest(
+    mycel.VectorRetrievalOptions{
+        Scope: &commonv1.ResourceScope{SpaceId: spaceID, DomainId: domainID},
+        Population: mycel.VectorPopulationOptions{
+            EmbeddingDefinitionVersionIDs: []string{definitionVersionID},
+        },
+        Limit: 100, PageSize: 25, RetrievalRequestID: requestID,
+        Policy: mycel.RetrievalPolicyOptions{
+            Coverage: commonv1.IndexCoveragePolicy_INDEX_COVERAGE_POLICY_SNAPSHOT_COMPLETE,
+        },
+    },
+    queryText, definitionVersionID, profileVersionID,
+)
+if err != nil { panic(err) }
+pager, err := client.NewRetrievalPager(request)
+if err != nil { panic(err) }
+for !pager.Done() {
+    page, err := pager.Next(ctx)
+    if err != nil { panic(err) }
+    _ = page.GetResults()
+}
+```
+
+`AdminClient` exposes generated index and retrieval-maintenance clients plus
+list-all pagination, etag-safe lifecycle helpers, inspect/validate/rebuild/
+compaction/managed-generation/backfill/reconciliation helpers, retry/get,
+reconnectable maintenance operation watching, and cancellation. `ParseStructuredError` preserves unknown
+reasons, retry disposition, and typed retrieval, limit and inference details
+without parsing human-readable messages. Revision and limit evidence is exposed
+as decimal strings to remain lossless across JSON and JavaScript boundaries.
 
 ## Test
 
