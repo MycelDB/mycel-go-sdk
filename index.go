@@ -3,12 +3,53 @@ package mycel
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 
 	adminv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1"
 	commonv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
 	"google.golang.org/protobuf/proto"
 )
+
+const (
+	MinimumHNSWMaximumConnections uint32 = 4
+	MaximumHNSWMaximumConnections uint32 = 64
+	DefaultHNSWMaximumConnections uint32 = 16
+	MinimumHNSWConstructionEffort uint32 = 16
+	MaximumHNSWConstructionEffort uint32 = 4_096
+	DefaultHNSWConstructionEffort uint32 = 200
+)
+
+type HNSWConstructionOptions struct {
+	MaximumConnections *uint32
+	ConstructionEffort *uint32
+}
+
+func (o HNSWConstructionOptions) Proto() (*adminv1.HnswConstructionConfiguration, error) {
+	maximumConnections := DefaultHNSWMaximumConnections
+	if o.MaximumConnections != nil {
+		maximumConnections = *o.MaximumConnections
+	}
+	constructionEffort := DefaultHNSWConstructionEffort
+	if o.ConstructionEffort != nil {
+		constructionEffort = *o.ConstructionEffort
+	}
+	if maximumConnections < MinimumHNSWMaximumConnections || maximumConnections > MaximumHNSWMaximumConnections {
+		return nil, fmt.Errorf("HNSW maximum connections must be between %d and %d", MinimumHNSWMaximumConnections, MaximumHNSWMaximumConnections)
+	}
+	if constructionEffort < MinimumHNSWConstructionEffort || constructionEffort > MaximumHNSWConstructionEffort || constructionEffort < maximumConnections {
+		return nil, fmt.Errorf("HNSW construction effort must be between %d and %d and at least maximum connections", MinimumHNSWConstructionEffort, MaximumHNSWConstructionEffort)
+	}
+	return &adminv1.HnswConstructionConfiguration{MaximumConnections: cloneOptionalUint32(o.MaximumConnections), ConstructionEffort: cloneOptionalUint32(o.ConstructionEffort)}, nil
+}
+
+func cloneOptionalUint32(value *uint32) *uint32 {
+	if value == nil {
+		return nil
+	}
+	copy := *value
+	return &copy
+}
 
 func (c *AdminClient) ListAllIndexes(ctx context.Context, request *adminv1.ListIndexesRequest) ([]*adminv1.Index, error) {
 	if c == nil || c.Indexes == nil {

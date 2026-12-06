@@ -72,8 +72,7 @@ func (o CoverageBudgetOptions) Proto() (*commonv1.CoverageBudget, error) {
 }
 
 // RetrievalPolicyOptions keeps freshness, coverage, accuracy and partial-result
-// decisions independent. Phase 5 exact helpers permit only EXACT or omitted
-// accuracy; omitted is emitted as EXACT.
+// decisions independent. Omitted accuracy is emitted as EXACT.
 type RetrievalPolicyOptions struct {
 	Freshness     commonv1.FreshnessPolicy
 	Coverage      commonv1.IndexCoveragePolicy
@@ -87,8 +86,12 @@ func (o RetrievalPolicyOptions) Proto() (*commonv1.RetrievalPolicy, error) {
 	if accuracy == commonv1.AccuracyPolicy_ACCURACY_POLICY_UNSPECIFIED {
 		accuracy = commonv1.AccuracyPolicy_ACCURACY_POLICY_EXACT
 	}
-	if accuracy != commonv1.AccuracyPolicy_ACCURACY_POLICY_EXACT {
-		return nil, errors.New("Phase 5 retrieval helpers require exact accuracy")
+	switch accuracy {
+	case commonv1.AccuracyPolicy_ACCURACY_POLICY_EXACT,
+		commonv1.AccuracyPolicy_ACCURACY_POLICY_APPROXIMATE,
+		commonv1.AccuracyPolicy_ACCURACY_POLICY_AUTO:
+	default:
+		return nil, errors.New("retrieval accuracy must be EXACT, APPROXIMATE, or AUTO")
 	}
 	out := &commonv1.RetrievalPolicy{Freshness: o.Freshness, Coverage: o.Coverage, Accuracy: accuracy, PartialResults: o.PartialResult}
 	if o.Budget != nil {
@@ -131,7 +134,7 @@ func (o VectorPopulationOptions) proto() (*clientv1.VectorPopulationSelector, er
 	return out, nil
 }
 
-// VectorRetrievalOptions contains common exact-vector execution options.
+// VectorRetrievalOptions contains common vector execution options.
 type VectorRetrievalOptions struct {
 	Scope              *commonv1.ResourceScope
 	ReadContext        *commonv1.ReadContext
@@ -144,8 +147,7 @@ type VectorRetrievalOptions struct {
 }
 
 // NewTypedVectorRetrievalRequest validates exact little-endian Float32 input
-// and creates a vector-only Phase 5 request. No client fingerprint channel is
-// exposed.
+// and creates a vector-only request. No client fingerprint channel is exposed.
 func NewTypedVectorRetrievalRequest(options VectorRetrievalOptions, embeddingTypeID string, vectorFloat32LE []byte) (*clientv1.ExecuteRetrievalRequest, error) {
 	if strings.TrimSpace(embeddingTypeID) == "" {
 		return nil, errors.New("embedding type id is required")

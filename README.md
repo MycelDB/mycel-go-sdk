@@ -121,11 +121,12 @@ MYCEL_API_ROOT=/path/to/mycel-api make generate
 
 Generated files are written to `gen/go/` and should be committed when API contracts change.
 
-## Exact retrieval and index maintenance
+## Vector retrieval and index maintenance
 
-Phase 5 exact retrieval helpers validate typed Float32 bytes, force exact
-accuracy, keep freshness/coverage/partial-result choices independent, reject
-budgets above the accepted Phase 5 hard ceilings, and never expose a client
+Retrieval helpers validate typed Float32 bytes, support `EXACT`, `APPROXIMATE`,
+and `AUTO` accuracy, keep requested accuracy distinct from daemon-reported
+achieved accuracy, keep freshness/coverage/partial-result choices independent,
+reject budgets above the accepted hard ceilings, and never expose a client
 fingerprint channel. `RetrievalPager` sends natural-language
 query text only on the first request and uses only the opaque continuation on
 later pages:

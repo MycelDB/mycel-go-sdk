@@ -9,6 +9,25 @@ import (
 	"google.golang.org/grpc"
 )
 
+func TestHNSWConstructionOptionsValidateBoundsAndPreserveOmission(t *testing.T) {
+	defaults, err := (HNSWConstructionOptions{}).Proto()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if defaults.MaximumConnections != nil || defaults.ConstructionEffort != nil {
+		t.Fatalf("omitted defaults became caller-owned values: %+v", defaults)
+	}
+	maximumConnections, constructionEffort := uint32(32), uint32(400)
+	configured, err := (HNSWConstructionOptions{MaximumConnections: &maximumConnections, ConstructionEffort: &constructionEffort}).Proto()
+	if err != nil || configured.GetMaximumConnections() != 32 || configured.GetConstructionEffort() != 400 {
+		t.Fatalf("configured HNSW = %+v, %v", configured, err)
+	}
+	invalidEffort := uint32(16)
+	if _, err := (HNSWConstructionOptions{MaximumConnections: &maximumConnections, ConstructionEffort: &invalidEffort}).Proto(); err == nil {
+		t.Fatal("construction effort below maximum connections was accepted")
+	}
+}
+
 type indexHelperFake struct {
 	adminv1.AdminIndexServiceClient
 	activate *adminv1.ActivateIndexVersionRequest

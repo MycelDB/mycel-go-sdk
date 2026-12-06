@@ -39,9 +39,18 @@ func TestRetrievalPolicyAndCoverageBudgetRemainIndependent(t *testing.T) {
 	if policy.GetAccuracy() != commonv1.AccuracyPolicy_ACCURACY_POLICY_EXACT || policy.GetCoverage() != commonv1.IndexCoveragePolicy_INDEX_COVERAGE_POLICY_WAIT_FOR_INDEX || policy.GetFreshness() != commonv1.FreshnessPolicy_FRESHNESS_POLICY_ALLOW_STALE || policy.GetCoverageBudget().GetMaximumPendingRevisionSpan() != 12 {
 		t.Fatalf("policy=%+v", policy)
 	}
-	_, err = (RetrievalPolicyOptions{Accuracy: commonv1.AccuracyPolicy_ACCURACY_POLICY_APPROXIMATE}).Proto()
+	for _, accuracy := range []commonv1.AccuracyPolicy{
+		commonv1.AccuracyPolicy_ACCURACY_POLICY_APPROXIMATE,
+		commonv1.AccuracyPolicy_ACCURACY_POLICY_AUTO,
+	} {
+		mapped, mapErr := (RetrievalPolicyOptions{Accuracy: accuracy}).Proto()
+		if mapErr != nil || mapped.GetAccuracy() != accuracy {
+			t.Fatalf("accuracy %s mapped to %+v: %v", accuracy, mapped, mapErr)
+		}
+	}
+	_, err = (RetrievalPolicyOptions{Accuracy: commonv1.AccuracyPolicy(99)}).Proto()
 	if err == nil {
-		t.Fatal("approximate Phase 5 policy was accepted")
+		t.Fatal("unknown retrieval accuracy was accepted")
 	}
 	zero := uint64(0)
 	_, err = (CoverageBudgetOptions{MaximumWorkingMemoryBytes: &zero}).Proto()
