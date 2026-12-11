@@ -715,6 +715,86 @@ func (x *GetMyAccessRequest) GetScope() *AccessScope {
 // GetMyAccessResponse reports current-principal access for diagnostics and UX.
 // Clients may use this for navigation hints, but daemon authorization remains
 // authoritative for every request.
+type GetServerCompatibilityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetServerCompatibilityRequest) Reset() {
+	*x = GetServerCompatibilityRequest{}
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetServerCompatibilityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetServerCompatibilityRequest) ProtoMessage() {}
+
+func (x *GetServerCompatibilityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetServerCompatibilityRequest.ProtoReflect.Descriptor instead.
+func (*GetServerCompatibilityRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{11}
+}
+
+type GetServerCompatibilityResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Compatibility *ServerCompatibility   `protobuf:"bytes,1,opt,name=compatibility,proto3" json:"compatibility,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetServerCompatibilityResponse) Reset() {
+	*x = GetServerCompatibilityResponse{}
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetServerCompatibilityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetServerCompatibilityResponse) ProtoMessage() {}
+
+func (x *GetServerCompatibilityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetServerCompatibilityResponse.ProtoReflect.Descriptor instead.
+func (*GetServerCompatibilityResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetServerCompatibilityResponse) GetCompatibility() *ServerCompatibility {
+	if x != nil {
+		return x.Compatibility
+	}
+	return nil
+}
+
 type GetMyAccessResponse struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	Principal *AuthPrincipal         `protobuf:"bytes,1,opt,name=principal,proto3" json:"principal,omitempty"`
@@ -733,7 +813,7 @@ type GetMyAccessResponse struct {
 
 func (x *GetMyAccessResponse) Reset() {
 	*x = GetMyAccessResponse{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[11]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -745,7 +825,7 @@ func (x *GetMyAccessResponse) String() string {
 func (*GetMyAccessResponse) ProtoMessage() {}
 
 func (x *GetMyAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[11]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -758,7 +838,7 @@ func (x *GetMyAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyAccessResponse.ProtoReflect.Descriptor instead.
 func (*GetMyAccessResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{11}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetMyAccessResponse) GetPrincipal() *AuthPrincipal {
@@ -821,7 +901,7 @@ type EffectiveRole struct {
 
 func (x *EffectiveRole) Reset() {
 	*x = EffectiveRole{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[12]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -833,7 +913,7 @@ func (x *EffectiveRole) String() string {
 func (*EffectiveRole) ProtoMessage() {}
 
 func (x *EffectiveRole) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[12]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -846,7 +926,7 @@ func (x *EffectiveRole) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectiveRole.ProtoReflect.Descriptor instead.
 func (*EffectiveRole) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{12}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *EffectiveRole) GetRole() string {
@@ -882,7 +962,7 @@ type EffectiveCapability struct {
 
 func (x *EffectiveCapability) Reset() {
 	*x = EffectiveCapability{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[13]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -894,7 +974,7 @@ func (x *EffectiveCapability) String() string {
 func (*EffectiveCapability) ProtoMessage() {}
 
 func (x *EffectiveCapability) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[13]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -907,7 +987,7 @@ func (x *EffectiveCapability) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectiveCapability.ProtoReflect.Descriptor instead.
 func (*EffectiveCapability) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{13}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *EffectiveCapability) GetCapability() string {
@@ -956,7 +1036,7 @@ type ListAuthSessionsRequest struct {
 
 func (x *ListAuthSessionsRequest) Reset() {
 	*x = ListAuthSessionsRequest{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[14]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -968,7 +1048,7 @@ func (x *ListAuthSessionsRequest) String() string {
 func (*ListAuthSessionsRequest) ProtoMessage() {}
 
 func (x *ListAuthSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[14]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -981,7 +1061,7 @@ func (x *ListAuthSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAuthSessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListAuthSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{14}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListAuthSessionsRequest) GetPageSize() int32 {
@@ -1016,7 +1096,7 @@ type ListAuthSessionsResponse struct {
 
 func (x *ListAuthSessionsResponse) Reset() {
 	*x = ListAuthSessionsResponse{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[15]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1028,7 +1108,7 @@ func (x *ListAuthSessionsResponse) String() string {
 func (*ListAuthSessionsResponse) ProtoMessage() {}
 
 func (x *ListAuthSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[15]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1041,7 +1121,7 @@ func (x *ListAuthSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAuthSessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListAuthSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{15}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListAuthSessionsResponse) GetSessions() []*AuthSessionSummary {
@@ -1068,7 +1148,7 @@ type RevokeAuthSessionRequest struct {
 
 func (x *RevokeAuthSessionRequest) Reset() {
 	*x = RevokeAuthSessionRequest{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[16]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1080,7 +1160,7 @@ func (x *RevokeAuthSessionRequest) String() string {
 func (*RevokeAuthSessionRequest) ProtoMessage() {}
 
 func (x *RevokeAuthSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[16]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1093,7 +1173,7 @@ func (x *RevokeAuthSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeAuthSessionRequest.ProtoReflect.Descriptor instead.
 func (*RevokeAuthSessionRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{16}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *RevokeAuthSessionRequest) GetAuthSessionId() string {
@@ -1112,7 +1192,7 @@ type RevokeAuthSessionResponse struct {
 
 func (x *RevokeAuthSessionResponse) Reset() {
 	*x = RevokeAuthSessionResponse{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[17]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1124,7 +1204,7 @@ func (x *RevokeAuthSessionResponse) String() string {
 func (*RevokeAuthSessionResponse) ProtoMessage() {}
 
 func (x *RevokeAuthSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[17]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1137,7 +1217,7 @@ func (x *RevokeAuthSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeAuthSessionResponse.ProtoReflect.Descriptor instead.
 func (*RevokeAuthSessionResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{17}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{19}
 }
 
 // RevokeOtherAuthSessionsRequest revokes all caller sessions except the current
@@ -1150,7 +1230,7 @@ type RevokeOtherAuthSessionsRequest struct {
 
 func (x *RevokeOtherAuthSessionsRequest) Reset() {
 	*x = RevokeOtherAuthSessionsRequest{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[18]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1162,7 +1242,7 @@ func (x *RevokeOtherAuthSessionsRequest) String() string {
 func (*RevokeOtherAuthSessionsRequest) ProtoMessage() {}
 
 func (x *RevokeOtherAuthSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[18]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1175,7 +1255,7 @@ func (x *RevokeOtherAuthSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeOtherAuthSessionsRequest.ProtoReflect.Descriptor instead.
 func (*RevokeOtherAuthSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{18}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{20}
 }
 
 // RevokeOtherAuthSessionsResponse reports how many sessions were revoked.
@@ -1188,7 +1268,7 @@ type RevokeOtherAuthSessionsResponse struct {
 
 func (x *RevokeOtherAuthSessionsResponse) Reset() {
 	*x = RevokeOtherAuthSessionsResponse{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[19]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1200,7 +1280,7 @@ func (x *RevokeOtherAuthSessionsResponse) String() string {
 func (*RevokeOtherAuthSessionsResponse) ProtoMessage() {}
 
 func (x *RevokeOtherAuthSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[19]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1213,7 +1293,7 @@ func (x *RevokeOtherAuthSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeOtherAuthSessionsResponse.ProtoReflect.Descriptor instead.
 func (*RevokeOtherAuthSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{19}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *RevokeOtherAuthSessionsResponse) GetRevokedCount() int32 {
@@ -1239,7 +1319,7 @@ type AuthSessionSummary struct {
 
 func (x *AuthSessionSummary) Reset() {
 	*x = AuthSessionSummary{}
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[20]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1251,7 +1331,7 @@ func (x *AuthSessionSummary) String() string {
 func (*AuthSessionSummary) ProtoMessage() {}
 
 func (x *AuthSessionSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_auth_proto_msgTypes[20]
+	mi := &file_mycel_common_v1_auth_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1264,7 +1344,7 @@ func (x *AuthSessionSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthSessionSummary.ProtoReflect.Descriptor instead.
 func (*AuthSessionSummary) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{20}
+	return file_mycel_common_v1_auth_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AuthSessionSummary) GetAuthSessionId() string {
@@ -1320,7 +1400,7 @@ var File_mycel_common_v1_auth_proto protoreflect.FileDescriptor
 
 const file_mycel_common_v1_auth_proto_rawDesc = "" +
 	"\n" +
-	"\x1amycel/common/v1/auth.proto\x12\x0fmycel.common.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cmycel/common/v1/access.proto\"\x82\x01\n" +
+	"\x1amycel/common/v1/auth.proto\x12\x0fmycel.common.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cmycel/common/v1/access.proto\x1a#mycel/common/v1/compatibility.proto\"\x82\x01\n" +
 	"\rAuthPrincipal\x12!\n" +
 	"\fprincipal_id\x18\x01 \x01(\tR\vprincipalId\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x122\n" +
@@ -1361,7 +1441,10 @@ const file_mycel_common_v1_auth_proto_rawDesc = "" +
 	"\x0eWhoAmIResponse\x12<\n" +
 	"\tprincipal\x18\x01 \x01(\v2\x1e.mycel.common.v1.AuthPrincipalR\tprincipal\"H\n" +
 	"\x12GetMyAccessRequest\x122\n" +
-	"\x05scope\x18\x01 \x01(\v2\x1c.mycel.common.v1.AccessScopeR\x05scope\"\xeb\x02\n" +
+	"\x05scope\x18\x01 \x01(\v2\x1c.mycel.common.v1.AccessScopeR\x05scope\"\x1f\n" +
+	"\x1dGetServerCompatibilityRequest\"l\n" +
+	"\x1eGetServerCompatibilityResponse\x12J\n" +
+	"\rcompatibility\x18\x01 \x01(\v2$.mycel.common.v1.ServerCompatibilityR\rcompatibility\"\xeb\x02\n" +
 	"\x13GetMyAccessResponse\x12<\n" +
 	"\tprincipal\x18\x01 \x01(\v2\x1e.mycel.common.v1.AuthPrincipalR\tprincipal\x12'\n" +
 	"\x0feffective_roles\x18\x02 \x03(\tR\x0eeffectiveRoles\x125\n" +
@@ -1409,13 +1492,14 @@ const file_mycel_common_v1_auth_proto_rawDesc = "" +
 	"\x1eAUTH_SESSION_STATE_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19AUTH_SESSION_STATE_ACTIVE\x10\x01\x12\x1e\n" +
 	"\x1aAUTH_SESSION_STATE_EXPIRED\x10\x02\x12\x1e\n" +
-	"\x1aAUTH_SESSION_STATE_REVOKED\x10\x032\xe6\x05\n" +
+	"\x1aAUTH_SESSION_STATE_REVOKED\x10\x032\xe1\x06\n" +
 	"\vAuthService\x12F\n" +
 	"\x05Login\x12\x1d.mycel.common.v1.LoginRequest\x1a\x1e.mycel.common.v1.LoginResponse\x12L\n" +
 	"\aRefresh\x12\x1f.mycel.common.v1.RefreshRequest\x1a .mycel.common.v1.RefreshResponse\x12I\n" +
 	"\x06Logout\x12\x1e.mycel.common.v1.LogoutRequest\x1a\x1f.mycel.common.v1.LogoutResponse\x12I\n" +
 	"\x06WhoAmI\x12\x1e.mycel.common.v1.WhoAmIRequest\x1a\x1f.mycel.common.v1.WhoAmIResponse\x12X\n" +
-	"\vGetMyAccess\x12#.mycel.common.v1.GetMyAccessRequest\x1a$.mycel.common.v1.GetMyAccessResponse\x12g\n" +
+	"\vGetMyAccess\x12#.mycel.common.v1.GetMyAccessRequest\x1a$.mycel.common.v1.GetMyAccessResponse\x12y\n" +
+	"\x16GetServerCompatibility\x12..mycel.common.v1.GetServerCompatibilityRequest\x1a/.mycel.common.v1.GetServerCompatibilityResponse\x12g\n" +
 	"\x10ListAuthSessions\x12(.mycel.common.v1.ListAuthSessionsRequest\x1a).mycel.common.v1.ListAuthSessionsResponse\x12j\n" +
 	"\x11RevokeAuthSession\x12).mycel.common.v1.RevokeAuthSessionRequest\x1a*.mycel.common.v1.RevokeAuthSessionResponse\x12|\n" +
 	"\x17RevokeOtherAuthSessions\x12/.mycel.common.v1.RevokeOtherAuthSessionsRequest\x1a0.mycel.common.v1.RevokeOtherAuthSessionsResponseB\xbf\x01\n" +
@@ -1434,7 +1518,7 @@ func file_mycel_common_v1_auth_proto_rawDescGZIP() []byte {
 }
 
 var file_mycel_common_v1_auth_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_mycel_common_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_mycel_common_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_mycel_common_v1_auth_proto_goTypes = []any{
 	(AuthSessionState)(0),                   // 0: mycel.common.v1.AuthSessionState
 	(*AuthPrincipal)(nil),                   // 1: mycel.common.v1.AuthPrincipal
@@ -1448,62 +1532,68 @@ var file_mycel_common_v1_auth_proto_goTypes = []any{
 	(*WhoAmIRequest)(nil),                   // 9: mycel.common.v1.WhoAmIRequest
 	(*WhoAmIResponse)(nil),                  // 10: mycel.common.v1.WhoAmIResponse
 	(*GetMyAccessRequest)(nil),              // 11: mycel.common.v1.GetMyAccessRequest
-	(*GetMyAccessResponse)(nil),             // 12: mycel.common.v1.GetMyAccessResponse
-	(*EffectiveRole)(nil),                   // 13: mycel.common.v1.EffectiveRole
-	(*EffectiveCapability)(nil),             // 14: mycel.common.v1.EffectiveCapability
-	(*ListAuthSessionsRequest)(nil),         // 15: mycel.common.v1.ListAuthSessionsRequest
-	(*ListAuthSessionsResponse)(nil),        // 16: mycel.common.v1.ListAuthSessionsResponse
-	(*RevokeAuthSessionRequest)(nil),        // 17: mycel.common.v1.RevokeAuthSessionRequest
-	(*RevokeAuthSessionResponse)(nil),       // 18: mycel.common.v1.RevokeAuthSessionResponse
-	(*RevokeOtherAuthSessionsRequest)(nil),  // 19: mycel.common.v1.RevokeOtherAuthSessionsRequest
-	(*RevokeOtherAuthSessionsResponse)(nil), // 20: mycel.common.v1.RevokeOtherAuthSessionsResponse
-	(*AuthSessionSummary)(nil),              // 21: mycel.common.v1.AuthSessionSummary
-	(PrincipalType)(0),                      // 22: mycel.common.v1.PrincipalType
-	(*timestamppb.Timestamp)(nil),           // 23: google.protobuf.Timestamp
-	(*AccessScope)(nil),                     // 24: mycel.common.v1.AccessScope
+	(*GetServerCompatibilityRequest)(nil),   // 12: mycel.common.v1.GetServerCompatibilityRequest
+	(*GetServerCompatibilityResponse)(nil),  // 13: mycel.common.v1.GetServerCompatibilityResponse
+	(*GetMyAccessResponse)(nil),             // 14: mycel.common.v1.GetMyAccessResponse
+	(*EffectiveRole)(nil),                   // 15: mycel.common.v1.EffectiveRole
+	(*EffectiveCapability)(nil),             // 16: mycel.common.v1.EffectiveCapability
+	(*ListAuthSessionsRequest)(nil),         // 17: mycel.common.v1.ListAuthSessionsRequest
+	(*ListAuthSessionsResponse)(nil),        // 18: mycel.common.v1.ListAuthSessionsResponse
+	(*RevokeAuthSessionRequest)(nil),        // 19: mycel.common.v1.RevokeAuthSessionRequest
+	(*RevokeAuthSessionResponse)(nil),       // 20: mycel.common.v1.RevokeAuthSessionResponse
+	(*RevokeOtherAuthSessionsRequest)(nil),  // 21: mycel.common.v1.RevokeOtherAuthSessionsRequest
+	(*RevokeOtherAuthSessionsResponse)(nil), // 22: mycel.common.v1.RevokeOtherAuthSessionsResponse
+	(*AuthSessionSummary)(nil),              // 23: mycel.common.v1.AuthSessionSummary
+	(PrincipalType)(0),                      // 24: mycel.common.v1.PrincipalType
+	(*timestamppb.Timestamp)(nil),           // 25: google.protobuf.Timestamp
+	(*AccessScope)(nil),                     // 26: mycel.common.v1.AccessScope
+	(*ServerCompatibility)(nil),             // 27: mycel.common.v1.ServerCompatibility
 }
 var file_mycel_common_v1_auth_proto_depIdxs = []int32{
-	22, // 0: mycel.common.v1.AuthPrincipal.type:type_name -> mycel.common.v1.PrincipalType
+	24, // 0: mycel.common.v1.AuthPrincipal.type:type_name -> mycel.common.v1.PrincipalType
 	2,  // 1: mycel.common.v1.LoginRequest.client:type_name -> mycel.common.v1.ClientInfo
-	23, // 2: mycel.common.v1.LoginResponse.access_token_expire_time:type_name -> google.protobuf.Timestamp
+	25, // 2: mycel.common.v1.LoginResponse.access_token_expire_time:type_name -> google.protobuf.Timestamp
 	1,  // 3: mycel.common.v1.LoginResponse.principal:type_name -> mycel.common.v1.AuthPrincipal
 	2,  // 4: mycel.common.v1.RefreshRequest.client:type_name -> mycel.common.v1.ClientInfo
-	23, // 5: mycel.common.v1.RefreshResponse.access_token_expire_time:type_name -> google.protobuf.Timestamp
+	25, // 5: mycel.common.v1.RefreshResponse.access_token_expire_time:type_name -> google.protobuf.Timestamp
 	1,  // 6: mycel.common.v1.RefreshResponse.principal:type_name -> mycel.common.v1.AuthPrincipal
 	1,  // 7: mycel.common.v1.WhoAmIResponse.principal:type_name -> mycel.common.v1.AuthPrincipal
-	24, // 8: mycel.common.v1.GetMyAccessRequest.scope:type_name -> mycel.common.v1.AccessScope
-	1,  // 9: mycel.common.v1.GetMyAccessResponse.principal:type_name -> mycel.common.v1.AuthPrincipal
-	13, // 10: mycel.common.v1.GetMyAccessResponse.roles:type_name -> mycel.common.v1.EffectiveRole
-	14, // 11: mycel.common.v1.GetMyAccessResponse.capabilities:type_name -> mycel.common.v1.EffectiveCapability
-	24, // 12: mycel.common.v1.EffectiveRole.scope:type_name -> mycel.common.v1.AccessScope
-	24, // 13: mycel.common.v1.EffectiveCapability.scope:type_name -> mycel.common.v1.AccessScope
-	21, // 14: mycel.common.v1.ListAuthSessionsResponse.sessions:type_name -> mycel.common.v1.AuthSessionSummary
-	23, // 15: mycel.common.v1.AuthSessionSummary.create_time:type_name -> google.protobuf.Timestamp
-	23, // 16: mycel.common.v1.AuthSessionSummary.last_seen_time:type_name -> google.protobuf.Timestamp
-	23, // 17: mycel.common.v1.AuthSessionSummary.expire_time:type_name -> google.protobuf.Timestamp
-	2,  // 18: mycel.common.v1.AuthSessionSummary.client:type_name -> mycel.common.v1.ClientInfo
-	0,  // 19: mycel.common.v1.AuthSessionSummary.state:type_name -> mycel.common.v1.AuthSessionState
-	3,  // 20: mycel.common.v1.AuthService.Login:input_type -> mycel.common.v1.LoginRequest
-	5,  // 21: mycel.common.v1.AuthService.Refresh:input_type -> mycel.common.v1.RefreshRequest
-	7,  // 22: mycel.common.v1.AuthService.Logout:input_type -> mycel.common.v1.LogoutRequest
-	9,  // 23: mycel.common.v1.AuthService.WhoAmI:input_type -> mycel.common.v1.WhoAmIRequest
-	11, // 24: mycel.common.v1.AuthService.GetMyAccess:input_type -> mycel.common.v1.GetMyAccessRequest
-	15, // 25: mycel.common.v1.AuthService.ListAuthSessions:input_type -> mycel.common.v1.ListAuthSessionsRequest
-	17, // 26: mycel.common.v1.AuthService.RevokeAuthSession:input_type -> mycel.common.v1.RevokeAuthSessionRequest
-	19, // 27: mycel.common.v1.AuthService.RevokeOtherAuthSessions:input_type -> mycel.common.v1.RevokeOtherAuthSessionsRequest
-	4,  // 28: mycel.common.v1.AuthService.Login:output_type -> mycel.common.v1.LoginResponse
-	6,  // 29: mycel.common.v1.AuthService.Refresh:output_type -> mycel.common.v1.RefreshResponse
-	8,  // 30: mycel.common.v1.AuthService.Logout:output_type -> mycel.common.v1.LogoutResponse
-	10, // 31: mycel.common.v1.AuthService.WhoAmI:output_type -> mycel.common.v1.WhoAmIResponse
-	12, // 32: mycel.common.v1.AuthService.GetMyAccess:output_type -> mycel.common.v1.GetMyAccessResponse
-	16, // 33: mycel.common.v1.AuthService.ListAuthSessions:output_type -> mycel.common.v1.ListAuthSessionsResponse
-	18, // 34: mycel.common.v1.AuthService.RevokeAuthSession:output_type -> mycel.common.v1.RevokeAuthSessionResponse
-	20, // 35: mycel.common.v1.AuthService.RevokeOtherAuthSessions:output_type -> mycel.common.v1.RevokeOtherAuthSessionsResponse
-	28, // [28:36] is the sub-list for method output_type
-	20, // [20:28] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	26, // 8: mycel.common.v1.GetMyAccessRequest.scope:type_name -> mycel.common.v1.AccessScope
+	27, // 9: mycel.common.v1.GetServerCompatibilityResponse.compatibility:type_name -> mycel.common.v1.ServerCompatibility
+	1,  // 10: mycel.common.v1.GetMyAccessResponse.principal:type_name -> mycel.common.v1.AuthPrincipal
+	15, // 11: mycel.common.v1.GetMyAccessResponse.roles:type_name -> mycel.common.v1.EffectiveRole
+	16, // 12: mycel.common.v1.GetMyAccessResponse.capabilities:type_name -> mycel.common.v1.EffectiveCapability
+	26, // 13: mycel.common.v1.EffectiveRole.scope:type_name -> mycel.common.v1.AccessScope
+	26, // 14: mycel.common.v1.EffectiveCapability.scope:type_name -> mycel.common.v1.AccessScope
+	23, // 15: mycel.common.v1.ListAuthSessionsResponse.sessions:type_name -> mycel.common.v1.AuthSessionSummary
+	25, // 16: mycel.common.v1.AuthSessionSummary.create_time:type_name -> google.protobuf.Timestamp
+	25, // 17: mycel.common.v1.AuthSessionSummary.last_seen_time:type_name -> google.protobuf.Timestamp
+	25, // 18: mycel.common.v1.AuthSessionSummary.expire_time:type_name -> google.protobuf.Timestamp
+	2,  // 19: mycel.common.v1.AuthSessionSummary.client:type_name -> mycel.common.v1.ClientInfo
+	0,  // 20: mycel.common.v1.AuthSessionSummary.state:type_name -> mycel.common.v1.AuthSessionState
+	3,  // 21: mycel.common.v1.AuthService.Login:input_type -> mycel.common.v1.LoginRequest
+	5,  // 22: mycel.common.v1.AuthService.Refresh:input_type -> mycel.common.v1.RefreshRequest
+	7,  // 23: mycel.common.v1.AuthService.Logout:input_type -> mycel.common.v1.LogoutRequest
+	9,  // 24: mycel.common.v1.AuthService.WhoAmI:input_type -> mycel.common.v1.WhoAmIRequest
+	11, // 25: mycel.common.v1.AuthService.GetMyAccess:input_type -> mycel.common.v1.GetMyAccessRequest
+	12, // 26: mycel.common.v1.AuthService.GetServerCompatibility:input_type -> mycel.common.v1.GetServerCompatibilityRequest
+	17, // 27: mycel.common.v1.AuthService.ListAuthSessions:input_type -> mycel.common.v1.ListAuthSessionsRequest
+	19, // 28: mycel.common.v1.AuthService.RevokeAuthSession:input_type -> mycel.common.v1.RevokeAuthSessionRequest
+	21, // 29: mycel.common.v1.AuthService.RevokeOtherAuthSessions:input_type -> mycel.common.v1.RevokeOtherAuthSessionsRequest
+	4,  // 30: mycel.common.v1.AuthService.Login:output_type -> mycel.common.v1.LoginResponse
+	6,  // 31: mycel.common.v1.AuthService.Refresh:output_type -> mycel.common.v1.RefreshResponse
+	8,  // 32: mycel.common.v1.AuthService.Logout:output_type -> mycel.common.v1.LogoutResponse
+	10, // 33: mycel.common.v1.AuthService.WhoAmI:output_type -> mycel.common.v1.WhoAmIResponse
+	14, // 34: mycel.common.v1.AuthService.GetMyAccess:output_type -> mycel.common.v1.GetMyAccessResponse
+	13, // 35: mycel.common.v1.AuthService.GetServerCompatibility:output_type -> mycel.common.v1.GetServerCompatibilityResponse
+	18, // 36: mycel.common.v1.AuthService.ListAuthSessions:output_type -> mycel.common.v1.ListAuthSessionsResponse
+	20, // 37: mycel.common.v1.AuthService.RevokeAuthSession:output_type -> mycel.common.v1.RevokeAuthSessionResponse
+	22, // 38: mycel.common.v1.AuthService.RevokeOtherAuthSessions:output_type -> mycel.common.v1.RevokeOtherAuthSessionsResponse
+	30, // [30:39] is the sub-list for method output_type
+	21, // [21:30] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_mycel_common_v1_auth_proto_init() }
@@ -1512,6 +1602,7 @@ func file_mycel_common_v1_auth_proto_init() {
 		return
 	}
 	file_mycel_common_v1_access_proto_init()
+	file_mycel_common_v1_compatibility_proto_init()
 	file_mycel_common_v1_auth_proto_msgTypes[3].OneofWrappers = []any{}
 	file_mycel_common_v1_auth_proto_msgTypes[4].OneofWrappers = []any{}
 	file_mycel_common_v1_auth_proto_msgTypes[5].OneofWrappers = []any{}
@@ -1522,7 +1613,7 @@ func file_mycel_common_v1_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_common_v1_auth_proto_rawDesc), len(file_mycel_common_v1_auth_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   21,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

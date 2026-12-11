@@ -26,6 +26,8 @@ The SDK generates Go protobuf/gRPC stubs from the language-independent `mycel-ap
 - thin graph/query convenience methods
 - structured query builders and explain helpers for common indexed/text/semantic/path/aggregate shapes
 - graph-change watch helpers
+- authoritative embedding-set and derived-data helpers with exact Float32 bytes, replay-safe bounded uploads, validated export streams, opaque publication/source evidence, and repeated-token/cursor rejection
+- exact vector retrieval helpers with independent freshness/coverage/accuracy/partial policies, caller-lowered budgets, managed natural-language query embeddings, request-preserving opaque pagination, structured typed failures, and index/retrieval-maintenance operation helpers
 - Admin repository-backed deployment backup helpers for repository catalog, backup operations, backup-set validation/deletion, retention, observability, and restore planning/operations
 - Admin usage-accounting helpers for read-only space/domain usage snapshots, accounting health, hard usage limit CRUD, and stable usage-admission error reasons
 
@@ -118,6 +120,48 @@ MYCEL_API_ROOT=/path/to/mycel-api make generate
 ```
 
 Generated files are written to `gen/go/` and should be committed when API contracts change.
+
+## Vector retrieval and index maintenance
+
+Retrieval helpers validate typed Float32 bytes, support `EXACT`, `APPROXIMATE`,
+and `AUTO` accuracy, keep requested accuracy distinct from daemon-reported
+achieved accuracy, keep freshness/coverage/partial-result choices independent,
+reject budgets above the accepted hard ceilings, and never expose a client
+fingerprint channel. `RetrievalPager` sends natural-language
+query text only on the first request and uses only the opaque continuation on
+later pages:
+
+```go
+request, err := mycel.NewNaturalLanguageRetrievalRequest(
+    mycel.VectorRetrievalOptions{
+        Scope: &commonv1.ResourceScope{SpaceId: spaceID, DomainId: domainID},
+        Population: mycel.VectorPopulationOptions{
+            EmbeddingDefinitionVersionIDs: []string{definitionVersionID},
+        },
+        Limit: 100, PageSize: 25, RetrievalRequestID: requestID,
+        Policy: mycel.RetrievalPolicyOptions{
+            Coverage: commonv1.IndexCoveragePolicy_INDEX_COVERAGE_POLICY_SNAPSHOT_COMPLETE,
+        },
+    },
+    queryText, definitionVersionID, profileVersionID,
+)
+if err != nil { panic(err) }
+pager, err := client.NewRetrievalPager(request)
+if err != nil { panic(err) }
+for !pager.Done() {
+    page, err := pager.Next(ctx)
+    if err != nil { panic(err) }
+    _ = page.GetResults()
+}
+```
+
+`AdminClient` exposes generated index and retrieval-maintenance clients plus
+list-all pagination, etag-safe lifecycle helpers, inspect/validate/rebuild/
+compaction/managed-generation/backfill/reconciliation helpers, retry/get,
+reconnectable maintenance operation watching, and cancellation. `ParseStructuredError` preserves unknown
+reasons, retry disposition, and typed retrieval, limit and inference details
+without parsing human-readable messages. Revision and limit evidence is exposed
+as decimal strings to remain lossless across JSON and JavaScript boundaries.
 
 ## Test
 
@@ -319,6 +363,30 @@ for {
 ```
 
 Watch helpers refresh/retry only while opening the stream. They do not automatically reconnect or resume if a long-lived stream ends later. Track the last received `event.revision`, reconnect with `after_revision`, and handle `gap` by invalidating or rebuilding local derived state. If you stop reading early, cancel the parent context. Global `CallTimeout` / `MYCEL_CALL_TIMEOUT` applies to watch streams, so long-lived watchers should usually avoid a short global call timeout.
+
+### Managed catalog and inference helpers
+
+Phase 3 helpers keep etags, authorization revisions, and watch cursors opaque;
+preserve list requests while following pagination; and provide typed schema-plan,
+resource-lifecycle, capability, and managed credential lifecycle operations. For example,
+use `SchemaPlanHandleFromProto(plan).ApplyRequest(key)` rather than constructing
+plan fingerprints, `InferenceAttemptWatchCursorFromProto` plus
+`ResumeInferenceAttemptWatchRequest` to reconnect, and
+`CreateManagedInferenceCredential` / `RotateManagedInferenceCredential` so the
+SDK-owned request copy is cleared after the RPC. Rotation,
+`SetManagedInferenceCredentialStatus`, and `DeleteManagedInferenceCredential`
+fetch current metadata and derive mandatory etag preconditions on every mutation;
+caller-supplied preconditions are rejected. Replacement inference endpoint,
+model, capability, price-definition, and catalog-version helpers cover root
+creation, version creation, activation, and retirement. Version mutations fetch
+current roots or versions and reject caller-supplied etag preconditions.
+`ListAllEmbeddingDefinitions`,
+`ListAllAnalyzers`, and the `ListAllInference*` helpers consume every page without
+mutating the caller's request.
+
+### Authoritative embedding sets
+
+`Client.Embedding` and `Client.DerivedData` expose the generated Phase 4 services. Prefer `EncodeEmbeddingFloat32LE` (or the explicitly checked `EncodeEmbeddingFloat64LE` convenience), `PrepareEmbeddingUploadBatches`, `UploadEmbeddingBatches`, `NewFinalizeEmbeddingSetRequest`, and the opaque `EmbeddingSetHandle` / `DerivedSourceSnapshotHandle` request builders. Prepared uploads retain stable batch IDs, SHA-256 content digests, and idempotency keys across retries. `ListAllEmbeddingSets` and `ListAllDerivedDataWork` preserve the caller request and reject repeated page tokens; `OpenEmbeddingSetExport` validates stream order and canonical chunk digests. Opaque revision, publication, source-snapshot, page, and cursor evidence is retained for retransmission but has no SDK construction or parsing API.
 
 Admin backup helpers wrap the repository-backed `mycel.admin.v1.AdminBackupService`. Deployment backup archive formats use `adminv1` from `github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1`:
 

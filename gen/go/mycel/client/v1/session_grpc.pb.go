@@ -262,6 +262,7 @@ const (
 	TransactionService_BeginTransaction_FullMethodName    = "/mycel.client.v1.TransactionService/BeginTransaction"
 	TransactionService_GetTransaction_FullMethodName      = "/mycel.client.v1.TransactionService/GetTransaction"
 	TransactionService_CommitTransaction_FullMethodName   = "/mycel.client.v1.TransactionService/CommitTransaction"
+	TransactionService_GetCommitOutcome_FullMethodName    = "/mycel.client.v1.TransactionService/GetCommitOutcome"
 	TransactionService_RollbackTransaction_FullMethodName = "/mycel.client.v1.TransactionService/RollbackTransaction"
 	TransactionService_CloseTransaction_FullMethodName    = "/mycel.client.v1.TransactionService/CloseTransaction"
 )
@@ -282,6 +283,14 @@ type TransactionServiceClient interface {
 	// revision. An idempotency key may bind the commit to a durable result so an
 	// ambiguous commit response can be retried safely.
 	CommitTransaction(ctx context.Context, in *CommitTransactionRequest, opts ...grpc.CallOption) (*CommitTransactionResponse, error)
+	// GetCommitOutcome reads the retained outcome of an idempotent graph commit
+	// without using the transaction home or replaying the write. The original
+	// authenticated principal must still have domain and graph read access.
+	// In Raft mode call a node hosting a replica of the space partition; the
+	// lookup requires a quorum-backed read. An unavailable read or an
+	// authentication/authorization error is an RPC error, not an outcome. An
+	// inconclusive result is not evidence that the write failed.
+	GetCommitOutcome(ctx context.Context, in *GetCommitOutcomeRequest, opts ...grpc.CallOption) (*GetCommitOutcomeResponse, error)
 	// RollbackTransaction discards pending mutations in a read-write transaction.
 	RollbackTransaction(ctx context.Context, in *RollbackTransactionRequest, opts ...grpc.CallOption) (*RollbackTransactionResponse, error)
 	// CloseTransaction releases transaction resources. Closing a read-write
@@ -327,6 +336,16 @@ func (c *transactionServiceClient) CommitTransaction(ctx context.Context, in *Co
 	return out, nil
 }
 
+func (c *transactionServiceClient) GetCommitOutcome(ctx context.Context, in *GetCommitOutcomeRequest, opts ...grpc.CallOption) (*GetCommitOutcomeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCommitOutcomeResponse)
+	err := c.cc.Invoke(ctx, TransactionService_GetCommitOutcome_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *transactionServiceClient) RollbackTransaction(ctx context.Context, in *RollbackTransactionRequest, opts ...grpc.CallOption) (*RollbackTransactionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RollbackTransactionResponse)
@@ -363,6 +382,14 @@ type TransactionServiceServer interface {
 	// revision. An idempotency key may bind the commit to a durable result so an
 	// ambiguous commit response can be retried safely.
 	CommitTransaction(context.Context, *CommitTransactionRequest) (*CommitTransactionResponse, error)
+	// GetCommitOutcome reads the retained outcome of an idempotent graph commit
+	// without using the transaction home or replaying the write. The original
+	// authenticated principal must still have domain and graph read access.
+	// In Raft mode call a node hosting a replica of the space partition; the
+	// lookup requires a quorum-backed read. An unavailable read or an
+	// authentication/authorization error is an RPC error, not an outcome. An
+	// inconclusive result is not evidence that the write failed.
+	GetCommitOutcome(context.Context, *GetCommitOutcomeRequest) (*GetCommitOutcomeResponse, error)
 	// RollbackTransaction discards pending mutations in a read-write transaction.
 	RollbackTransaction(context.Context, *RollbackTransactionRequest) (*RollbackTransactionResponse, error)
 	// CloseTransaction releases transaction resources. Closing a read-write
@@ -386,6 +413,9 @@ func (UnimplementedTransactionServiceServer) GetTransaction(context.Context, *Ge
 }
 func (UnimplementedTransactionServiceServer) CommitTransaction(context.Context, *CommitTransactionRequest) (*CommitTransactionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CommitTransaction not implemented")
+}
+func (UnimplementedTransactionServiceServer) GetCommitOutcome(context.Context, *GetCommitOutcomeRequest) (*GetCommitOutcomeResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCommitOutcome not implemented")
 }
 func (UnimplementedTransactionServiceServer) RollbackTransaction(context.Context, *RollbackTransactionRequest) (*RollbackTransactionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RollbackTransaction not implemented")
@@ -468,6 +498,24 @@ func _TransactionService_CommitTransaction_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TransactionService_GetCommitOutcome_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCommitOutcomeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TransactionServiceServer).GetCommitOutcome(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TransactionService_GetCommitOutcome_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TransactionServiceServer).GetCommitOutcome(ctx, req.(*GetCommitOutcomeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _TransactionService_RollbackTransaction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RollbackTransactionRequest)
 	if err := dec(in); err != nil {
@@ -522,6 +570,10 @@ var TransactionService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CommitTransaction",
 			Handler:    _TransactionService_CommitTransaction_Handler,
+		},
+		{
+			MethodName: "GetCommitOutcome",
+			Handler:    _TransactionService_GetCommitOutcome_Handler,
 		},
 		{
 			MethodName: "RollbackTransaction",
