@@ -155,6 +155,36 @@ for !pager.Done() {
 }
 ```
 
+Phase 7 also exposes configuration-only lexical builders. They validate stable
+projection/field identities, analyzer-version bindings, BM25/BM25F settings,
+and structured TERM/AND/OR/NOT/PHRASE/FIELD/KEYWORD expressions without
+advertising a lexical retrieval execution RPC:
+
+```go
+membership, err := mycel.NewLexicalIndexMembership(
+    mycel.LexicalDocumentProjectionOptions{
+        ProjectionID: projectionID,
+        EntityKind: commonv1.EntityKind_ENTITY_KIND_NODE,
+        Fields: []mycel.LexicalFieldConfigurationOptions{{
+            LexicalFieldID: fieldID, SourceFieldID: sourceFieldID,
+            IndexAnalyzerVersionID: analyzerVersionID,
+            SearchAnalyzerVersionID: analyzerVersionID,
+            EmitPositions: true,
+        }},
+    },
+)
+if err != nil { panic(err) }
+configuration, err := (mycel.LexicalIndexConfigurationOptions{
+    DefaultRanking: mycel.LexicalRankingOptions{Algorithm: mycel.LexicalRankingBM25},
+}).Proto()
+if err != nil { panic(err) }
+term, err := mycel.LexicalTerm("graph memory")
+if err != nil { panic(err) }
+_ = membership
+_ = configuration
+_ = term
+```
+
 `AdminClient` exposes generated index and retrieval-maintenance clients plus
 list-all pagination, etag-safe lifecycle helpers, inspect/validate/rebuild/
 compaction/managed-generation/backfill/reconciliation helpers, retry/get,
