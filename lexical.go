@@ -260,8 +260,8 @@ func validateLexicalExpression(expression *commonv1.LexicalExpression, visiting 
 			return errors.New("lexical phrase value is required")
 		}
 	case *commonv1.LexicalExpression_AndExpression:
-		if value.AndExpression == nil || len(value.AndExpression.GetChildren()) == 0 {
-			return errors.New("lexical AND requires at least one child")
+		if value.AndExpression == nil || len(value.AndExpression.GetChildren()) < 2 {
+			return errors.New("lexical AND requires at least two children")
 		}
 		for _, child := range value.AndExpression.GetChildren() {
 			if err := validateLexicalExpression(child, visiting); err != nil {
@@ -269,8 +269,8 @@ func validateLexicalExpression(expression *commonv1.LexicalExpression, visiting 
 			}
 		}
 	case *commonv1.LexicalExpression_OrExpression:
-		if value.OrExpression == nil || len(value.OrExpression.GetChildren()) == 0 {
-			return errors.New("lexical OR requires at least one child")
+		if value.OrExpression == nil || len(value.OrExpression.GetChildren()) < 2 {
+			return errors.New("lexical OR requires at least two children")
 		}
 		for _, child := range value.OrExpression.GetChildren() {
 			if err := validateLexicalExpression(child, visiting); err != nil {
@@ -298,8 +298,8 @@ func validateLexicalExpression(expression *commonv1.LexicalExpression, visiting 
 }
 
 func lexicalBoolean(and bool, children []*commonv1.LexicalExpression) (*commonv1.LexicalExpression, error) {
-	if len(children) == 0 {
-		return nil, errors.New("lexical boolean expression requires at least one child")
+	if len(children) < 2 {
+		return nil, errors.New("lexical boolean expression requires at least two children")
 	}
 	cloned := make([]*commonv1.LexicalExpression, 0, len(children))
 	for _, child := range children {
