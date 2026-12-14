@@ -2,7 +2,7 @@
   "schema_version": 1,
   "component": "mycel-go-sdk",
   "component_release": "v0.26.0",
-  "source_revision": "8bfb6207f659de3eddd13c6a474e440d55580706",
+  "source_revision": "0000fc8139b2a9b2ca096425b72608d3cfb223ef",
   "mycel_api_line": "0.26",
   "supported_daemon_api_lines": [
     "0.25",
@@ -37,5 +37,5 @@
       ]
     }
   ],
-  "published_at": "2026-11-26T15:00:00Z"
+  "published_at": "2026-12-14T18:19:04Z"
 }
