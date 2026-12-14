@@ -460,8 +460,14 @@ type CoverageBudget struct {
 	MaximumAuthoritativeVectorBytes *uint64                `protobuf:"varint,4,opt,name=maximum_authoritative_vector_bytes,json=maximumAuthoritativeVectorBytes,proto3,oneof" json:"maximum_authoritative_vector_bytes,omitempty"`
 	MaximumWorkingMemoryBytes       *uint64                `protobuf:"varint,5,opt,name=maximum_working_memory_bytes,json=maximumWorkingMemoryBytes,proto3,oneof" json:"maximum_working_memory_bytes,omitempty"`
 	MaximumWait                     *durationpb.Duration   `protobuf:"bytes,6,opt,name=maximum_wait,json=maximumWait,proto3" json:"maximum_wait,omitempty"`
-	unknownFields                   protoimpl.UnknownFields
-	sizeCache                       protoimpl.SizeCache
+	// Lexical catch-up analyzes only currently authorized source documents.
+	// Defaults and hard ceilings are enforced by server policy; callers may only
+	// lower them.
+	MaximumQueryLocalLexicalDocuments *uint64 `protobuf:"varint,7,opt,name=maximum_query_local_lexical_documents,json=maximumQueryLocalLexicalDocuments,proto3,oneof" json:"maximum_query_local_lexical_documents,omitempty"`
+	MaximumLexicalSourceBytes         *uint64 `protobuf:"varint,8,opt,name=maximum_lexical_source_bytes,json=maximumLexicalSourceBytes,proto3,oneof" json:"maximum_lexical_source_bytes,omitempty"`
+	MaximumLexicalFallbackDocuments   *uint64 `protobuf:"varint,9,opt,name=maximum_lexical_fallback_documents,json=maximumLexicalFallbackDocuments,proto3,oneof" json:"maximum_lexical_fallback_documents,omitempty"`
+	unknownFields                     protoimpl.UnknownFields
+	sizeCache                         protoimpl.SizeCache
 }
 
 func (x *CoverageBudget) Reset() {
@@ -534,6 +540,27 @@ func (x *CoverageBudget) GetMaximumWait() *durationpb.Duration {
 		return x.MaximumWait
 	}
 	return nil
+}
+
+func (x *CoverageBudget) GetMaximumQueryLocalLexicalDocuments() uint64 {
+	if x != nil && x.MaximumQueryLocalLexicalDocuments != nil {
+		return *x.MaximumQueryLocalLexicalDocuments
+	}
+	return 0
+}
+
+func (x *CoverageBudget) GetMaximumLexicalSourceBytes() uint64 {
+	if x != nil && x.MaximumLexicalSourceBytes != nil {
+		return *x.MaximumLexicalSourceBytes
+	}
+	return 0
+}
+
+func (x *CoverageBudget) GetMaximumLexicalFallbackDocuments() uint64 {
+	if x != nil && x.MaximumLexicalFallbackDocuments != nil {
+		return *x.MaximumLexicalFallbackDocuments
+	}
+	return 0
 }
 
 // RetrievalPolicy keeps freshness, coverage, accuracy and partial-result
@@ -632,8 +659,13 @@ type RetrievalPathEvidence struct {
 	OutstandingWork    uint64                  `protobuf:"varint,12,opt,name=outstanding_work,json=outstandingWork,proto3" json:"outstanding_work,omitempty"`
 	Partial            bool                    `protobuf:"varint,13,opt,name=partial,proto3" json:"partial,omitempty"`
 	Truncated          bool                    `protobuf:"varint,14,opt,name=truncated,proto3" json:"truncated,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Lexical coverage evidence contains only bounded work performed for the
+	// authorized read view. It never reports unrestricted corpus counts.
+	QueryLocalLexicalDocuments     uint64 `protobuf:"varint,15,opt,name=query_local_lexical_documents,json=queryLocalLexicalDocuments,proto3" json:"query_local_lexical_documents,omitempty"`
+	LexicalSourceBytesAnalyzed     uint64 `protobuf:"varint,16,opt,name=lexical_source_bytes_analyzed,json=lexicalSourceBytesAnalyzed,proto3" json:"lexical_source_bytes_analyzed,omitempty"`
+	LexicalFallbackDocumentsScored uint64 `protobuf:"varint,17,opt,name=lexical_fallback_documents_scored,json=lexicalFallbackDocumentsScored,proto3" json:"lexical_fallback_documents_scored,omitempty"`
+	unknownFields                  protoimpl.UnknownFields
+	sizeCache                      protoimpl.SizeCache
 }
 
 func (x *RetrievalPathEvidence) Reset() {
@@ -762,6 +794,27 @@ func (x *RetrievalPathEvidence) GetTruncated() bool {
 		return x.Truncated
 	}
 	return false
+}
+
+func (x *RetrievalPathEvidence) GetQueryLocalLexicalDocuments() uint64 {
+	if x != nil {
+		return x.QueryLocalLexicalDocuments
+	}
+	return 0
+}
+
+func (x *RetrievalPathEvidence) GetLexicalSourceBytesAnalyzed() uint64 {
+	if x != nil {
+		return x.LexicalSourceBytesAnalyzed
+	}
+	return 0
+}
+
+func (x *RetrievalPathEvidence) GetLexicalFallbackDocumentsScored() uint64 {
+	if x != nil {
+		return x.LexicalFallbackDocumentsScored
+	}
+	return 0
 }
 
 // RetrievalReadEvidence binds a response to one data snapshot and current
@@ -900,6 +953,9 @@ type RetrievalExecutionStatistics struct {
 	PendingRevisionsProcessed    uint64                 `protobuf:"varint,4,opt,name=pending_revisions_processed,json=pendingRevisionsProcessed,proto3" json:"pending_revisions_processed,omitempty"`
 	RetainedMemoryBytes          uint64                 `protobuf:"varint,5,opt,name=retained_memory_bytes,json=retainedMemoryBytes,proto3" json:"retained_memory_bytes,omitempty"`
 	Elapsed                      *durationpb.Duration   `protobuf:"bytes,6,opt,name=elapsed,proto3" json:"elapsed,omitempty"`
+	LexicalDocumentsAnalyzed     uint64                 `protobuf:"varint,7,opt,name=lexical_documents_analyzed,json=lexicalDocumentsAnalyzed,proto3" json:"lexical_documents_analyzed,omitempty"`
+	LexicalSourceBytesRead       uint64                 `protobuf:"varint,8,opt,name=lexical_source_bytes_read,json=lexicalSourceBytesRead,proto3" json:"lexical_source_bytes_read,omitempty"`
+	PostingsDecoded              uint64                 `protobuf:"varint,9,opt,name=postings_decoded,json=postingsDecoded,proto3" json:"postings_decoded,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -976,29 +1032,56 @@ func (x *RetrievalExecutionStatistics) GetElapsed() *durationpb.Duration {
 	return nil
 }
 
+func (x *RetrievalExecutionStatistics) GetLexicalDocumentsAnalyzed() uint64 {
+	if x != nil {
+		return x.LexicalDocumentsAnalyzed
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetLexicalSourceBytesRead() uint64 {
+	if x != nil {
+		return x.LexicalSourceBytesRead
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetPostingsDecoded() uint64 {
+	if x != nil {
+		return x.PostingsDecoded
+	}
+	return 0
+}
+
 var File_mycel_common_v1_retrieval_proto protoreflect.FileDescriptor
 
 const file_mycel_common_v1_retrieval_proto_rawDesc = "" +
 	"\n" +
-	"\x1fmycel/common/v1/retrieval.proto\x12\x0fmycel.common.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1emycel/common/v1/revision.proto\"\xf5\x04\n" +
+	"\x1fmycel/common/v1/retrieval.proto\x12\x0fmycel.common.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1emycel/common/v1/revision.proto\"\xd6\a\n" +
 	"\x0eCoverageBudget\x12F\n" +
 	"\x1dmaximum_pending_revision_span\x18\x01 \x01(\x04H\x00R\x1amaximumPendingRevisionSpan\x88\x01\x01\x12F\n" +
 	"\x1dmaximum_pending_exact_vectors\x18\x02 \x01(\x04H\x01R\x1amaximumPendingExactVectors\x88\x01\x01\x12L\n" +
 	" maximum_full_fallback_population\x18\x03 \x01(\x04H\x02R\x1dmaximumFullFallbackPopulation\x88\x01\x01\x12P\n" +
 	"\"maximum_authoritative_vector_bytes\x18\x04 \x01(\x04H\x03R\x1fmaximumAuthoritativeVectorBytes\x88\x01\x01\x12D\n" +
 	"\x1cmaximum_working_memory_bytes\x18\x05 \x01(\x04H\x04R\x19maximumWorkingMemoryBytes\x88\x01\x01\x12<\n" +
-	"\fmaximum_wait\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\vmaximumWaitB \n" +
+	"\fmaximum_wait\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\vmaximumWait\x12U\n" +
+	"%maximum_query_local_lexical_documents\x18\a \x01(\x04H\x05R!maximumQueryLocalLexicalDocuments\x88\x01\x01\x12D\n" +
+	"\x1cmaximum_lexical_source_bytes\x18\b \x01(\x04H\x06R\x19maximumLexicalSourceBytes\x88\x01\x01\x12P\n" +
+	"\"maximum_lexical_fallback_documents\x18\t \x01(\x04H\aR\x1fmaximumLexicalFallbackDocuments\x88\x01\x01B \n" +
 	"\x1e_maximum_pending_revision_spanB \n" +
 	"\x1e_maximum_pending_exact_vectorsB#\n" +
 	"!_maximum_full_fallback_populationB%\n" +
 	"#_maximum_authoritative_vector_bytesB\x1f\n" +
-	"\x1d_maximum_working_memory_bytes\"\xe9\x02\n" +
+	"\x1d_maximum_working_memory_bytesB(\n" +
+	"&_maximum_query_local_lexical_documentsB\x1f\n" +
+	"\x1d_maximum_lexical_source_bytesB%\n" +
+	"#_maximum_lexical_fallback_documents\"\xe9\x02\n" +
 	"\x0fRetrievalPolicy\x12>\n" +
 	"\tfreshness\x18\x01 \x01(\x0e2 .mycel.common.v1.FreshnessPolicyR\tfreshness\x12@\n" +
 	"\bcoverage\x18\x02 \x01(\x0e2$.mycel.common.v1.IndexCoveragePolicyR\bcoverage\x12;\n" +
 	"\baccuracy\x18\x03 \x01(\x0e2\x1f.mycel.common.v1.AccuracyPolicyR\baccuracy\x12M\n" +
 	"\x0fpartial_results\x18\x04 \x01(\x0e2$.mycel.common.v1.PartialResultPolicyR\x0epartialResults\x12H\n" +
-	"\x0fcoverage_budget\x18\x05 \x01(\v2\x1f.mycel.common.v1.CoverageBudgetR\x0ecoverageBudget\"\xee\x05\n" +
+	"\x0fcoverage_budget\x18\x05 \x01(\v2\x1f.mycel.common.v1.CoverageBudgetR\x0ecoverageBudget\"\xbf\a\n" +
 	"\x15RetrievalPathEvidence\x12\x17\n" +
 	"\apath_id\x18\x01 \x01(\tR\x06pathId\x12<\n" +
 	"\x04kind\x18\x02 \x01(\x0e2(.mycel.common.v1.RetrievalAccessPathKindR\x04kind\x12\x19\n" +
@@ -1014,7 +1097,10 @@ const file_mycel_common_v1_retrieval_proto_rawDesc = "" +
 	"\x14missing_derived_data\x18\v \x01(\x04R\x12missingDerivedData\x12)\n" +
 	"\x10outstanding_work\x18\f \x01(\x04R\x0foutstandingWork\x12\x18\n" +
 	"\apartial\x18\r \x01(\bR\apartial\x12\x1c\n" +
-	"\ttruncated\x18\x0e \x01(\bR\ttruncated\"\xca\x05\n" +
+	"\ttruncated\x18\x0e \x01(\bR\ttruncated\x12A\n" +
+	"\x1dquery_local_lexical_documents\x18\x0f \x01(\x04R\x1aqueryLocalLexicalDocuments\x12A\n" +
+	"\x1dlexical_source_bytes_analyzed\x18\x10 \x01(\x04R\x1alexicalSourceBytesAnalyzed\x12I\n" +
+	"!lexical_fallback_documents_scored\x18\x11 \x01(\x04R\x1elexicalFallbackDocumentsScored\"\xca\x05\n" +
 	"\x15RetrievalReadEvidence\x12N\n" +
 	"\x12requested_revision\x18\x01 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x11requestedRevision\x12H\n" +
 	"\x0fserved_revision\x18\x02 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x0eservedRevision\x12J\n" +
@@ -1027,14 +1113,17 @@ const file_mycel_common_v1_retrieval_proto_rawDesc = "" +
 	"\faccess_paths\x18\t \x03(\v2&.mycel.common.v1.RetrievalPathEvidenceR\vaccessPaths\x12\x18\n" +
 	"\apartial\x18\n" +
 	" \x01(\bR\apartial\x12\x1c\n" +
-	"\ttruncated\x18\v \x01(\bR\ttruncated\"\xe6\x02\n" +
+	"\ttruncated\x18\v \x01(\bR\ttruncated\"\x8a\x04\n" +
 	"\x1cRetrievalExecutionStatistics\x12/\n" +
 	"\x13candidates_examined\x18\x01 \x01(\x04R\x12candidatesExamined\x12%\n" +
 	"\x0evectors_scored\x18\x02 \x01(\x04R\rvectorsScored\x12E\n" +
 	"\x1fauthoritative_vector_bytes_read\x18\x03 \x01(\x04R\x1cauthoritativeVectorBytesRead\x12>\n" +
 	"\x1bpending_revisions_processed\x18\x04 \x01(\x04R\x19pendingRevisionsProcessed\x122\n" +
 	"\x15retained_memory_bytes\x18\x05 \x01(\x04R\x13retainedMemoryBytes\x123\n" +
-	"\aelapsed\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\aelapsed*x\n" +
+	"\aelapsed\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\aelapsed\x12<\n" +
+	"\x1alexical_documents_analyzed\x18\a \x01(\x04R\x18lexicalDocumentsAnalyzed\x129\n" +
+	"\x19lexical_source_bytes_read\x18\b \x01(\x04R\x16lexicalSourceBytesRead\x12)\n" +
+	"\x10postings_decoded\x18\t \x01(\x04R\x0fpostingsDecoded*x\n" +
 	"\x0fFreshnessPolicy\x12 \n" +
 	"\x1cFRESHNESS_POLICY_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dFRESHNESS_POLICY_CURRENT_ONLY\x10\x01\x12 \n" +

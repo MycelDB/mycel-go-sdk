@@ -29,9 +29,9 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// RetrievalService initially advertises only exact vector execution and
-// side-effect-free explanation. Lexical, composed and Search Profile RPCs are
-// added only in their owning functional phases.
+// RetrievalService owns typed vector and lexical execution plus side-effect-
+// free explanation. Composed and Search Profile execution are added only in
+// their owning functional phases.
 type RetrievalServiceClient interface {
 	ExecuteRetrieval(ctx context.Context, in *ExecuteRetrievalRequest, opts ...grpc.CallOption) (*ExecuteRetrievalResponse, error)
 	ExplainRetrieval(ctx context.Context, in *ExplainRetrievalRequest, opts ...grpc.CallOption) (*ExplainRetrievalResponse, error)
@@ -69,9 +69,9 @@ func (c *retrievalServiceClient) ExplainRetrieval(ctx context.Context, in *Expla
 // All implementations must embed UnimplementedRetrievalServiceServer
 // for forward compatibility.
 //
-// RetrievalService initially advertises only exact vector execution and
-// side-effect-free explanation. Lexical, composed and Search Profile RPCs are
-// added only in their owning functional phases.
+// RetrievalService owns typed vector and lexical execution plus side-effect-
+// free explanation. Composed and Search Profile execution are added only in
+// their owning functional phases.
 type RetrievalServiceServer interface {
 	ExecuteRetrieval(context.Context, *ExecuteRetrievalRequest) (*ExecuteRetrievalResponse, error)
 	ExplainRetrieval(context.Context, *ExplainRetrievalRequest) (*ExplainRetrievalResponse, error)

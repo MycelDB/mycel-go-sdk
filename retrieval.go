@@ -15,25 +15,31 @@ import (
 )
 
 const (
-	MaximumRetrievalPageSize                   = 10_000
-	MaximumRetrievalPendingRevisionSpan uint64 = 100_000
-	MaximumRetrievalPendingExactVectors uint64 = 200_000
-	MaximumRetrievalFallbackPopulation  uint64 = 500_000
-	MaximumRetrievalAuthoritativeBytes  uint64 = 2 * 1024 * 1024 * 1024
-	MaximumRetrievalWorkingMemoryBytes  uint64 = 512 * 1024 * 1024
-	MaximumRetrievalWait                       = 30 * time.Second
+	MaximumRetrievalPageSize                          = 10_000
+	MaximumRetrievalPendingRevisionSpan        uint64 = 100_000
+	MaximumRetrievalPendingExactVectors        uint64 = 200_000
+	MaximumRetrievalFallbackPopulation         uint64 = 500_000
+	MaximumRetrievalAuthoritativeBytes         uint64 = 2 * 1024 * 1024 * 1024
+	MaximumRetrievalWorkingMemoryBytes         uint64 = 512 * 1024 * 1024
+	MaximumRetrievalQueryLocalLexicalDocuments uint64 = 50_000
+	MaximumRetrievalLexicalSourceBytes         uint64 = 256 * 1024 * 1024
+	MaximumRetrievalLexicalFallbackDocuments   uint64 = 200_000
+	MaximumRetrievalWait                              = 30 * time.Second
 )
 
 // CoverageBudgetOptions contains optional caller-lowered retrieval ceilings.
 // Nil values are omitted and use daemon/policy defaults; explicit zero is
 // rejected because zero never means unbounded.
 type CoverageBudgetOptions struct {
-	MaximumPendingRevisionSpan      *uint64
-	MaximumPendingExactVectors      *uint64
-	MaximumFullFallbackPopulation   *uint64
-	MaximumAuthoritativeVectorBytes *uint64
-	MaximumWorkingMemoryBytes       *uint64
-	MaximumWait                     *time.Duration
+	MaximumPendingRevisionSpan        *uint64
+	MaximumPendingExactVectors        *uint64
+	MaximumFullFallbackPopulation     *uint64
+	MaximumAuthoritativeVectorBytes   *uint64
+	MaximumWorkingMemoryBytes         *uint64
+	MaximumQueryLocalLexicalDocuments *uint64
+	MaximumLexicalSourceBytes         *uint64
+	MaximumLexicalFallbackDocuments   *uint64
+	MaximumWait                       *time.Duration
 }
 
 func (o CoverageBudgetOptions) Proto() (*commonv1.CoverageBudget, error) {
@@ -47,6 +53,9 @@ func (o CoverageBudgetOptions) Proto() (*commonv1.CoverageBudget, error) {
 		{"maximum full fallback population", o.MaximumFullFallbackPopulation, MaximumRetrievalFallbackPopulation},
 		{"maximum authoritative vector bytes", o.MaximumAuthoritativeVectorBytes, MaximumRetrievalAuthoritativeBytes},
 		{"maximum working memory bytes", o.MaximumWorkingMemoryBytes, MaximumRetrievalWorkingMemoryBytes},
+		{"maximum query-local lexical documents", o.MaximumQueryLocalLexicalDocuments, MaximumRetrievalQueryLocalLexicalDocuments},
+		{"maximum lexical source bytes", o.MaximumLexicalSourceBytes, MaximumRetrievalLexicalSourceBytes},
+		{"maximum lexical fallback documents", o.MaximumLexicalFallbackDocuments, MaximumRetrievalLexicalFallbackDocuments},
 	} {
 		if value.value != nil && (*value.value == 0 || *value.value > value.max) {
 			return nil, fmt.Errorf("retrieval %s must be between 1 and %d", value.name, value.max)
@@ -56,11 +65,14 @@ func (o CoverageBudgetOptions) Proto() (*commonv1.CoverageBudget, error) {
 		return nil, fmt.Errorf("retrieval maximum wait must be between 1ns and %s", MaximumRetrievalWait)
 	}
 	out := &commonv1.CoverageBudget{
-		MaximumPendingRevisionSpan:      cloneUint64(o.MaximumPendingRevisionSpan),
-		MaximumPendingExactVectors:      cloneUint64(o.MaximumPendingExactVectors),
-		MaximumFullFallbackPopulation:   cloneUint64(o.MaximumFullFallbackPopulation),
-		MaximumAuthoritativeVectorBytes: cloneUint64(o.MaximumAuthoritativeVectorBytes),
-		MaximumWorkingMemoryBytes:       cloneUint64(o.MaximumWorkingMemoryBytes),
+		MaximumPendingRevisionSpan:        cloneUint64(o.MaximumPendingRevisionSpan),
+		MaximumPendingExactVectors:        cloneUint64(o.MaximumPendingExactVectors),
+		MaximumFullFallbackPopulation:     cloneUint64(o.MaximumFullFallbackPopulation),
+		MaximumAuthoritativeVectorBytes:   cloneUint64(o.MaximumAuthoritativeVectorBytes),
+		MaximumWorkingMemoryBytes:         cloneUint64(o.MaximumWorkingMemoryBytes),
+		MaximumQueryLocalLexicalDocuments: cloneUint64(o.MaximumQueryLocalLexicalDocuments),
+		MaximumLexicalSourceBytes:         cloneUint64(o.MaximumLexicalSourceBytes),
+		MaximumLexicalFallbackDocuments:   cloneUint64(o.MaximumLexicalFallbackDocuments),
 	}
 	if o.MaximumWait != nil {
 		out.MaximumWait = durationpb.New(*o.MaximumWait)
