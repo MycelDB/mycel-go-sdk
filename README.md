@@ -320,7 +320,32 @@ if err != nil {
 _ = res.GetResult().GetRows()
 ```
 
-Other helpers include `OrderedNodeQuery`, `TextPredicateQuery`, `SemanticPredicateQuery`, `PathQuery`, `AggregateCountQuery`, `AggregatePropertyQuery`, and `ExplainGQL`.
+Other helpers include `OrderedNodeQuery`, `TextPredicateQuery`, `PathQuery`, `AggregateCountQuery`, `AggregatePropertyQuery`, and `ExplainGQL`.
+
+Ranked lexical and exact-vector retrieval use typed GQL parameters. Query text and `TOP` are values, while index and optional immutable version IDs remain structural:
+
+```go
+queryText := mycel.QueryTextParameter("raft recovery")
+top, err := mycel.QueryParameter(uint64(25))
+if err != nil {
+    panic(err)
+}
+maximumCandidates := uint64(1000)
+limits, err := (mycel.QueryResourceLimitOptions{MaximumCandidatesExamined: &maximumCandidates}).Proto()
+if err != nil {
+    panic(err)
+}
+response, err := client.ExecuteGQLWithOptions(ctx, txID,
+    `MATCH (n:Article) SEARCH n USING LEXICAL INDEX 'articles' QUERY TEXT $query TOP $top AS hit RETURN n, SCORE(hit), RANK(hit), EVIDENCE(hit)`,
+    mycel.ExecuteGQLOptions{Parameters: mycel.QueryParameters{"query": queryText, "top": top}, PageSize: 25, ResourceLimits: limits},
+)
+if err != nil {
+    panic(err)
+}
+_ = response.GetDiagnostics().GetPlanCacheStatistics()
+```
+
+Use `QueryVectorParameter` or `QueryVectorBytesParameter` for canonical typed vectors. `ParseStructuredError` exposes stable resource-exhaustion reasons and limit evidence.
 
 Direct semantic search supports typed hard-eligibility filters and opaque continuation tokens from Mycel API/daemon v0.21.0 or later:
 
