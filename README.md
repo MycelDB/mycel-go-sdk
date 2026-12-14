@@ -155,6 +155,44 @@ for !pager.Done() {
 }
 ```
 
+Phase 10 adds immutable Search Profile lifecycle, execution, composed retrieval,
+and explanation support. Runtime parameter values are cloned and sent only on
+the first profile page; continuations carry only the opaque token plus pinned
+profile identity:
+
+```go
+limits, err := (mycel.RetrievalExecutionLimitOptions{
+    MaximumCandidatesExamined: proto.Uint64(10_000),
+}).Proto()
+if err != nil { panic(err) }
+request, err := mycel.NewSearchProfileRequest(mycel.SearchProfileExecutionOptions{
+    Scope: &commonv1.ResourceScope{SpaceId: spaceID, DomainId: domainID},
+    SearchProfileID: profileID,
+    SearchProfileVersionID: profileVersionID, // optional: omit to pin active
+    Parameters: mycel.SearchProfileParameters{
+        "query": mycel.SearchProfileTextParameter(queryText),
+    },
+    RetrievalRequestID: requestID,
+    PageSize: 25,
+    ExecutionLimits: limits,
+})
+if err != nil { panic(err) }
+pager, err := client.NewSearchProfilePager(request)
+if err != nil { panic(err) }
+for !pager.Done() {
+    page, err := pager.Next(ctx)
+    if err != nil { panic(err) }
+    _ = page.GetResults()
+}
+```
+
+`NewComposedRetrievalRequest` validates exact/AUTO production policy, path and
+fusion identities, finite positive weights, bounded limits, and the default RRF
+constant (`k=60`). `SearchProfileGQLClause` builds the structural GQL clause
+while runtime values remain in `QueryParameters`. `AdminClient.SearchProfiles`, pagination helpers, and
+`ValidateAndActivateSearchProfileVersion` expose immutable catalog lifecycle
+operations while preserving ETag and validation-plan evidence.
+
 Phase 7 added lexical configuration builders. They validate stable
 projection/field identities, analyzer-version bindings, BM25/BM25F settings,
 and structured TERM/AND/OR/NOT/PHRASE/FIELD/KEYWORD expressions. Phase 8

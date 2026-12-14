@@ -69,6 +69,7 @@ type AdminClient struct {
 	Automation             adminv1.AdminAutomationServiceClient
 	Indexes                adminv1.AdminIndexServiceClient
 	RetrievalMaintenance   adminv1.AdminRetrievalMaintenanceServiceClient
+	SearchProfiles         adminv1.AdminSearchProfileServiceClient
 
 	tokens *tokenSource
 	cfg    Config
@@ -147,6 +148,7 @@ func DialAdmin(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Admin
 	c.Automation = adminv1.NewAdminAutomationServiceClient(conn)
 	c.Indexes = adminv1.NewAdminIndexServiceClient(conn)
 	c.RetrievalMaintenance = adminv1.NewAdminRetrievalMaintenanceServiceClient(conn)
+	c.SearchProfiles = adminv1.NewAdminSearchProfileServiceClient(conn)
 	if cfg.Username != "" || cfg.Password != "" {
 		if _, err := c.Login(ctx, cfg.Username, cfg.Password); err != nil {
 			_ = conn.Close()

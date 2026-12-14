@@ -1963,45 +1963,49 @@ func (x *QueryPlanCacheStatistics) GetRetainedBytes() uint64 {
 }
 
 type QueryDiagnostics struct {
-	state                           protoimpl.MessageState        `protogen:"open.v1"`
-	Plan                            string                        `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
-	Indexes                         []string                      `protobuf:"bytes,2,rep,name=indexes,proto3" json:"indexes,omitempty"`
-	FullScan                        bool                          `protobuf:"varint,3,opt,name=full_scan,json=fullScan,proto3" json:"full_scan,omitempty"`
-	IndexEntriesScanned             int32                         `protobuf:"varint,4,opt,name=index_entries_scanned,json=indexEntriesScanned,proto3" json:"index_entries_scanned,omitempty"`
-	NodesLoaded                     int32                         `protobuf:"varint,5,opt,name=nodes_loaded,json=nodesLoaded,proto3" json:"nodes_loaded,omitempty"`
-	EdgesLoaded                     int32                         `protobuf:"varint,6,opt,name=edges_loaded,json=edgesLoaded,proto3" json:"edges_loaded,omitempty"`
-	RowsReturned                    int32                         `protobuf:"varint,7,opt,name=rows_returned,json=rowsReturned,proto3" json:"rows_returned,omitempty"`
-	NextCursorKind                  string                        `protobuf:"bytes,8,opt,name=next_cursor_kind,json=nextCursorKind,proto3" json:"next_cursor_kind,omitempty"`
-	RejectedReason                  string                        `protobuf:"bytes,9,opt,name=rejected_reason,json=rejectedReason,proto3" json:"rejected_reason,omitempty"`
-	RequiredIndex                   string                        `protobuf:"bytes,10,opt,name=required_index,json=requiredIndex,proto3" json:"required_index,omitempty"`
-	RootCount                       int32                         `protobuf:"varint,11,opt,name=root_count,json=rootCount,proto3" json:"root_count,omitempty"`
-	Truncated                       bool                          `protobuf:"varint,12,opt,name=truncated,proto3" json:"truncated,omitempty"`
-	TruncationReason                string                        `protobuf:"bytes,13,opt,name=truncation_reason,json=truncationReason,proto3" json:"truncation_reason,omitempty"`
-	RootScanMillis                  int64                         `protobuf:"varint,14,opt,name=root_scan_millis,json=rootScanMillis,proto3" json:"root_scan_millis,omitempty"`
-	ExpansionMillis                 int64                         `protobuf:"varint,15,opt,name=expansion_millis,json=expansionMillis,proto3" json:"expansion_millis,omitempty"`
-	AdjacencyScanCalls              int32                         `protobuf:"varint,16,opt,name=adjacency_scan_calls,json=adjacencyScanCalls,proto3" json:"adjacency_scan_calls,omitempty"`
-	NodeReadCalls                   int32                         `protobuf:"varint,17,opt,name=node_read_calls,json=nodeReadCalls,proto3" json:"node_read_calls,omitempty"`
-	Planner                         string                        `protobuf:"bytes,18,opt,name=planner,proto3" json:"planner,omitempty"`
-	PlannerVersion                  string                        `protobuf:"bytes,19,opt,name=planner_version,json=plannerVersion,proto3" json:"planner_version,omitempty"`
-	PlanKind                        string                        `protobuf:"bytes,20,opt,name=plan_kind,json=planKind,proto3" json:"plan_kind,omitempty"`
-	PushedPredicates                []string                      `protobuf:"bytes,21,rep,name=pushed_predicates,json=pushedPredicates,proto3" json:"pushed_predicates,omitempty"`
-	ResidualPredicates              []string                      `protobuf:"bytes,22,rep,name=residual_predicates,json=residualPredicates,proto3" json:"residual_predicates,omitempty"`
-	RowsScanned                     int32                         `protobuf:"varint,23,opt,name=rows_scanned,json=rowsScanned,proto3" json:"rows_scanned,omitempty"`
-	RowsProduced                    int32                         `protobuf:"varint,24,opt,name=rows_produced,json=rowsProduced,proto3" json:"rows_produced,omitempty"`
-	CandidateCount                  int32                         `protobuf:"varint,25,opt,name=candidate_count,json=candidateCount,proto3" json:"candidate_count,omitempty"`
-	ExplainOnly                     bool                          `protobuf:"varint,26,opt,name=explain_only,json=explainOnly,proto3" json:"explain_only,omitempty"`
-	PlanningMillis                  int64                         `protobuf:"varint,27,opt,name=planning_millis,json=planningMillis,proto3" json:"planning_millis,omitempty"`
-	ExecutionMillis                 int64                         `protobuf:"varint,28,opt,name=execution_millis,json=executionMillis,proto3" json:"execution_millis,omitempty"`
-	ShapingMillis                   int64                         `protobuf:"varint,29,opt,name=shaping_millis,json=shapingMillis,proto3" json:"shaping_millis,omitempty"`
-	FallbackMode                    string                        `protobuf:"bytes,30,opt,name=fallback_mode,json=fallbackMode,proto3" json:"fallback_mode,omitempty"`
-	GqlRetrievalExtensionVersion    string                        `protobuf:"bytes,31,opt,name=gql_retrieval_extension_version,json=gqlRetrievalExtensionVersion,proto3" json:"gql_retrieval_extension_version,omitempty"`
-	PlannerResourcePolicyVersion    string                        `protobuf:"bytes,32,opt,name=planner_resource_policy_version,json=plannerResourcePolicyVersion,proto3" json:"planner_resource_policy_version,omitempty"`
-	ResourceLimitEvidence           []*QueryResourceLimitEvidence `protobuf:"bytes,33,rep,name=resource_limit_evidence,json=resourceLimitEvidence,proto3" json:"resource_limit_evidence,omitempty"`
-	ExecutionPreconditions          []*QueryExecutionPrecondition `protobuf:"bytes,34,rep,name=execution_preconditions,json=executionPreconditions,proto3" json:"execution_preconditions,omitempty"`
-	ExecutableInSelectedTransaction bool                          `protobuf:"varint,35,opt,name=executable_in_selected_transaction,json=executableInSelectedTransaction,proto3" json:"executable_in_selected_transaction,omitempty"`
-	PlanCacheStatistics             *QueryPlanCacheStatistics     `protobuf:"bytes,36,opt,name=plan_cache_statistics,json=planCacheStatistics,proto3" json:"plan_cache_statistics,omitempty"`
-	unknownFields                   protoimpl.UnknownFields
-	sizeCache                       protoimpl.SizeCache
+	state                                      protoimpl.MessageState        `protogen:"open.v1"`
+	Plan                                       string                        `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	Indexes                                    []string                      `protobuf:"bytes,2,rep,name=indexes,proto3" json:"indexes,omitempty"`
+	FullScan                                   bool                          `protobuf:"varint,3,opt,name=full_scan,json=fullScan,proto3" json:"full_scan,omitempty"`
+	IndexEntriesScanned                        int32                         `protobuf:"varint,4,opt,name=index_entries_scanned,json=indexEntriesScanned,proto3" json:"index_entries_scanned,omitempty"`
+	NodesLoaded                                int32                         `protobuf:"varint,5,opt,name=nodes_loaded,json=nodesLoaded,proto3" json:"nodes_loaded,omitempty"`
+	EdgesLoaded                                int32                         `protobuf:"varint,6,opt,name=edges_loaded,json=edgesLoaded,proto3" json:"edges_loaded,omitempty"`
+	RowsReturned                               int32                         `protobuf:"varint,7,opt,name=rows_returned,json=rowsReturned,proto3" json:"rows_returned,omitempty"`
+	NextCursorKind                             string                        `protobuf:"bytes,8,opt,name=next_cursor_kind,json=nextCursorKind,proto3" json:"next_cursor_kind,omitempty"`
+	RejectedReason                             string                        `protobuf:"bytes,9,opt,name=rejected_reason,json=rejectedReason,proto3" json:"rejected_reason,omitempty"`
+	RequiredIndex                              string                        `protobuf:"bytes,10,opt,name=required_index,json=requiredIndex,proto3" json:"required_index,omitempty"`
+	RootCount                                  int32                         `protobuf:"varint,11,opt,name=root_count,json=rootCount,proto3" json:"root_count,omitempty"`
+	Truncated                                  bool                          `protobuf:"varint,12,opt,name=truncated,proto3" json:"truncated,omitempty"`
+	TruncationReason                           string                        `protobuf:"bytes,13,opt,name=truncation_reason,json=truncationReason,proto3" json:"truncation_reason,omitempty"`
+	RootScanMillis                             int64                         `protobuf:"varint,14,opt,name=root_scan_millis,json=rootScanMillis,proto3" json:"root_scan_millis,omitempty"`
+	ExpansionMillis                            int64                         `protobuf:"varint,15,opt,name=expansion_millis,json=expansionMillis,proto3" json:"expansion_millis,omitempty"`
+	AdjacencyScanCalls                         int32                         `protobuf:"varint,16,opt,name=adjacency_scan_calls,json=adjacencyScanCalls,proto3" json:"adjacency_scan_calls,omitempty"`
+	NodeReadCalls                              int32                         `protobuf:"varint,17,opt,name=node_read_calls,json=nodeReadCalls,proto3" json:"node_read_calls,omitempty"`
+	Planner                                    string                        `protobuf:"bytes,18,opt,name=planner,proto3" json:"planner,omitempty"`
+	PlannerVersion                             string                        `protobuf:"bytes,19,opt,name=planner_version,json=plannerVersion,proto3" json:"planner_version,omitempty"`
+	PlanKind                                   string                        `protobuf:"bytes,20,opt,name=plan_kind,json=planKind,proto3" json:"plan_kind,omitempty"`
+	PushedPredicates                           []string                      `protobuf:"bytes,21,rep,name=pushed_predicates,json=pushedPredicates,proto3" json:"pushed_predicates,omitempty"`
+	ResidualPredicates                         []string                      `protobuf:"bytes,22,rep,name=residual_predicates,json=residualPredicates,proto3" json:"residual_predicates,omitempty"`
+	RowsScanned                                int32                         `protobuf:"varint,23,opt,name=rows_scanned,json=rowsScanned,proto3" json:"rows_scanned,omitempty"`
+	RowsProduced                               int32                         `protobuf:"varint,24,opt,name=rows_produced,json=rowsProduced,proto3" json:"rows_produced,omitempty"`
+	CandidateCount                             int32                         `protobuf:"varint,25,opt,name=candidate_count,json=candidateCount,proto3" json:"candidate_count,omitempty"`
+	ExplainOnly                                bool                          `protobuf:"varint,26,opt,name=explain_only,json=explainOnly,proto3" json:"explain_only,omitempty"`
+	PlanningMillis                             int64                         `protobuf:"varint,27,opt,name=planning_millis,json=planningMillis,proto3" json:"planning_millis,omitempty"`
+	ExecutionMillis                            int64                         `protobuf:"varint,28,opt,name=execution_millis,json=executionMillis,proto3" json:"execution_millis,omitempty"`
+	ShapingMillis                              int64                         `protobuf:"varint,29,opt,name=shaping_millis,json=shapingMillis,proto3" json:"shaping_millis,omitempty"`
+	FallbackMode                               string                        `protobuf:"bytes,30,opt,name=fallback_mode,json=fallbackMode,proto3" json:"fallback_mode,omitempty"`
+	GqlRetrievalExtensionVersion               string                        `protobuf:"bytes,31,opt,name=gql_retrieval_extension_version,json=gqlRetrievalExtensionVersion,proto3" json:"gql_retrieval_extension_version,omitempty"`
+	PlannerResourcePolicyVersion               string                        `protobuf:"bytes,32,opt,name=planner_resource_policy_version,json=plannerResourcePolicyVersion,proto3" json:"planner_resource_policy_version,omitempty"`
+	ResourceLimitEvidence                      []*QueryResourceLimitEvidence `protobuf:"bytes,33,rep,name=resource_limit_evidence,json=resourceLimitEvidence,proto3" json:"resource_limit_evidence,omitempty"`
+	ExecutionPreconditions                     []*QueryExecutionPrecondition `protobuf:"bytes,34,rep,name=execution_preconditions,json=executionPreconditions,proto3" json:"execution_preconditions,omitempty"`
+	ExecutableInSelectedTransaction            bool                          `protobuf:"varint,35,opt,name=executable_in_selected_transaction,json=executableInSelectedTransaction,proto3" json:"executable_in_selected_transaction,omitempty"`
+	PlanCacheStatistics                        *QueryPlanCacheStatistics     `protobuf:"bytes,36,opt,name=plan_cache_statistics,json=planCacheStatistics,proto3" json:"plan_cache_statistics,omitempty"`
+	ResolvedSearchProfileId                    string                        `protobuf:"bytes,37,opt,name=resolved_search_profile_id,json=resolvedSearchProfileId,proto3" json:"resolved_search_profile_id,omitempty"`
+	ResolvedSearchProfileVersionId             string                        `protobuf:"bytes,38,opt,name=resolved_search_profile_version_id,json=resolvedSearchProfileVersionId,proto3" json:"resolved_search_profile_version_id,omitempty"`
+	ResolvedSearchProfileStructuralFingerprint []byte                        `protobuf:"bytes,39,opt,name=resolved_search_profile_structural_fingerprint,json=resolvedSearchProfileStructuralFingerprint,proto3" json:"resolved_search_profile_structural_fingerprint,omitempty"`
+	Operators                                  []string                      `protobuf:"bytes,40,rep,name=operators,proto3" json:"operators,omitempty"`
+	unknownFields                              protoimpl.UnknownFields
+	sizeCache                                  protoimpl.SizeCache
 }
 
 func (x *QueryDiagnostics) Reset() {
@@ -2282,6 +2286,34 @@ func (x *QueryDiagnostics) GetExecutableInSelectedTransaction() bool {
 func (x *QueryDiagnostics) GetPlanCacheStatistics() *QueryPlanCacheStatistics {
 	if x != nil {
 		return x.PlanCacheStatistics
+	}
+	return nil
+}
+
+func (x *QueryDiagnostics) GetResolvedSearchProfileId() string {
+	if x != nil {
+		return x.ResolvedSearchProfileId
+	}
+	return ""
+}
+
+func (x *QueryDiagnostics) GetResolvedSearchProfileVersionId() string {
+	if x != nil {
+		return x.ResolvedSearchProfileVersionId
+	}
+	return ""
+}
+
+func (x *QueryDiagnostics) GetResolvedSearchProfileStructuralFingerprint() []byte {
+	if x != nil {
+		return x.ResolvedSearchProfileStructuralFingerprint
+	}
+	return nil
+}
+
+func (x *QueryDiagnostics) GetOperators() []string {
+	if x != nil {
+		return x.Operators
 	}
 	return nil
 }
@@ -4334,9 +4366,15 @@ type QueryRetrievalEvidence struct {
 	//
 	//	*QueryRetrievalEvidence_Vector
 	//	*QueryRetrievalEvidence_Lexical
-	Evidence      isQueryRetrievalEvidence_Evidence `protobuf_oneof:"evidence"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Evidence isQueryRetrievalEvidence_Evidence `protobuf_oneof:"evidence"`
+	// Profile retrieval preserves bounded per-path and fusion evidence after
+	// projection and deduplication. Direct retrieval leaves these fields empty.
+	PathEvidence           []*RetrievalResultPathEvidence `protobuf:"bytes,5,rep,name=path_evidence,json=pathEvidence,proto3" json:"path_evidence,omitempty"`
+	FusionEvidence         *RetrievalFusionEvidence       `protobuf:"bytes,6,opt,name=fusion_evidence,json=fusionEvidence,proto3" json:"fusion_evidence,omitempty"`
+	SearchProfileId        string                         `protobuf:"bytes,7,opt,name=search_profile_id,json=searchProfileId,proto3" json:"search_profile_id,omitempty"`
+	SearchProfileVersionId string                         `protobuf:"bytes,8,opt,name=search_profile_version_id,json=searchProfileVersionId,proto3" json:"search_profile_version_id,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *QueryRetrievalEvidence) Reset() {
@@ -4406,6 +4444,34 @@ func (x *QueryRetrievalEvidence) GetLexical() *LexicalRetrievalEvidence {
 		}
 	}
 	return nil
+}
+
+func (x *QueryRetrievalEvidence) GetPathEvidence() []*RetrievalResultPathEvidence {
+	if x != nil {
+		return x.PathEvidence
+	}
+	return nil
+}
+
+func (x *QueryRetrievalEvidence) GetFusionEvidence() *RetrievalFusionEvidence {
+	if x != nil {
+		return x.FusionEvidence
+	}
+	return nil
+}
+
+func (x *QueryRetrievalEvidence) GetSearchProfileId() string {
+	if x != nil {
+		return x.SearchProfileId
+	}
+	return ""
+}
+
+func (x *QueryRetrievalEvidence) GetSearchProfileVersionId() string {
+	if x != nil {
+		return x.SearchProfileVersionId
+	}
+	return ""
 }
 
 type isQueryRetrievalEvidence_Evidence interface {
@@ -4718,7 +4784,7 @@ const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"\x06misses\x18\x02 \x01(\x04R\x06misses\x12\x1c\n" +
 	"\tevictions\x18\x03 \x01(\x04R\tevictions\x12\x18\n" +
 	"\aentries\x18\x04 \x01(\x04R\aentries\x12%\n" +
-	"\x0eretained_bytes\x18\x05 \x01(\x04R\rretainedBytes\"\x86\r\n" +
+	"\x0eretained_bytes\x18\x05 \x01(\x04R\rretainedBytes\"\x91\x0f\n" +
 	"\x10QueryDiagnostics\x12\x12\n" +
 	"\x04plan\x18\x01 \x01(\tR\x04plan\x12\x18\n" +
 	"\aindexes\x18\x02 \x03(\tR\aindexes\x12\x1b\n" +
@@ -4757,7 +4823,11 @@ const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"\x17resource_limit_evidence\x18! \x03(\v2+.mycel.client.v1.QueryResourceLimitEvidenceR\x15resourceLimitEvidence\x12d\n" +
 	"\x17execution_preconditions\x18\" \x03(\v2+.mycel.client.v1.QueryExecutionPreconditionR\x16executionPreconditions\x12K\n" +
 	"\"executable_in_selected_transaction\x18# \x01(\bR\x1fexecutableInSelectedTransaction\x12]\n" +
-	"\x15plan_cache_statistics\x18$ \x01(\v2).mycel.client.v1.QueryPlanCacheStatisticsR\x13planCacheStatistics\"\xe7\x03\n" +
+	"\x15plan_cache_statistics\x18$ \x01(\v2).mycel.client.v1.QueryPlanCacheStatisticsR\x13planCacheStatistics\x12;\n" +
+	"\x1aresolved_search_profile_id\x18% \x01(\tR\x17resolvedSearchProfileId\x12J\n" +
+	"\"resolved_search_profile_version_id\x18& \x01(\tR\x1eresolvedSearchProfileVersionId\x12b\n" +
+	".resolved_search_profile_structural_fingerprint\x18' \x01(\fR*resolvedSearchProfileStructuralFingerprint\x12\x1c\n" +
+	"\toperators\x18( \x03(\tR\toperators\"\xe7\x03\n" +
 	"\n" +
 	"GraphQuery\x123\n" +
 	"\x05match\x18\x01 \x01(\v2\x1d.mycel.client.v1.GraphPatternR\x05match\x120\n" +
@@ -4894,12 +4964,16 @@ const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"\x0fQueryScoreValue\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\x01R\x05value\"&\n" +
 	"\x0eQueryRankValue\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\rR\x05value\"\x86\x02\n" +
+	"\x05value\x18\x01 \x01(\rR\x05value\"\x93\x04\n" +
 	"\x16QueryRetrievalEvidence\x12\x17\n" +
 	"\apath_id\x18\x01 \x01(\tR\x06pathId\x12<\n" +
 	"\x04kind\x18\x02 \x01(\x0e2(.mycel.common.v1.RetrievalAccessPathKindR\x04kind\x12B\n" +
 	"\x06vector\x18\x03 \x01(\v2(.mycel.client.v1.VectorRetrievalEvidenceH\x00R\x06vector\x12E\n" +
-	"\alexical\x18\x04 \x01(\v2).mycel.client.v1.LexicalRetrievalEvidenceH\x00R\alexicalB\n" +
+	"\alexical\x18\x04 \x01(\v2).mycel.client.v1.LexicalRetrievalEvidenceH\x00R\alexical\x12Q\n" +
+	"\rpath_evidence\x18\x05 \x03(\v2,.mycel.client.v1.RetrievalResultPathEvidenceR\fpathEvidence\x12Q\n" +
+	"\x0ffusion_evidence\x18\x06 \x01(\v2(.mycel.client.v1.RetrievalFusionEvidenceR\x0efusionEvidence\x12*\n" +
+	"\x11search_profile_id\x18\a \x01(\tR\x0fsearchProfileId\x129\n" +
+	"\x19search_profile_version_id\x18\b \x01(\tR\x16searchProfileVersionIdB\n" +
 	"\n" +
 	"\bevidence\"e\n" +
 	"\tPathValue\x12+\n" +
@@ -5011,80 +5085,82 @@ func file_mycel_client_v1_query_proto_rawDescGZIP() []byte {
 var file_mycel_client_v1_query_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
 var file_mycel_client_v1_query_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
 var file_mycel_client_v1_query_proto_goTypes = []any{
-	(QueryResourceKind)(0),             // 0: mycel.client.v1.QueryResourceKind
-	(QueryResourceExhaustionReason)(0), // 1: mycel.client.v1.QueryResourceExhaustionReason
-	(TraversalDirection)(0),            // 2: mycel.client.v1.TraversalDirection
-	(StringPredicateMode)(0),           // 3: mycel.client.v1.StringPredicateMode
-	(AggregateFunction)(0),             // 4: mycel.client.v1.AggregateFunction
-	(ReturnProjectionKind)(0),          // 5: mycel.client.v1.ReturnProjectionKind
-	(SortDirection)(0),                 // 6: mycel.client.v1.SortDirection
-	(*ExecuteQueryRequest)(nil),        // 7: mycel.client.v1.ExecuteQueryRequest
-	(*ExecuteQueryResponse)(nil),       // 8: mycel.client.v1.ExecuteQueryResponse
-	(*ExecuteGQLRequest)(nil),          // 9: mycel.client.v1.ExecuteGQLRequest
-	(*ExecuteGQLResponse)(nil),         // 10: mycel.client.v1.ExecuteGQLResponse
-	(*ExplainQueryRequest)(nil),        // 11: mycel.client.v1.ExplainQueryRequest
-	(*ExplainQueryResponse)(nil),       // 12: mycel.client.v1.ExplainQueryResponse
-	(*ExplainGQLRequest)(nil),          // 13: mycel.client.v1.ExplainGQLRequest
-	(*ExplainGQLResponse)(nil),         // 14: mycel.client.v1.ExplainGQLResponse
-	(*ExecuteGQLScriptRequest)(nil),    // 15: mycel.client.v1.ExecuteGQLScriptRequest
-	(*ExecuteGQLScriptResponse)(nil),   // 16: mycel.client.v1.ExecuteGQLScriptResponse
-	(*GQLStatementResult)(nil),         // 17: mycel.client.v1.GQLStatementResult
-	(*QueryParameterValue)(nil),        // 18: mycel.client.v1.QueryParameterValue
-	(*QueryResourceLimits)(nil),        // 19: mycel.client.v1.QueryResourceLimits
-	(*QueryResult)(nil),                // 20: mycel.client.v1.QueryResult
-	(*ResultGraph)(nil),                // 21: mycel.client.v1.ResultGraph
-	(*QueryCounters)(nil),              // 22: mycel.client.v1.QueryCounters
-	(*QueryResourceLimitEvidence)(nil), // 23: mycel.client.v1.QueryResourceLimitEvidence
-	(*QueryExecutionPrecondition)(nil), // 24: mycel.client.v1.QueryExecutionPrecondition
-	(*QueryPlanCacheStatistics)(nil),   // 25: mycel.client.v1.QueryPlanCacheStatistics
-	(*QueryDiagnostics)(nil),           // 26: mycel.client.v1.QueryDiagnostics
-	(*GraphQuery)(nil),                 // 27: mycel.client.v1.GraphQuery
-	(*GraphPattern)(nil),               // 28: mycel.client.v1.GraphPattern
-	(*NodePattern)(nil),                // 29: mycel.client.v1.NodePattern
-	(*TraversalStep)(nil),              // 30: mycel.client.v1.TraversalStep
-	(*DepthSpec)(nil),                  // 31: mycel.client.v1.DepthSpec
-	(*Expr)(nil),                       // 32: mycel.client.v1.Expr
-	(*BetweenExpr)(nil),                // 33: mycel.client.v1.BetweenExpr
-	(*LessThanExpr)(nil),               // 34: mycel.client.v1.LessThanExpr
-	(*AndExpr)(nil),                    // 35: mycel.client.v1.AndExpr
-	(*OrExpr)(nil),                     // 36: mycel.client.v1.OrExpr
-	(*HasTagExpr)(nil),                 // 37: mycel.client.v1.HasTagExpr
-	(*PropertyExistsExpr)(nil),         // 38: mycel.client.v1.PropertyExistsExpr
-	(*PropertyEqualsExpr)(nil),         // 39: mycel.client.v1.PropertyEqualsExpr
-	(*NullExpr)(nil),                   // 40: mycel.client.v1.NullExpr
-	(*StringPredicateExpr)(nil),        // 41: mycel.client.v1.StringPredicateExpr
-	(*TextSearchExpr)(nil),             // 42: mycel.client.v1.TextSearchExpr
-	(*ValueExpr)(nil),                  // 43: mycel.client.v1.ValueExpr
-	(*PropExpr)(nil),                   // 44: mycel.client.v1.PropExpr
-	(*LiteralExpr)(nil),                // 45: mycel.client.v1.LiteralExpr
-	(*DateExpr)(nil),                   // 46: mycel.client.v1.DateExpr
-	(*CurrentDateExpr)(nil),            // 47: mycel.client.v1.CurrentDateExpr
-	(*ReturnProjection)(nil),           // 48: mycel.client.v1.ReturnProjection
-	(*AggregateArgument)(nil),          // 49: mycel.client.v1.AggregateArgument
-	(*AggregateProjection)(nil),        // 50: mycel.client.v1.AggregateProjection
-	(*OrderSpec)(nil),                  // 51: mycel.client.v1.OrderSpec
-	(*QueryRow)(nil),                   // 52: mycel.client.v1.QueryRow
-	(*QueryValue)(nil),                 // 53: mycel.client.v1.QueryValue
-	(*QueryScoreValue)(nil),            // 54: mycel.client.v1.QueryScoreValue
-	(*QueryRankValue)(nil),             // 55: mycel.client.v1.QueryRankValue
-	(*QueryRetrievalEvidence)(nil),     // 56: mycel.client.v1.QueryRetrievalEvidence
-	(*PathValue)(nil),                  // 57: mycel.client.v1.PathValue
-	(*Tree)(nil),                       // 58: mycel.client.v1.Tree
-	(*TreeNode)(nil),                   // 59: mycel.client.v1.TreeNode
-	nil,                                // 60: mycel.client.v1.ExecuteGQLRequest.ParamsEntry
-	nil,                                // 61: mycel.client.v1.ExplainGQLRequest.ParamsEntry
-	nil,                                // 62: mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry
-	nil,                                // 63: mycel.client.v1.QueryRow.FieldsEntry
-	(*ReadOptions)(nil),                // 64: mycel.client.v1.ReadOptions
-	(*ReadMetadata)(nil),               // 65: mycel.client.v1.ReadMetadata
-	(*structpb.Value)(nil),             // 66: google.protobuf.Value
-	(*TypedQueryVector)(nil),           // 67: mycel.client.v1.TypedQueryVector
-	(*durationpb.Duration)(nil),        // 68: google.protobuf.Duration
-	(*Node)(nil),                       // 69: mycel.client.v1.Node
-	(*Edge)(nil),                       // 70: mycel.client.v1.Edge
-	(v1.RetrievalAccessPathKind)(0),    // 71: mycel.common.v1.RetrievalAccessPathKind
-	(*VectorRetrievalEvidence)(nil),    // 72: mycel.client.v1.VectorRetrievalEvidence
-	(*LexicalRetrievalEvidence)(nil),   // 73: mycel.client.v1.LexicalRetrievalEvidence
+	(QueryResourceKind)(0),              // 0: mycel.client.v1.QueryResourceKind
+	(QueryResourceExhaustionReason)(0),  // 1: mycel.client.v1.QueryResourceExhaustionReason
+	(TraversalDirection)(0),             // 2: mycel.client.v1.TraversalDirection
+	(StringPredicateMode)(0),            // 3: mycel.client.v1.StringPredicateMode
+	(AggregateFunction)(0),              // 4: mycel.client.v1.AggregateFunction
+	(ReturnProjectionKind)(0),           // 5: mycel.client.v1.ReturnProjectionKind
+	(SortDirection)(0),                  // 6: mycel.client.v1.SortDirection
+	(*ExecuteQueryRequest)(nil),         // 7: mycel.client.v1.ExecuteQueryRequest
+	(*ExecuteQueryResponse)(nil),        // 8: mycel.client.v1.ExecuteQueryResponse
+	(*ExecuteGQLRequest)(nil),           // 9: mycel.client.v1.ExecuteGQLRequest
+	(*ExecuteGQLResponse)(nil),          // 10: mycel.client.v1.ExecuteGQLResponse
+	(*ExplainQueryRequest)(nil),         // 11: mycel.client.v1.ExplainQueryRequest
+	(*ExplainQueryResponse)(nil),        // 12: mycel.client.v1.ExplainQueryResponse
+	(*ExplainGQLRequest)(nil),           // 13: mycel.client.v1.ExplainGQLRequest
+	(*ExplainGQLResponse)(nil),          // 14: mycel.client.v1.ExplainGQLResponse
+	(*ExecuteGQLScriptRequest)(nil),     // 15: mycel.client.v1.ExecuteGQLScriptRequest
+	(*ExecuteGQLScriptResponse)(nil),    // 16: mycel.client.v1.ExecuteGQLScriptResponse
+	(*GQLStatementResult)(nil),          // 17: mycel.client.v1.GQLStatementResult
+	(*QueryParameterValue)(nil),         // 18: mycel.client.v1.QueryParameterValue
+	(*QueryResourceLimits)(nil),         // 19: mycel.client.v1.QueryResourceLimits
+	(*QueryResult)(nil),                 // 20: mycel.client.v1.QueryResult
+	(*ResultGraph)(nil),                 // 21: mycel.client.v1.ResultGraph
+	(*QueryCounters)(nil),               // 22: mycel.client.v1.QueryCounters
+	(*QueryResourceLimitEvidence)(nil),  // 23: mycel.client.v1.QueryResourceLimitEvidence
+	(*QueryExecutionPrecondition)(nil),  // 24: mycel.client.v1.QueryExecutionPrecondition
+	(*QueryPlanCacheStatistics)(nil),    // 25: mycel.client.v1.QueryPlanCacheStatistics
+	(*QueryDiagnostics)(nil),            // 26: mycel.client.v1.QueryDiagnostics
+	(*GraphQuery)(nil),                  // 27: mycel.client.v1.GraphQuery
+	(*GraphPattern)(nil),                // 28: mycel.client.v1.GraphPattern
+	(*NodePattern)(nil),                 // 29: mycel.client.v1.NodePattern
+	(*TraversalStep)(nil),               // 30: mycel.client.v1.TraversalStep
+	(*DepthSpec)(nil),                   // 31: mycel.client.v1.DepthSpec
+	(*Expr)(nil),                        // 32: mycel.client.v1.Expr
+	(*BetweenExpr)(nil),                 // 33: mycel.client.v1.BetweenExpr
+	(*LessThanExpr)(nil),                // 34: mycel.client.v1.LessThanExpr
+	(*AndExpr)(nil),                     // 35: mycel.client.v1.AndExpr
+	(*OrExpr)(nil),                      // 36: mycel.client.v1.OrExpr
+	(*HasTagExpr)(nil),                  // 37: mycel.client.v1.HasTagExpr
+	(*PropertyExistsExpr)(nil),          // 38: mycel.client.v1.PropertyExistsExpr
+	(*PropertyEqualsExpr)(nil),          // 39: mycel.client.v1.PropertyEqualsExpr
+	(*NullExpr)(nil),                    // 40: mycel.client.v1.NullExpr
+	(*StringPredicateExpr)(nil),         // 41: mycel.client.v1.StringPredicateExpr
+	(*TextSearchExpr)(nil),              // 42: mycel.client.v1.TextSearchExpr
+	(*ValueExpr)(nil),                   // 43: mycel.client.v1.ValueExpr
+	(*PropExpr)(nil),                    // 44: mycel.client.v1.PropExpr
+	(*LiteralExpr)(nil),                 // 45: mycel.client.v1.LiteralExpr
+	(*DateExpr)(nil),                    // 46: mycel.client.v1.DateExpr
+	(*CurrentDateExpr)(nil),             // 47: mycel.client.v1.CurrentDateExpr
+	(*ReturnProjection)(nil),            // 48: mycel.client.v1.ReturnProjection
+	(*AggregateArgument)(nil),           // 49: mycel.client.v1.AggregateArgument
+	(*AggregateProjection)(nil),         // 50: mycel.client.v1.AggregateProjection
+	(*OrderSpec)(nil),                   // 51: mycel.client.v1.OrderSpec
+	(*QueryRow)(nil),                    // 52: mycel.client.v1.QueryRow
+	(*QueryValue)(nil),                  // 53: mycel.client.v1.QueryValue
+	(*QueryScoreValue)(nil),             // 54: mycel.client.v1.QueryScoreValue
+	(*QueryRankValue)(nil),              // 55: mycel.client.v1.QueryRankValue
+	(*QueryRetrievalEvidence)(nil),      // 56: mycel.client.v1.QueryRetrievalEvidence
+	(*PathValue)(nil),                   // 57: mycel.client.v1.PathValue
+	(*Tree)(nil),                        // 58: mycel.client.v1.Tree
+	(*TreeNode)(nil),                    // 59: mycel.client.v1.TreeNode
+	nil,                                 // 60: mycel.client.v1.ExecuteGQLRequest.ParamsEntry
+	nil,                                 // 61: mycel.client.v1.ExplainGQLRequest.ParamsEntry
+	nil,                                 // 62: mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry
+	nil,                                 // 63: mycel.client.v1.QueryRow.FieldsEntry
+	(*ReadOptions)(nil),                 // 64: mycel.client.v1.ReadOptions
+	(*ReadMetadata)(nil),                // 65: mycel.client.v1.ReadMetadata
+	(*structpb.Value)(nil),              // 66: google.protobuf.Value
+	(*TypedQueryVector)(nil),            // 67: mycel.client.v1.TypedQueryVector
+	(*durationpb.Duration)(nil),         // 68: google.protobuf.Duration
+	(*Node)(nil),                        // 69: mycel.client.v1.Node
+	(*Edge)(nil),                        // 70: mycel.client.v1.Edge
+	(v1.RetrievalAccessPathKind)(0),     // 71: mycel.common.v1.RetrievalAccessPathKind
+	(*VectorRetrievalEvidence)(nil),     // 72: mycel.client.v1.VectorRetrievalEvidence
+	(*LexicalRetrievalEvidence)(nil),    // 73: mycel.client.v1.LexicalRetrievalEvidence
+	(*RetrievalResultPathEvidence)(nil), // 74: mycel.client.v1.RetrievalResultPathEvidence
+	(*RetrievalFusionEvidence)(nil),     // 75: mycel.client.v1.RetrievalFusionEvidence
 }
 var file_mycel_client_v1_query_proto_depIdxs = []int32{
 	27,  // 0: mycel.client.v1.ExecuteQueryRequest.query:type_name -> mycel.client.v1.GraphQuery
@@ -5182,30 +5258,32 @@ var file_mycel_client_v1_query_proto_depIdxs = []int32{
 	71,  // 92: mycel.client.v1.QueryRetrievalEvidence.kind:type_name -> mycel.common.v1.RetrievalAccessPathKind
 	72,  // 93: mycel.client.v1.QueryRetrievalEvidence.vector:type_name -> mycel.client.v1.VectorRetrievalEvidence
 	73,  // 94: mycel.client.v1.QueryRetrievalEvidence.lexical:type_name -> mycel.client.v1.LexicalRetrievalEvidence
-	69,  // 95: mycel.client.v1.PathValue.nodes:type_name -> mycel.client.v1.Node
-	70,  // 96: mycel.client.v1.PathValue.edges:type_name -> mycel.client.v1.Edge
-	59,  // 97: mycel.client.v1.Tree.roots:type_name -> mycel.client.v1.TreeNode
-	69,  // 98: mycel.client.v1.TreeNode.node:type_name -> mycel.client.v1.Node
-	59,  // 99: mycel.client.v1.TreeNode.children:type_name -> mycel.client.v1.TreeNode
-	18,  // 100: mycel.client.v1.ExecuteGQLRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
-	18,  // 101: mycel.client.v1.ExplainGQLRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
-	18,  // 102: mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
-	53,  // 103: mycel.client.v1.QueryRow.FieldsEntry.value:type_name -> mycel.client.v1.QueryValue
-	7,   // 104: mycel.client.v1.QueryService.ExecuteQuery:input_type -> mycel.client.v1.ExecuteQueryRequest
-	9,   // 105: mycel.client.v1.QueryService.ExecuteGQL:input_type -> mycel.client.v1.ExecuteGQLRequest
-	11,  // 106: mycel.client.v1.QueryService.ExplainQuery:input_type -> mycel.client.v1.ExplainQueryRequest
-	13,  // 107: mycel.client.v1.QueryService.ExplainGQL:input_type -> mycel.client.v1.ExplainGQLRequest
-	15,  // 108: mycel.client.v1.QueryService.ExecuteGQLScript:input_type -> mycel.client.v1.ExecuteGQLScriptRequest
-	8,   // 109: mycel.client.v1.QueryService.ExecuteQuery:output_type -> mycel.client.v1.ExecuteQueryResponse
-	10,  // 110: mycel.client.v1.QueryService.ExecuteGQL:output_type -> mycel.client.v1.ExecuteGQLResponse
-	12,  // 111: mycel.client.v1.QueryService.ExplainQuery:output_type -> mycel.client.v1.ExplainQueryResponse
-	14,  // 112: mycel.client.v1.QueryService.ExplainGQL:output_type -> mycel.client.v1.ExplainGQLResponse
-	16,  // 113: mycel.client.v1.QueryService.ExecuteGQLScript:output_type -> mycel.client.v1.ExecuteGQLScriptResponse
-	109, // [109:114] is the sub-list for method output_type
-	104, // [104:109] is the sub-list for method input_type
-	104, // [104:104] is the sub-list for extension type_name
-	104, // [104:104] is the sub-list for extension extendee
-	0,   // [0:104] is the sub-list for field type_name
+	74,  // 95: mycel.client.v1.QueryRetrievalEvidence.path_evidence:type_name -> mycel.client.v1.RetrievalResultPathEvidence
+	75,  // 96: mycel.client.v1.QueryRetrievalEvidence.fusion_evidence:type_name -> mycel.client.v1.RetrievalFusionEvidence
+	69,  // 97: mycel.client.v1.PathValue.nodes:type_name -> mycel.client.v1.Node
+	70,  // 98: mycel.client.v1.PathValue.edges:type_name -> mycel.client.v1.Edge
+	59,  // 99: mycel.client.v1.Tree.roots:type_name -> mycel.client.v1.TreeNode
+	69,  // 100: mycel.client.v1.TreeNode.node:type_name -> mycel.client.v1.Node
+	59,  // 101: mycel.client.v1.TreeNode.children:type_name -> mycel.client.v1.TreeNode
+	18,  // 102: mycel.client.v1.ExecuteGQLRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
+	18,  // 103: mycel.client.v1.ExplainGQLRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
+	18,  // 104: mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
+	53,  // 105: mycel.client.v1.QueryRow.FieldsEntry.value:type_name -> mycel.client.v1.QueryValue
+	7,   // 106: mycel.client.v1.QueryService.ExecuteQuery:input_type -> mycel.client.v1.ExecuteQueryRequest
+	9,   // 107: mycel.client.v1.QueryService.ExecuteGQL:input_type -> mycel.client.v1.ExecuteGQLRequest
+	11,  // 108: mycel.client.v1.QueryService.ExplainQuery:input_type -> mycel.client.v1.ExplainQueryRequest
+	13,  // 109: mycel.client.v1.QueryService.ExplainGQL:input_type -> mycel.client.v1.ExplainGQLRequest
+	15,  // 110: mycel.client.v1.QueryService.ExecuteGQLScript:input_type -> mycel.client.v1.ExecuteGQLScriptRequest
+	8,   // 111: mycel.client.v1.QueryService.ExecuteQuery:output_type -> mycel.client.v1.ExecuteQueryResponse
+	10,  // 112: mycel.client.v1.QueryService.ExecuteGQL:output_type -> mycel.client.v1.ExecuteGQLResponse
+	12,  // 113: mycel.client.v1.QueryService.ExplainQuery:output_type -> mycel.client.v1.ExplainQueryResponse
+	14,  // 114: mycel.client.v1.QueryService.ExplainGQL:output_type -> mycel.client.v1.ExplainGQLResponse
+	16,  // 115: mycel.client.v1.QueryService.ExecuteGQLScript:output_type -> mycel.client.v1.ExecuteGQLScriptResponse
+	111, // [111:116] is the sub-list for method output_type
+	106, // [106:111] is the sub-list for method input_type
+	106, // [106:106] is the sub-list for extension type_name
+	106, // [106:106] is the sub-list for extension extendee
+	0,   // [0:106] is the sub-list for field type_name
 }
 
 func init() { file_mycel_client_v1_query_proto_init() }

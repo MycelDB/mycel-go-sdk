@@ -21,20 +21,24 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	RetrievalService_ExecuteRetrieval_FullMethodName = "/mycel.client.v1.RetrievalService/ExecuteRetrieval"
-	RetrievalService_ExplainRetrieval_FullMethodName = "/mycel.client.v1.RetrievalService/ExplainRetrieval"
+	RetrievalService_ExecuteRetrieval_FullMethodName     = "/mycel.client.v1.RetrievalService/ExecuteRetrieval"
+	RetrievalService_ExplainRetrieval_FullMethodName     = "/mycel.client.v1.RetrievalService/ExplainRetrieval"
+	RetrievalService_ExecuteSearchProfile_FullMethodName = "/mycel.client.v1.RetrievalService/ExecuteSearchProfile"
+	RetrievalService_ExplainSearchProfile_FullMethodName = "/mycel.client.v1.RetrievalService/ExplainSearchProfile"
 )
 
 // RetrievalServiceClient is the client API for RetrievalService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// RetrievalService owns typed vector and lexical execution plus side-effect-
-// free explanation. Composed and Search Profile execution are added only in
-// their owning functional phases.
+// RetrievalService owns direct, composed and reusable Search Profile execution
+// plus side-effect-free explanation. Every form compiles through the same
+// planner and bounded executor.
 type RetrievalServiceClient interface {
 	ExecuteRetrieval(ctx context.Context, in *ExecuteRetrievalRequest, opts ...grpc.CallOption) (*ExecuteRetrievalResponse, error)
 	ExplainRetrieval(ctx context.Context, in *ExplainRetrievalRequest, opts ...grpc.CallOption) (*ExplainRetrievalResponse, error)
+	ExecuteSearchProfile(ctx context.Context, in *ExecuteSearchProfileRequest, opts ...grpc.CallOption) (*ExecuteSearchProfileResponse, error)
+	ExplainSearchProfile(ctx context.Context, in *ExplainSearchProfileRequest, opts ...grpc.CallOption) (*ExplainSearchProfileResponse, error)
 }
 
 type retrievalServiceClient struct {
@@ -65,16 +69,38 @@ func (c *retrievalServiceClient) ExplainRetrieval(ctx context.Context, in *Expla
 	return out, nil
 }
 
+func (c *retrievalServiceClient) ExecuteSearchProfile(ctx context.Context, in *ExecuteSearchProfileRequest, opts ...grpc.CallOption) (*ExecuteSearchProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExecuteSearchProfileResponse)
+	err := c.cc.Invoke(ctx, RetrievalService_ExecuteSearchProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *retrievalServiceClient) ExplainSearchProfile(ctx context.Context, in *ExplainSearchProfileRequest, opts ...grpc.CallOption) (*ExplainSearchProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExplainSearchProfileResponse)
+	err := c.cc.Invoke(ctx, RetrievalService_ExplainSearchProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RetrievalServiceServer is the server API for RetrievalService service.
 // All implementations must embed UnimplementedRetrievalServiceServer
 // for forward compatibility.
 //
-// RetrievalService owns typed vector and lexical execution plus side-effect-
-// free explanation. Composed and Search Profile execution are added only in
-// their owning functional phases.
+// RetrievalService owns direct, composed and reusable Search Profile execution
+// plus side-effect-free explanation. Every form compiles through the same
+// planner and bounded executor.
 type RetrievalServiceServer interface {
 	ExecuteRetrieval(context.Context, *ExecuteRetrievalRequest) (*ExecuteRetrievalResponse, error)
 	ExplainRetrieval(context.Context, *ExplainRetrievalRequest) (*ExplainRetrievalResponse, error)
+	ExecuteSearchProfile(context.Context, *ExecuteSearchProfileRequest) (*ExecuteSearchProfileResponse, error)
+	ExplainSearchProfile(context.Context, *ExplainSearchProfileRequest) (*ExplainSearchProfileResponse, error)
 	mustEmbedUnimplementedRetrievalServiceServer()
 }
 
@@ -90,6 +116,12 @@ func (UnimplementedRetrievalServiceServer) ExecuteRetrieval(context.Context, *Ex
 }
 func (UnimplementedRetrievalServiceServer) ExplainRetrieval(context.Context, *ExplainRetrievalRequest) (*ExplainRetrievalResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ExplainRetrieval not implemented")
+}
+func (UnimplementedRetrievalServiceServer) ExecuteSearchProfile(context.Context, *ExecuteSearchProfileRequest) (*ExecuteSearchProfileResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ExecuteSearchProfile not implemented")
+}
+func (UnimplementedRetrievalServiceServer) ExplainSearchProfile(context.Context, *ExplainSearchProfileRequest) (*ExplainSearchProfileResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ExplainSearchProfile not implemented")
 }
 func (UnimplementedRetrievalServiceServer) mustEmbedUnimplementedRetrievalServiceServer() {}
 func (UnimplementedRetrievalServiceServer) testEmbeddedByValue()                          {}
@@ -148,6 +180,42 @@ func _RetrievalService_ExplainRetrieval_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RetrievalService_ExecuteSearchProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExecuteSearchProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RetrievalServiceServer).ExecuteSearchProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RetrievalService_ExecuteSearchProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RetrievalServiceServer).ExecuteSearchProfile(ctx, req.(*ExecuteSearchProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RetrievalService_ExplainSearchProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExplainSearchProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RetrievalServiceServer).ExplainSearchProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RetrievalService_ExplainSearchProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RetrievalServiceServer).ExplainSearchProfile(ctx, req.(*ExplainSearchProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RetrievalService_ServiceDesc is the grpc.ServiceDesc for RetrievalService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -162,6 +230,14 @@ var RetrievalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ExplainRetrieval",
 			Handler:    _RetrievalService_ExplainRetrieval_Handler,
+		},
+		{
+			MethodName: "ExecuteSearchProfile",
+			Handler:    _RetrievalService_ExecuteSearchProfile_Handler,
+		},
+		{
+			MethodName: "ExplainSearchProfile",
+			Handler:    _RetrievalService_ExplainSearchProfile_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
