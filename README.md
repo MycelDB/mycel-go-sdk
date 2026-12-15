@@ -228,10 +228,30 @@ _ = term
 `AdminClient` exposes generated index and retrieval-maintenance clients plus
 list-all pagination, etag-safe lifecycle helpers, inspect/validate/rebuild/
 compaction/managed-generation/backfill/reconciliation helpers, retry/get,
-reconnectable maintenance operation watching, and cancellation. `ParseStructuredError` preserves unknown
-reasons, retry disposition, and typed retrieval, limit and inference details
-without parsing human-readable messages. Revision and limit evidence is exposed
-as decimal strings to remain lossless across JSON and JavaScript boundaries.
+reconnectable maintenance operation watching, and cancellation.
+
+Phase 11 adds retrieval-storage inspection, digest-bound planning and explicit
+confirmation-gated apply helpers. Apply copies daemon-issued plan evidence and
+requires caller-provided idempotency, backup identity and external-data
+acknowledgement whenever the typed plan requires them:
+
+```go
+inspection, err := admin.InspectRetrievalStorage(ctx, scope)
+if err != nil { panic(err) }
+plan, err := admin.PlanRetrievalStorageAction(ctx, inspection,
+    adminv1.RetrievalStorageAction_RETRIEVAL_STORAGE_ACTION_VALIDATE)
+if err != nil { panic(err) }
+operation, err := admin.ApplyRetrievalStorageAction(ctx, plan,
+    mycel.RetrievalStorageApplyOptions{IdempotencyKey: requestID})
+if err != nil { panic(err) }
+_ = operation
+```
+
+`ParseStructuredError` preserves unknown reasons, retry disposition, and typed
+retrieval, limit and inference details without parsing human-readable messages;
+`StorageCompatibilityDetail` extracts bounded Phase 11 storage evidence.
+Revision and limit evidence is exposed as decimal strings to remain lossless
+across JSON and JavaScript boundaries.
 
 ## Test
 
