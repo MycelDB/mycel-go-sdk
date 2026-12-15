@@ -50,7 +50,8 @@ type AdminClusterServiceClient interface {
 	// ListClusterMembers returns the authoritative admission/membership view.
 	// Token hashes and plaintext token values are never returned.
 	ListClusterMembers(ctx context.Context, in *ListClusterMembersRequest, opts ...grpc.CallOption) (*ListClusterMembersResponse, error)
-	// GetClusterHealth returns an operator-oriented aggregate cluster health summary.
+	// GetClusterHealth returns an operator-oriented health summary. The optional
+	// application-readiness details require the cluster.read capability.
 	GetClusterHealth(ctx context.Context, in *GetClusterHealthRequest, opts ...grpc.CallOption) (*GetClusterHealthResponse, error)
 	// GetClusterRuntimeStatus returns engine-aware clustering runtime status.
 	GetClusterRuntimeStatus(ctx context.Context, in *GetClusterRuntimeStatusRequest, opts ...grpc.CallOption) (*GetClusterRuntimeStatusResponse, error)
@@ -227,7 +228,8 @@ type AdminClusterServiceServer interface {
 	// ListClusterMembers returns the authoritative admission/membership view.
 	// Token hashes and plaintext token values are never returned.
 	ListClusterMembers(context.Context, *ListClusterMembersRequest) (*ListClusterMembersResponse, error)
-	// GetClusterHealth returns an operator-oriented aggregate cluster health summary.
+	// GetClusterHealth returns an operator-oriented health summary. The optional
+	// application-readiness details require the cluster.read capability.
 	GetClusterHealth(context.Context, *GetClusterHealthRequest) (*GetClusterHealthResponse, error)
 	// GetClusterRuntimeStatus returns engine-aware clustering runtime status.
 	GetClusterRuntimeStatus(context.Context, *GetClusterRuntimeStatusRequest) (*GetClusterRuntimeStatusResponse, error)

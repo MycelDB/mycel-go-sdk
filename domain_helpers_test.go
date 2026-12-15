@@ -28,7 +28,7 @@ func (f *fakeDomainServiceClient) GetDomain(ctx context.Context, in *clientv1.Ge
 
 func (f *fakeDomainServiceClient) CreateDomain(ctx context.Context, in *clientv1.CreateDomainRequest, opts ...grpc.CallOption) (*clientv1.CreateDomainResponse, error) {
 	f.createReq = in
-	return &clientv1.CreateDomainResponse{Domain: &clientv1.Domain{SpaceId: in.GetSpaceId(), Key: in.GetKey(), Name: in.GetName(), Description: in.GetDescription(), DiscoveryMode: in.GetDiscoveryMode(), SearchMode: in.GetSearchMode(), SemanticMode: in.GetSemanticMode(), ReadOnly: in.GetReadOnly()}}, nil
+	return &clientv1.CreateDomainResponse{Domain: &clientv1.Domain{SpaceId: in.GetSpaceId(), Key: in.GetKey(), Name: in.GetName(), Description: in.GetDescription(), DiscoveryMode: in.GetDiscoveryMode(), SearchMode: in.GetSearchMode(), ReadOnly: in.GetReadOnly()}}, nil
 }
 
 func (f *fakeDomainServiceClient) UpdateDomain(ctx context.Context, in *clientv1.UpdateDomainRequest, opts ...grpc.CallOption) (*clientv1.UpdateDomainResponse, error) {
@@ -51,10 +51,10 @@ func TestCreateDomainHelperBuildsPolicyRequest(t *testing.T) {
 	if fake.createReq.GetSpaceId() != "space-1" || fake.createReq.GetKey() != "domain-key" || fake.createReq.GetName() != "Domain Name" || fake.createReq.GetDescription() != "description" {
 		t.Fatalf("unexpected CreateDomain request: %+v", fake.createReq)
 	}
-	if fake.createReq.GetDiscoveryMode() != policy.DiscoveryMode || fake.createReq.GetSearchMode() != policy.SearchMode || fake.createReq.GetSemanticMode() != policy.SemanticMode || fake.createReq.GetReadOnly() != policy.ReadOnly {
+	if fake.createReq.GetDiscoveryMode() != policy.DiscoveryMode || fake.createReq.GetSearchMode() != policy.SearchMode || fake.createReq.GetReadOnly() != policy.ReadOnly {
 		t.Fatalf("unexpected CreateDomain policy: %+v", fake.createReq)
 	}
-	if domain.GetDiscoveryMode() != policy.DiscoveryMode || domain.GetSearchMode() != policy.SearchMode || domain.GetSemanticMode() != policy.SemanticMode || domain.GetReadOnly() != policy.ReadOnly {
+	if domain.GetDiscoveryMode() != policy.DiscoveryMode || domain.GetSearchMode() != policy.SearchMode || domain.GetReadOnly() != policy.ReadOnly {
 		t.Fatalf("unexpected returned domain: %+v", domain)
 	}
 }
@@ -74,11 +74,11 @@ func TestUpdateDomainPolicyHelperBuildsRequest(t *testing.T) {
 	if fake.updateReq.GetSpaceId() != "space-1" || fake.updateReq.GetDomainId() != "domain-1" {
 		t.Fatalf("unexpected UpdateDomain request IDs: %+v", fake.updateReq)
 	}
-	if fake.updateReq.GetDomain().GetSpaceId() != "space-1" || fake.updateReq.GetDomain().GetDomainId() != "domain-1" || fake.updateReq.GetDomain().GetDiscoveryMode() != policy.DiscoveryMode || fake.updateReq.GetDomain().GetSearchMode() != policy.SearchMode || fake.updateReq.GetDomain().GetSemanticMode() != policy.SemanticMode || fake.updateReq.GetDomain().GetReadOnly() != policy.ReadOnly {
+	if fake.updateReq.GetDomain().GetSpaceId() != "space-1" || fake.updateReq.GetDomain().GetDomainId() != "domain-1" || fake.updateReq.GetDomain().GetDiscoveryMode() != policy.DiscoveryMode || fake.updateReq.GetDomain().GetSearchMode() != policy.SearchMode || fake.updateReq.GetDomain().GetReadOnly() != policy.ReadOnly {
 		t.Fatalf("unexpected UpdateDomain resource: %+v", fake.updateReq.GetDomain())
 	}
 	paths := fake.updateReq.GetUpdateMask().GetPaths()
-	want := []string{"discovery_mode", "search_mode", "semantic_mode", "read_only"}
+	want := []string{"discovery_mode", "search_mode", "read_only"}
 	if len(paths) != len(want) {
 		t.Fatalf("unexpected update mask: %+v", fake.updateReq.GetUpdateMask())
 	}
@@ -87,7 +87,7 @@ func TestUpdateDomainPolicyHelperBuildsRequest(t *testing.T) {
 			t.Fatalf("unexpected update mask: %+v", fake.updateReq.GetUpdateMask())
 		}
 	}
-	if domain.GetDiscoveryMode() != policy.DiscoveryMode || domain.GetSearchMode() != policy.SearchMode || domain.GetSemanticMode() != policy.SemanticMode || domain.GetReadOnly() != policy.ReadOnly {
+	if domain.GetDiscoveryMode() != policy.DiscoveryMode || domain.GetSearchMode() != policy.SearchMode || domain.GetReadOnly() != policy.ReadOnly {
 		t.Fatalf("unexpected returned domain: %+v", domain)
 	}
 }

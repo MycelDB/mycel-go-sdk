@@ -9,6 +9,7 @@
 package clientv1
 
 import (
+	v1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
@@ -2053,8 +2054,12 @@ func (x *ApplyGraphOperationsResponse) GetResults() []*GraphOperationResult {
 // ReadOptions carries explicit read-consistency options. Stale reads require
 // daemon support and are rejected unless both request and daemon config opt in.
 type ReadOptions struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	AllowStale    bool                   `protobuf:"varint,1,opt,name=allow_stale,json=allowStale,proto3" json:"allow_stale,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	AllowStale bool                   `protobuf:"varint,1,opt,name=allow_stale,json=allowStale,proto3" json:"allow_stale,omitempty"`
+	// read_context selects latest, exact, minimum or read-only-transaction data.
+	// When omitted on an existing transaction-scoped RPC, the transaction's
+	// pinned graph snapshot remains authoritative.
+	ReadContext   *v1.ReadContext `protobuf:"bytes,2,opt,name=read_context,json=readContext,proto3" json:"read_context,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2096,6 +2101,13 @@ func (x *ReadOptions) GetAllowStale() bool {
 	return false
 }
 
+func (x *ReadOptions) GetReadContext() *v1.ReadContext {
+	if x != nil {
+		return x.ReadContext
+	}
+	return nil
+}
+
 // ReadMetadata describes the consistency proof/context for graph-derived reads.
 type ReadMetadata struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -2112,8 +2124,15 @@ type ReadMetadata struct {
 	// an uninterpreted value by clients.
 	RevisionWitness []byte `protobuf:"bytes,9,opt,name=revision_witness,json=revisionWitness,proto3" json:"revision_witness,omitempty"`
 	StaleReason     string `protobuf:"bytes,8,opt,name=stale_reason,json=staleReason,proto3" json:"stale_reason,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Public data revisions are committed consistency-domain transaction
+	// revisions. Raft read/applied indexes above are transitional diagnostics and
+	// must not be used as data revisions.
+	RequestedRevision *v1.DomainRevision       `protobuf:"bytes,10,opt,name=requested_revision,json=requestedRevision,proto3" json:"requested_revision,omitempty"`
+	ServedRevision    *v1.DomainRevision       `protobuf:"bytes,11,opt,name=served_revision,json=servedRevision,proto3" json:"served_revision,omitempty"`
+	VisibleRevision   *v1.DomainRevision       `protobuf:"bytes,12,opt,name=visible_revision,json=visibleRevision,proto3" json:"visible_revision,omitempty"`
+	SecurityEvidence  *v1.ReadSecurityEvidence `protobuf:"bytes,13,opt,name=security_evidence,json=securityEvidence,proto3" json:"security_evidence,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ReadMetadata) Reset() {
@@ -2209,19 +2228,49 @@ func (x *ReadMetadata) GetStaleReason() string {
 	return ""
 }
 
+func (x *ReadMetadata) GetRequestedRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.RequestedRevision
+	}
+	return nil
+}
+
+func (x *ReadMetadata) GetServedRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.ServedRevision
+	}
+	return nil
+}
+
+func (x *ReadMetadata) GetVisibleRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.VisibleRevision
+	}
+	return nil
+}
+
+func (x *ReadMetadata) GetSecurityEvidence() *v1.ReadSecurityEvidence {
+	if x != nil {
+		return x.SecurityEvidence
+	}
+	return nil
+}
+
 // Node is the client-visible graph node representation.
 type Node struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	NodeId        string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
-	DomainId      string                 `protobuf:"bytes,2,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
-	Labels        []string               `protobuf:"bytes,4,rep,name=labels,proto3" json:"labels,omitempty"`
-	Properties    *structpb.Struct       `protobuf:"bytes,5,opt,name=properties,proto3" json:"properties,omitempty"`
-	Payload       *structpb.Struct       `protobuf:"bytes,6,opt,name=payload,proto3" json:"payload,omitempty"`
-	Meta          *structpb.Struct       `protobuf:"bytes,7,opt,name=meta,proto3" json:"meta,omitempty"`
-	CreateTime    *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState     `protogen:"open.v1"`
+	NodeId         string                     `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	DomainId       string                     `protobuf:"bytes,2,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	Labels         []string                   `protobuf:"bytes,4,rep,name=labels,proto3" json:"labels,omitempty"`
+	Properties     *structpb.Struct           `protobuf:"bytes,5,opt,name=properties,proto3" json:"properties,omitempty"`
+	Payload        *structpb.Struct           `protobuf:"bytes,6,opt,name=payload,proto3" json:"payload,omitempty"`
+	Meta           *structpb.Struct           `protobuf:"bytes,7,opt,name=meta,proto3" json:"meta,omitempty"`
+	CreateTime     *timestamppb.Timestamp     `protobuf:"bytes,8,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	UpdateTime     *timestamppb.Timestamp     `protobuf:"bytes,9,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	EntityRevision *v1.DomainRevision         `protobuf:"bytes,10,opt,name=entity_revision,json=entityRevision,proto3" json:"entity_revision,omitempty"`
+	DataRevisions  []*v1.DataRevisionEvidence `protobuf:"bytes,11,rep,name=data_revisions,json=dataRevisions,proto3" json:"data_revisions,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Node) Reset() {
@@ -2310,6 +2359,20 @@ func (x *Node) GetUpdateTime() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Node) GetEntityRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.EntityRevision
+	}
+	return nil
+}
+
+func (x *Node) GetDataRevisions() []*v1.DataRevisionEvidence {
+	if x != nil {
+		return x.DataRevisions
+	}
+	return nil
+}
+
 // NodeCreate is the payload used to create or upsert a node.
 type NodeCreate struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -2390,19 +2453,21 @@ func (x *NodeCreate) GetMeta() *structpb.Struct {
 
 // Edge is the client-visible graph edge representation.
 type Edge struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	EdgeId        string                 `protobuf:"bytes,1,opt,name=edge_id,json=edgeId,proto3" json:"edge_id,omitempty"`
-	DomainId      string                 `protobuf:"bytes,2,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
-	FromNodeId    string                 `protobuf:"bytes,3,opt,name=from_node_id,json=fromNodeId,proto3" json:"from_node_id,omitempty"`
-	ToNodeId      string                 `protobuf:"bytes,4,opt,name=to_node_id,json=toNodeId,proto3" json:"to_node_id,omitempty"`
-	Labels        []string               `protobuf:"bytes,5,rep,name=labels,proto3" json:"labels,omitempty"`
-	Properties    *structpb.Struct       `protobuf:"bytes,6,opt,name=properties,proto3" json:"properties,omitempty"`
-	Payload       *structpb.Struct       `protobuf:"bytes,7,opt,name=payload,proto3" json:"payload,omitempty"`
-	Meta          *structpb.Struct       `protobuf:"bytes,8,opt,name=meta,proto3" json:"meta,omitempty"`
-	CreateTime    *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState     `protogen:"open.v1"`
+	EdgeId         string                     `protobuf:"bytes,1,opt,name=edge_id,json=edgeId,proto3" json:"edge_id,omitempty"`
+	DomainId       string                     `protobuf:"bytes,2,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	FromNodeId     string                     `protobuf:"bytes,3,opt,name=from_node_id,json=fromNodeId,proto3" json:"from_node_id,omitempty"`
+	ToNodeId       string                     `protobuf:"bytes,4,opt,name=to_node_id,json=toNodeId,proto3" json:"to_node_id,omitempty"`
+	Labels         []string                   `protobuf:"bytes,5,rep,name=labels,proto3" json:"labels,omitempty"`
+	Properties     *structpb.Struct           `protobuf:"bytes,6,opt,name=properties,proto3" json:"properties,omitempty"`
+	Payload        *structpb.Struct           `protobuf:"bytes,7,opt,name=payload,proto3" json:"payload,omitempty"`
+	Meta           *structpb.Struct           `protobuf:"bytes,8,opt,name=meta,proto3" json:"meta,omitempty"`
+	CreateTime     *timestamppb.Timestamp     `protobuf:"bytes,9,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	UpdateTime     *timestamppb.Timestamp     `protobuf:"bytes,10,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	EntityRevision *v1.DomainRevision         `protobuf:"bytes,11,opt,name=entity_revision,json=entityRevision,proto3" json:"entity_revision,omitempty"`
+	DataRevisions  []*v1.DataRevisionEvidence `protobuf:"bytes,12,rep,name=data_revisions,json=dataRevisions,proto3" json:"data_revisions,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Edge) Reset() {
@@ -2501,6 +2566,20 @@ func (x *Edge) GetCreateTime() *timestamppb.Timestamp {
 func (x *Edge) GetUpdateTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *Edge) GetEntityRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.EntityRevision
+	}
+	return nil
+}
+
+func (x *Edge) GetDataRevisions() []*v1.DataRevisionEvidence {
+	if x != nil {
+		return x.DataRevisions
 	}
 	return nil
 }
@@ -3728,7 +3807,7 @@ var File_mycel_client_v1_graph_proto protoreflect.FileDescriptor
 
 const file_mycel_client_v1_graph_proto_rawDesc = "" +
 	"\n" +
-	"\x1bmycel/client/v1/graph.proto\x12\x0fmycel.client.v1\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1amycel/client/v1/blob.proto\"\x91\x01\n" +
+	"\x1bmycel/client/v1/graph.proto\x12\x0fmycel.client.v1\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1amycel/client/v1/blob.proto\x1a\x1dmycel/common/v1/derived.proto\x1a\x1emycel/common/v1/revision.proto\"\x91\x01\n" +
 	"\x0eGetNodeRequest\x12%\n" +
 	"\x0etransaction_id\x18\x01 \x01(\tR\rtransactionId\x12\x17\n" +
 	"\anode_id\x18\x02 \x01(\tR\x06nodeId\x12?\n" +
@@ -3859,10 +3938,11 @@ const file_mycel_client_v1_graph_proto_rawDesc = "" +
 	"operations\x18\x02 \x03(\v2\x1f.mycel.client.v1.GraphOperationR\n" +
 	"operations\"_\n" +
 	"\x1cApplyGraphOperationsResponse\x12?\n" +
-	"\aresults\x18\x01 \x03(\v2%.mycel.client.v1.GraphOperationResultR\aresults\".\n" +
+	"\aresults\x18\x01 \x03(\v2%.mycel.client.v1.GraphOperationResultR\aresults\"o\n" +
 	"\vReadOptions\x12\x1f\n" +
 	"\vallow_stale\x18\x01 \x01(\bR\n" +
-	"allowStale\"\xcf\x02\n" +
+	"allowStale\x12?\n" +
+	"\fread_context\x18\x02 \x01(\v2\x1c.mycel.common.v1.ReadContextR\vreadContext\"\x89\x05\n" +
 	"\fReadMetadata\x12 \n" +
 	"\vconsistency\x18\x01 \x01(\tR\vconsistency\x12\"\n" +
 	"\rraft_group_id\x18\x02 \x01(\tR\vraftGroupId\x12$\n" +
@@ -3873,7 +3953,12 @@ const file_mycel_client_v1_graph_proto_rawDesc = "" +
 	"\x11observed_revision\x18\x06 \x01(\x03R\x10observedRevision\x12\x14\n" +
 	"\x05stale\x18\a \x01(\bR\x05stale\x12)\n" +
 	"\x10revision_witness\x18\t \x01(\fR\x0frevisionWitness\x12!\n" +
-	"\fstale_reason\x18\b \x01(\tR\vstaleReason\"\xe7\x02\n" +
+	"\fstale_reason\x18\b \x01(\tR\vstaleReason\x12N\n" +
+	"\x12requested_revision\x18\n" +
+	" \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x11requestedRevision\x12H\n" +
+	"\x0fserved_revision\x18\v \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x0eservedRevision\x12J\n" +
+	"\x10visible_revision\x18\f \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x0fvisibleRevision\x12R\n" +
+	"\x11security_evidence\x18\r \x01(\v2%.mycel.common.v1.ReadSecurityEvidenceR\x10securityEvidence\"\xff\x03\n" +
 	"\x04Node\x12\x17\n" +
 	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12\x1b\n" +
 	"\tdomain_id\x18\x02 \x01(\tR\bdomainId\x12\x16\n" +
@@ -3886,7 +3971,10 @@ const file_mycel_client_v1_graph_proto_rawDesc = "" +
 	"\vcreate_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\x12;\n" +
 	"\vupdate_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"\xe7\x01\n" +
+	"updateTime\x12H\n" +
+	"\x0fentity_revision\x18\n" +
+	" \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x0eentityRevision\x12L\n" +
+	"\x0edata_revisions\x18\v \x03(\v2%.mycel.common.v1.DataRevisionEvidenceR\rdataRevisions\"\xe7\x01\n" +
 	"\n" +
 	"NodeCreate\x12\x1c\n" +
 	"\anode_id\x18\x01 \x01(\tH\x00R\x06nodeId\x88\x01\x01\x12\x16\n" +
@@ -3897,7 +3985,7 @@ const file_mycel_client_v1_graph_proto_rawDesc = "" +
 	"\apayload\x18\x05 \x01(\v2\x17.google.protobuf.StructR\apayload\x12+\n" +
 	"\x04meta\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x04metaB\n" +
 	"\n" +
-	"\b_node_id\"\xa7\x03\n" +
+	"\b_node_id\"\xbf\x04\n" +
 	"\x04Edge\x12\x17\n" +
 	"\aedge_id\x18\x01 \x01(\tR\x06edgeId\x12\x1b\n" +
 	"\tdomain_id\x18\x02 \x01(\tR\bdomainId\x12 \n" +
@@ -3915,7 +4003,9 @@ const file_mycel_client_v1_graph_proto_rawDesc = "" +
 	"createTime\x12;\n" +
 	"\vupdate_time\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"\xa7\x02\n" +
+	"updateTime\x12H\n" +
+	"\x0fentity_revision\x18\v \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x0eentityRevision\x12L\n" +
+	"\x0edata_revisions\x18\f \x03(\v2%.mycel.common.v1.DataRevisionEvidenceR\rdataRevisions\"\xa7\x02\n" +
 	"\n" +
 	"EdgeCreate\x12\x1c\n" +
 	"\aedge_id\x18\x01 \x01(\tH\x00R\x06edgeId\x88\x01\x01\x12 \n" +
@@ -4127,7 +4217,11 @@ var file_mycel_client_v1_graph_proto_goTypes = []any{
 	(*structpb.Struct)(nil),              // 57: google.protobuf.Struct
 	(*Blob)(nil),                         // 58: mycel.client.v1.Blob
 	(*fieldmaskpb.FieldMask)(nil),        // 59: google.protobuf.FieldMask
-	(*timestamppb.Timestamp)(nil),        // 60: google.protobuf.Timestamp
+	(*v1.ReadContext)(nil),               // 60: mycel.common.v1.ReadContext
+	(*v1.DomainRevision)(nil),            // 61: mycel.common.v1.DomainRevision
+	(*v1.ReadSecurityEvidence)(nil),      // 62: mycel.common.v1.ReadSecurityEvidence
+	(*timestamppb.Timestamp)(nil),        // 63: google.protobuf.Timestamp
+	(*v1.DataRevisionEvidence)(nil),      // 64: mycel.common.v1.DataRevisionEvidence
 }
 var file_mycel_client_v1_graph_proto_depIdxs = []int32{
 	36,  // 0: mycel.client.v1.GetNodeRequest.read_options:type_name -> mycel.client.v1.ReadOptions
@@ -4170,94 +4264,103 @@ var file_mycel_client_v1_graph_proto_depIdxs = []int32{
 	40,  // 37: mycel.client.v1.ReorderChildrenResponse.contains_edges:type_name -> mycel.client.v1.Edge
 	42,  // 38: mycel.client.v1.ApplyGraphOperationsRequest.operations:type_name -> mycel.client.v1.GraphOperation
 	43,  // 39: mycel.client.v1.ApplyGraphOperationsResponse.results:type_name -> mycel.client.v1.GraphOperationResult
-	57,  // 40: mycel.client.v1.Node.properties:type_name -> google.protobuf.Struct
-	57,  // 41: mycel.client.v1.Node.payload:type_name -> google.protobuf.Struct
-	57,  // 42: mycel.client.v1.Node.meta:type_name -> google.protobuf.Struct
-	60,  // 43: mycel.client.v1.Node.create_time:type_name -> google.protobuf.Timestamp
-	60,  // 44: mycel.client.v1.Node.update_time:type_name -> google.protobuf.Timestamp
-	57,  // 45: mycel.client.v1.NodeCreate.properties:type_name -> google.protobuf.Struct
-	57,  // 46: mycel.client.v1.NodeCreate.payload:type_name -> google.protobuf.Struct
-	57,  // 47: mycel.client.v1.NodeCreate.meta:type_name -> google.protobuf.Struct
-	57,  // 48: mycel.client.v1.Edge.properties:type_name -> google.protobuf.Struct
-	57,  // 49: mycel.client.v1.Edge.payload:type_name -> google.protobuf.Struct
-	57,  // 50: mycel.client.v1.Edge.meta:type_name -> google.protobuf.Struct
-	60,  // 51: mycel.client.v1.Edge.create_time:type_name -> google.protobuf.Timestamp
-	60,  // 52: mycel.client.v1.Edge.update_time:type_name -> google.protobuf.Timestamp
-	57,  // 53: mycel.client.v1.EdgeCreate.properties:type_name -> google.protobuf.Struct
-	57,  // 54: mycel.client.v1.EdgeCreate.payload:type_name -> google.protobuf.Struct
-	57,  // 55: mycel.client.v1.EdgeCreate.meta:type_name -> google.protobuf.Struct
-	39,  // 56: mycel.client.v1.GraphOperation.create_node:type_name -> mycel.client.v1.NodeCreate
-	44,  // 57: mycel.client.v1.GraphOperation.update_node:type_name -> mycel.client.v1.NodeUpdate
-	45,  // 58: mycel.client.v1.GraphOperation.upsert_node:type_name -> mycel.client.v1.NodeUpsert
-	46,  // 59: mycel.client.v1.GraphOperation.delete_node:type_name -> mycel.client.v1.NodeDelete
-	41,  // 60: mycel.client.v1.GraphOperation.create_edge:type_name -> mycel.client.v1.EdgeCreate
-	48,  // 61: mycel.client.v1.GraphOperation.update_edge:type_name -> mycel.client.v1.EdgeUpdate
-	49,  // 62: mycel.client.v1.GraphOperation.delete_edge:type_name -> mycel.client.v1.EdgeDelete
-	51,  // 63: mycel.client.v1.GraphOperation.move_subtree:type_name -> mycel.client.v1.SubtreeMove
-	52,  // 64: mycel.client.v1.GraphOperation.reorder_children:type_name -> mycel.client.v1.ChildrenReorder
-	54,  // 65: mycel.client.v1.GraphOperation.replace_references:type_name -> mycel.client.v1.ReferencesReplace
-	38,  // 66: mycel.client.v1.GraphOperationResult.created_node:type_name -> mycel.client.v1.Node
-	38,  // 67: mycel.client.v1.GraphOperationResult.updated_node:type_name -> mycel.client.v1.Node
-	38,  // 68: mycel.client.v1.GraphOperationResult.upserted_node:type_name -> mycel.client.v1.Node
-	47,  // 69: mycel.client.v1.GraphOperationResult.deleted_node:type_name -> mycel.client.v1.NodeDeleteResult
-	40,  // 70: mycel.client.v1.GraphOperationResult.created_edge:type_name -> mycel.client.v1.Edge
-	40,  // 71: mycel.client.v1.GraphOperationResult.updated_edge:type_name -> mycel.client.v1.Edge
-	50,  // 72: mycel.client.v1.GraphOperationResult.deleted_edge:type_name -> mycel.client.v1.EdgeDeleteResult
-	40,  // 73: mycel.client.v1.GraphOperationResult.moved_subtree_edge:type_name -> mycel.client.v1.Edge
-	53,  // 74: mycel.client.v1.GraphOperationResult.reordered_children:type_name -> mycel.client.v1.ChildrenReorderResult
-	56,  // 75: mycel.client.v1.GraphOperationResult.replaced_references:type_name -> mycel.client.v1.ReferencesReplaceResult
-	38,  // 76: mycel.client.v1.NodeUpdate.node:type_name -> mycel.client.v1.Node
-	59,  // 77: mycel.client.v1.NodeUpdate.update_mask:type_name -> google.protobuf.FieldMask
-	39,  // 78: mycel.client.v1.NodeUpsert.node:type_name -> mycel.client.v1.NodeCreate
-	40,  // 79: mycel.client.v1.EdgeUpdate.edge:type_name -> mycel.client.v1.Edge
-	59,  // 80: mycel.client.v1.EdgeUpdate.update_mask:type_name -> google.protobuf.FieldMask
-	40,  // 81: mycel.client.v1.ChildrenReorderResult.contains_edges:type_name -> mycel.client.v1.Edge
-	55,  // 82: mycel.client.v1.ReferencesReplace.targets:type_name -> mycel.client.v1.ReferenceTarget
-	0,   // 83: mycel.client.v1.ReferencesReplace.mode:type_name -> mycel.client.v1.ReferenceReplacementMode
-	57,  // 84: mycel.client.v1.ReferenceTarget.properties:type_name -> google.protobuf.Struct
-	57,  // 85: mycel.client.v1.ReferenceTarget.payload:type_name -> google.protobuf.Struct
-	57,  // 86: mycel.client.v1.ReferenceTarget.meta:type_name -> google.protobuf.Struct
-	40,  // 87: mycel.client.v1.ReferencesReplaceResult.added_edges:type_name -> mycel.client.v1.Edge
-	40,  // 88: mycel.client.v1.ReferencesReplaceResult.updated_edges:type_name -> mycel.client.v1.Edge
-	1,   // 89: mycel.client.v1.GraphService.GetNode:input_type -> mycel.client.v1.GetNodeRequest
-	3,   // 90: mycel.client.v1.GraphService.ListNodes:input_type -> mycel.client.v1.ListNodesRequest
-	5,   // 91: mycel.client.v1.GraphService.CreateNode:input_type -> mycel.client.v1.CreateNodeRequest
-	7,   // 92: mycel.client.v1.GraphService.CreateBlobNode:input_type -> mycel.client.v1.CreateBlobNodeRequest
-	10,  // 93: mycel.client.v1.GraphService.UpdateNode:input_type -> mycel.client.v1.UpdateNodeRequest
-	12,  // 94: mycel.client.v1.GraphService.UpsertNode:input_type -> mycel.client.v1.UpsertNodeRequest
-	14,  // 95: mycel.client.v1.GraphService.DeleteNode:input_type -> mycel.client.v1.DeleteNodeRequest
-	16,  // 96: mycel.client.v1.GraphService.GetEdge:input_type -> mycel.client.v1.GetEdgeRequest
-	18,  // 97: mycel.client.v1.GraphService.ListEdges:input_type -> mycel.client.v1.ListEdgesRequest
-	20,  // 98: mycel.client.v1.GraphService.CreateEdge:input_type -> mycel.client.v1.CreateEdgeRequest
-	22,  // 99: mycel.client.v1.GraphService.UpdateEdge:input_type -> mycel.client.v1.UpdateEdgeRequest
-	24,  // 100: mycel.client.v1.GraphService.DeleteEdge:input_type -> mycel.client.v1.DeleteEdgeRequest
-	26,  // 101: mycel.client.v1.GraphService.ListChildren:input_type -> mycel.client.v1.ListChildrenRequest
-	28,  // 102: mycel.client.v1.GraphService.GetParent:input_type -> mycel.client.v1.GetParentRequest
-	30,  // 103: mycel.client.v1.GraphService.MoveSubtree:input_type -> mycel.client.v1.MoveSubtreeRequest
-	32,  // 104: mycel.client.v1.GraphService.ReorderChildren:input_type -> mycel.client.v1.ReorderChildrenRequest
-	34,  // 105: mycel.client.v1.GraphService.ApplyGraphOperations:input_type -> mycel.client.v1.ApplyGraphOperationsRequest
-	2,   // 106: mycel.client.v1.GraphService.GetNode:output_type -> mycel.client.v1.GetNodeResponse
-	4,   // 107: mycel.client.v1.GraphService.ListNodes:output_type -> mycel.client.v1.ListNodesResponse
-	6,   // 108: mycel.client.v1.GraphService.CreateNode:output_type -> mycel.client.v1.CreateNodeResponse
-	9,   // 109: mycel.client.v1.GraphService.CreateBlobNode:output_type -> mycel.client.v1.CreateBlobNodeResponse
-	11,  // 110: mycel.client.v1.GraphService.UpdateNode:output_type -> mycel.client.v1.UpdateNodeResponse
-	13,  // 111: mycel.client.v1.GraphService.UpsertNode:output_type -> mycel.client.v1.UpsertNodeResponse
-	15,  // 112: mycel.client.v1.GraphService.DeleteNode:output_type -> mycel.client.v1.DeleteNodeResponse
-	17,  // 113: mycel.client.v1.GraphService.GetEdge:output_type -> mycel.client.v1.GetEdgeResponse
-	19,  // 114: mycel.client.v1.GraphService.ListEdges:output_type -> mycel.client.v1.ListEdgesResponse
-	21,  // 115: mycel.client.v1.GraphService.CreateEdge:output_type -> mycel.client.v1.CreateEdgeResponse
-	23,  // 116: mycel.client.v1.GraphService.UpdateEdge:output_type -> mycel.client.v1.UpdateEdgeResponse
-	25,  // 117: mycel.client.v1.GraphService.DeleteEdge:output_type -> mycel.client.v1.DeleteEdgeResponse
-	27,  // 118: mycel.client.v1.GraphService.ListChildren:output_type -> mycel.client.v1.ListChildrenResponse
-	29,  // 119: mycel.client.v1.GraphService.GetParent:output_type -> mycel.client.v1.GetParentResponse
-	31,  // 120: mycel.client.v1.GraphService.MoveSubtree:output_type -> mycel.client.v1.MoveSubtreeResponse
-	33,  // 121: mycel.client.v1.GraphService.ReorderChildren:output_type -> mycel.client.v1.ReorderChildrenResponse
-	35,  // 122: mycel.client.v1.GraphService.ApplyGraphOperations:output_type -> mycel.client.v1.ApplyGraphOperationsResponse
-	106, // [106:123] is the sub-list for method output_type
-	89,  // [89:106] is the sub-list for method input_type
-	89,  // [89:89] is the sub-list for extension type_name
-	89,  // [89:89] is the sub-list for extension extendee
-	0,   // [0:89] is the sub-list for field type_name
+	60,  // 40: mycel.client.v1.ReadOptions.read_context:type_name -> mycel.common.v1.ReadContext
+	61,  // 41: mycel.client.v1.ReadMetadata.requested_revision:type_name -> mycel.common.v1.DomainRevision
+	61,  // 42: mycel.client.v1.ReadMetadata.served_revision:type_name -> mycel.common.v1.DomainRevision
+	61,  // 43: mycel.client.v1.ReadMetadata.visible_revision:type_name -> mycel.common.v1.DomainRevision
+	62,  // 44: mycel.client.v1.ReadMetadata.security_evidence:type_name -> mycel.common.v1.ReadSecurityEvidence
+	57,  // 45: mycel.client.v1.Node.properties:type_name -> google.protobuf.Struct
+	57,  // 46: mycel.client.v1.Node.payload:type_name -> google.protobuf.Struct
+	57,  // 47: mycel.client.v1.Node.meta:type_name -> google.protobuf.Struct
+	63,  // 48: mycel.client.v1.Node.create_time:type_name -> google.protobuf.Timestamp
+	63,  // 49: mycel.client.v1.Node.update_time:type_name -> google.protobuf.Timestamp
+	61,  // 50: mycel.client.v1.Node.entity_revision:type_name -> mycel.common.v1.DomainRevision
+	64,  // 51: mycel.client.v1.Node.data_revisions:type_name -> mycel.common.v1.DataRevisionEvidence
+	57,  // 52: mycel.client.v1.NodeCreate.properties:type_name -> google.protobuf.Struct
+	57,  // 53: mycel.client.v1.NodeCreate.payload:type_name -> google.protobuf.Struct
+	57,  // 54: mycel.client.v1.NodeCreate.meta:type_name -> google.protobuf.Struct
+	57,  // 55: mycel.client.v1.Edge.properties:type_name -> google.protobuf.Struct
+	57,  // 56: mycel.client.v1.Edge.payload:type_name -> google.protobuf.Struct
+	57,  // 57: mycel.client.v1.Edge.meta:type_name -> google.protobuf.Struct
+	63,  // 58: mycel.client.v1.Edge.create_time:type_name -> google.protobuf.Timestamp
+	63,  // 59: mycel.client.v1.Edge.update_time:type_name -> google.protobuf.Timestamp
+	61,  // 60: mycel.client.v1.Edge.entity_revision:type_name -> mycel.common.v1.DomainRevision
+	64,  // 61: mycel.client.v1.Edge.data_revisions:type_name -> mycel.common.v1.DataRevisionEvidence
+	57,  // 62: mycel.client.v1.EdgeCreate.properties:type_name -> google.protobuf.Struct
+	57,  // 63: mycel.client.v1.EdgeCreate.payload:type_name -> google.protobuf.Struct
+	57,  // 64: mycel.client.v1.EdgeCreate.meta:type_name -> google.protobuf.Struct
+	39,  // 65: mycel.client.v1.GraphOperation.create_node:type_name -> mycel.client.v1.NodeCreate
+	44,  // 66: mycel.client.v1.GraphOperation.update_node:type_name -> mycel.client.v1.NodeUpdate
+	45,  // 67: mycel.client.v1.GraphOperation.upsert_node:type_name -> mycel.client.v1.NodeUpsert
+	46,  // 68: mycel.client.v1.GraphOperation.delete_node:type_name -> mycel.client.v1.NodeDelete
+	41,  // 69: mycel.client.v1.GraphOperation.create_edge:type_name -> mycel.client.v1.EdgeCreate
+	48,  // 70: mycel.client.v1.GraphOperation.update_edge:type_name -> mycel.client.v1.EdgeUpdate
+	49,  // 71: mycel.client.v1.GraphOperation.delete_edge:type_name -> mycel.client.v1.EdgeDelete
+	51,  // 72: mycel.client.v1.GraphOperation.move_subtree:type_name -> mycel.client.v1.SubtreeMove
+	52,  // 73: mycel.client.v1.GraphOperation.reorder_children:type_name -> mycel.client.v1.ChildrenReorder
+	54,  // 74: mycel.client.v1.GraphOperation.replace_references:type_name -> mycel.client.v1.ReferencesReplace
+	38,  // 75: mycel.client.v1.GraphOperationResult.created_node:type_name -> mycel.client.v1.Node
+	38,  // 76: mycel.client.v1.GraphOperationResult.updated_node:type_name -> mycel.client.v1.Node
+	38,  // 77: mycel.client.v1.GraphOperationResult.upserted_node:type_name -> mycel.client.v1.Node
+	47,  // 78: mycel.client.v1.GraphOperationResult.deleted_node:type_name -> mycel.client.v1.NodeDeleteResult
+	40,  // 79: mycel.client.v1.GraphOperationResult.created_edge:type_name -> mycel.client.v1.Edge
+	40,  // 80: mycel.client.v1.GraphOperationResult.updated_edge:type_name -> mycel.client.v1.Edge
+	50,  // 81: mycel.client.v1.GraphOperationResult.deleted_edge:type_name -> mycel.client.v1.EdgeDeleteResult
+	40,  // 82: mycel.client.v1.GraphOperationResult.moved_subtree_edge:type_name -> mycel.client.v1.Edge
+	53,  // 83: mycel.client.v1.GraphOperationResult.reordered_children:type_name -> mycel.client.v1.ChildrenReorderResult
+	56,  // 84: mycel.client.v1.GraphOperationResult.replaced_references:type_name -> mycel.client.v1.ReferencesReplaceResult
+	38,  // 85: mycel.client.v1.NodeUpdate.node:type_name -> mycel.client.v1.Node
+	59,  // 86: mycel.client.v1.NodeUpdate.update_mask:type_name -> google.protobuf.FieldMask
+	39,  // 87: mycel.client.v1.NodeUpsert.node:type_name -> mycel.client.v1.NodeCreate
+	40,  // 88: mycel.client.v1.EdgeUpdate.edge:type_name -> mycel.client.v1.Edge
+	59,  // 89: mycel.client.v1.EdgeUpdate.update_mask:type_name -> google.protobuf.FieldMask
+	40,  // 90: mycel.client.v1.ChildrenReorderResult.contains_edges:type_name -> mycel.client.v1.Edge
+	55,  // 91: mycel.client.v1.ReferencesReplace.targets:type_name -> mycel.client.v1.ReferenceTarget
+	0,   // 92: mycel.client.v1.ReferencesReplace.mode:type_name -> mycel.client.v1.ReferenceReplacementMode
+	57,  // 93: mycel.client.v1.ReferenceTarget.properties:type_name -> google.protobuf.Struct
+	57,  // 94: mycel.client.v1.ReferenceTarget.payload:type_name -> google.protobuf.Struct
+	57,  // 95: mycel.client.v1.ReferenceTarget.meta:type_name -> google.protobuf.Struct
+	40,  // 96: mycel.client.v1.ReferencesReplaceResult.added_edges:type_name -> mycel.client.v1.Edge
+	40,  // 97: mycel.client.v1.ReferencesReplaceResult.updated_edges:type_name -> mycel.client.v1.Edge
+	1,   // 98: mycel.client.v1.GraphService.GetNode:input_type -> mycel.client.v1.GetNodeRequest
+	3,   // 99: mycel.client.v1.GraphService.ListNodes:input_type -> mycel.client.v1.ListNodesRequest
+	5,   // 100: mycel.client.v1.GraphService.CreateNode:input_type -> mycel.client.v1.CreateNodeRequest
+	7,   // 101: mycel.client.v1.GraphService.CreateBlobNode:input_type -> mycel.client.v1.CreateBlobNodeRequest
+	10,  // 102: mycel.client.v1.GraphService.UpdateNode:input_type -> mycel.client.v1.UpdateNodeRequest
+	12,  // 103: mycel.client.v1.GraphService.UpsertNode:input_type -> mycel.client.v1.UpsertNodeRequest
+	14,  // 104: mycel.client.v1.GraphService.DeleteNode:input_type -> mycel.client.v1.DeleteNodeRequest
+	16,  // 105: mycel.client.v1.GraphService.GetEdge:input_type -> mycel.client.v1.GetEdgeRequest
+	18,  // 106: mycel.client.v1.GraphService.ListEdges:input_type -> mycel.client.v1.ListEdgesRequest
+	20,  // 107: mycel.client.v1.GraphService.CreateEdge:input_type -> mycel.client.v1.CreateEdgeRequest
+	22,  // 108: mycel.client.v1.GraphService.UpdateEdge:input_type -> mycel.client.v1.UpdateEdgeRequest
+	24,  // 109: mycel.client.v1.GraphService.DeleteEdge:input_type -> mycel.client.v1.DeleteEdgeRequest
+	26,  // 110: mycel.client.v1.GraphService.ListChildren:input_type -> mycel.client.v1.ListChildrenRequest
+	28,  // 111: mycel.client.v1.GraphService.GetParent:input_type -> mycel.client.v1.GetParentRequest
+	30,  // 112: mycel.client.v1.GraphService.MoveSubtree:input_type -> mycel.client.v1.MoveSubtreeRequest
+	32,  // 113: mycel.client.v1.GraphService.ReorderChildren:input_type -> mycel.client.v1.ReorderChildrenRequest
+	34,  // 114: mycel.client.v1.GraphService.ApplyGraphOperations:input_type -> mycel.client.v1.ApplyGraphOperationsRequest
+	2,   // 115: mycel.client.v1.GraphService.GetNode:output_type -> mycel.client.v1.GetNodeResponse
+	4,   // 116: mycel.client.v1.GraphService.ListNodes:output_type -> mycel.client.v1.ListNodesResponse
+	6,   // 117: mycel.client.v1.GraphService.CreateNode:output_type -> mycel.client.v1.CreateNodeResponse
+	9,   // 118: mycel.client.v1.GraphService.CreateBlobNode:output_type -> mycel.client.v1.CreateBlobNodeResponse
+	11,  // 119: mycel.client.v1.GraphService.UpdateNode:output_type -> mycel.client.v1.UpdateNodeResponse
+	13,  // 120: mycel.client.v1.GraphService.UpsertNode:output_type -> mycel.client.v1.UpsertNodeResponse
+	15,  // 121: mycel.client.v1.GraphService.DeleteNode:output_type -> mycel.client.v1.DeleteNodeResponse
+	17,  // 122: mycel.client.v1.GraphService.GetEdge:output_type -> mycel.client.v1.GetEdgeResponse
+	19,  // 123: mycel.client.v1.GraphService.ListEdges:output_type -> mycel.client.v1.ListEdgesResponse
+	21,  // 124: mycel.client.v1.GraphService.CreateEdge:output_type -> mycel.client.v1.CreateEdgeResponse
+	23,  // 125: mycel.client.v1.GraphService.UpdateEdge:output_type -> mycel.client.v1.UpdateEdgeResponse
+	25,  // 126: mycel.client.v1.GraphService.DeleteEdge:output_type -> mycel.client.v1.DeleteEdgeResponse
+	27,  // 127: mycel.client.v1.GraphService.ListChildren:output_type -> mycel.client.v1.ListChildrenResponse
+	29,  // 128: mycel.client.v1.GraphService.GetParent:output_type -> mycel.client.v1.GetParentResponse
+	31,  // 129: mycel.client.v1.GraphService.MoveSubtree:output_type -> mycel.client.v1.MoveSubtreeResponse
+	33,  // 130: mycel.client.v1.GraphService.ReorderChildren:output_type -> mycel.client.v1.ReorderChildrenResponse
+	35,  // 131: mycel.client.v1.GraphService.ApplyGraphOperations:output_type -> mycel.client.v1.ApplyGraphOperationsResponse
+	115, // [115:132] is the sub-list for method output_type
+	98,  // [98:115] is the sub-list for method input_type
+	98,  // [98:98] is the sub-list for extension type_name
+	98,  // [98:98] is the sub-list for extension extendee
+	0,   // [0:98] is the sub-list for field type_name
 }
 
 func init() { file_mycel_client_v1_graph_proto_init() }

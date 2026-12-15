@@ -26,6 +26,7 @@ const (
 	AuthService_Logout_FullMethodName                  = "/mycel.common.v1.AuthService/Logout"
 	AuthService_WhoAmI_FullMethodName                  = "/mycel.common.v1.AuthService/WhoAmI"
 	AuthService_GetMyAccess_FullMethodName             = "/mycel.common.v1.AuthService/GetMyAccess"
+	AuthService_GetServerCompatibility_FullMethodName  = "/mycel.common.v1.AuthService/GetServerCompatibility"
 	AuthService_ListAuthSessions_FullMethodName        = "/mycel.common.v1.AuthService/ListAuthSessions"
 	AuthService_RevokeAuthSession_FullMethodName       = "/mycel.common.v1.AuthService/RevokeAuthSession"
 	AuthService_RevokeOtherAuthSessions_FullMethodName = "/mycel.common.v1.AuthService/RevokeOtherAuthSessions"
@@ -45,6 +46,9 @@ type AuthServiceClient interface {
 	Logout(ctx context.Context, in *LogoutRequest, opts ...grpc.CallOption) (*LogoutResponse, error)
 	WhoAmI(ctx context.Context, in *WhoAmIRequest, opts ...grpc.CallOption) (*WhoAmIResponse, error)
 	GetMyAccess(ctx context.Context, in *GetMyAccessRequest, opts ...grpc.CallOption) (*GetMyAccessResponse, error)
+	// GetServerCompatibility returns the authenticated, non-sensitive contract
+	// handshake clients must validate before enabling mutations.
+	GetServerCompatibility(ctx context.Context, in *GetServerCompatibilityRequest, opts ...grpc.CallOption) (*GetServerCompatibilityResponse, error)
 	ListAuthSessions(ctx context.Context, in *ListAuthSessionsRequest, opts ...grpc.CallOption) (*ListAuthSessionsResponse, error)
 	RevokeAuthSession(ctx context.Context, in *RevokeAuthSessionRequest, opts ...grpc.CallOption) (*RevokeAuthSessionResponse, error)
 	RevokeOtherAuthSessions(ctx context.Context, in *RevokeOtherAuthSessionsRequest, opts ...grpc.CallOption) (*RevokeOtherAuthSessionsResponse, error)
@@ -108,6 +112,16 @@ func (c *authServiceClient) GetMyAccess(ctx context.Context, in *GetMyAccessRequ
 	return out, nil
 }
 
+func (c *authServiceClient) GetServerCompatibility(ctx context.Context, in *GetServerCompatibilityRequest, opts ...grpc.CallOption) (*GetServerCompatibilityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetServerCompatibilityResponse)
+	err := c.cc.Invoke(ctx, AuthService_GetServerCompatibility_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *authServiceClient) ListAuthSessions(ctx context.Context, in *ListAuthSessionsRequest, opts ...grpc.CallOption) (*ListAuthSessionsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListAuthSessionsResponse)
@@ -152,6 +166,9 @@ type AuthServiceServer interface {
 	Logout(context.Context, *LogoutRequest) (*LogoutResponse, error)
 	WhoAmI(context.Context, *WhoAmIRequest) (*WhoAmIResponse, error)
 	GetMyAccess(context.Context, *GetMyAccessRequest) (*GetMyAccessResponse, error)
+	// GetServerCompatibility returns the authenticated, non-sensitive contract
+	// handshake clients must validate before enabling mutations.
+	GetServerCompatibility(context.Context, *GetServerCompatibilityRequest) (*GetServerCompatibilityResponse, error)
 	ListAuthSessions(context.Context, *ListAuthSessionsRequest) (*ListAuthSessionsResponse, error)
 	RevokeAuthSession(context.Context, *RevokeAuthSessionRequest) (*RevokeAuthSessionResponse, error)
 	RevokeOtherAuthSessions(context.Context, *RevokeOtherAuthSessionsRequest) (*RevokeOtherAuthSessionsResponse, error)
@@ -179,6 +196,9 @@ func (UnimplementedAuthServiceServer) WhoAmI(context.Context, *WhoAmIRequest) (*
 }
 func (UnimplementedAuthServiceServer) GetMyAccess(context.Context, *GetMyAccessRequest) (*GetMyAccessResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMyAccess not implemented")
+}
+func (UnimplementedAuthServiceServer) GetServerCompatibility(context.Context, *GetServerCompatibilityRequest) (*GetServerCompatibilityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetServerCompatibility not implemented")
 }
 func (UnimplementedAuthServiceServer) ListAuthSessions(context.Context, *ListAuthSessionsRequest) (*ListAuthSessionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListAuthSessions not implemented")
@@ -300,6 +320,24 @@ func _AuthService_GetMyAccess_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AuthService_GetServerCompatibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetServerCompatibilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).GetServerCompatibility(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_GetServerCompatibility_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).GetServerCompatibility(ctx, req.(*GetServerCompatibilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AuthService_ListAuthSessions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListAuthSessionsRequest)
 	if err := dec(in); err != nil {
@@ -380,6 +418,10 @@ var AuthService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMyAccess",
 			Handler:    _AuthService_GetMyAccess_Handler,
+		},
+		{
+			MethodName: "GetServerCompatibility",
+			Handler:    _AuthService_GetServerCompatibility_Handler,
 		},
 		{
 			MethodName: "ListAuthSessions",

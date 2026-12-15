@@ -24,6 +24,8 @@ const (
 	AdminSchemaService_GetDomainSchema_FullMethodName    = "/mycel.admin.v1.AdminSchemaService/GetDomainSchema"
 	AdminSchemaService_DeleteDomainSchema_FullMethodName = "/mycel.admin.v1.AdminSchemaService/DeleteDomainSchema"
 	AdminSchemaService_ValidateSchema_FullMethodName     = "/mycel.admin.v1.AdminSchemaService/ValidateSchema"
+	AdminSchemaService_PlanSchema_FullMethodName         = "/mycel.admin.v1.AdminSchemaService/PlanSchema"
+	AdminSchemaService_ApplySchema_FullMethodName        = "/mycel.admin.v1.AdminSchemaService/ApplySchema"
 )
 
 // AdminSchemaServiceClient is the client API for AdminSchemaService service.
@@ -35,6 +37,8 @@ type AdminSchemaServiceClient interface {
 	GetDomainSchema(ctx context.Context, in *GetDomainSchemaRequest, opts ...grpc.CallOption) (*GetDomainSchemaResponse, error)
 	DeleteDomainSchema(ctx context.Context, in *DeleteDomainSchemaRequest, opts ...grpc.CallOption) (*DeleteDomainSchemaResponse, error)
 	ValidateSchema(ctx context.Context, in *ValidateSchemaRequest, opts ...grpc.CallOption) (*ValidateSchemaResponse, error)
+	PlanSchema(ctx context.Context, in *PlanSchemaRequest, opts ...grpc.CallOption) (*PlanSchemaResponse, error)
+	ApplySchema(ctx context.Context, in *ApplySchemaRequest, opts ...grpc.CallOption) (*ApplySchemaResponse, error)
 }
 
 type adminSchemaServiceClient struct {
@@ -75,6 +79,26 @@ func (c *adminSchemaServiceClient) ValidateSchema(ctx context.Context, in *Valid
 	return out, nil
 }
 
+func (c *adminSchemaServiceClient) PlanSchema(ctx context.Context, in *PlanSchemaRequest, opts ...grpc.CallOption) (*PlanSchemaResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlanSchemaResponse)
+	err := c.cc.Invoke(ctx, AdminSchemaService_PlanSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminSchemaServiceClient) ApplySchema(ctx context.Context, in *ApplySchemaRequest, opts ...grpc.CallOption) (*ApplySchemaResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApplySchemaResponse)
+	err := c.cc.Invoke(ctx, AdminSchemaService_ApplySchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AdminSchemaServiceServer is the server API for AdminSchemaService service.
 // All implementations must embed UnimplementedAdminSchemaServiceServer
 // for forward compatibility.
@@ -84,6 +108,8 @@ type AdminSchemaServiceServer interface {
 	GetDomainSchema(context.Context, *GetDomainSchemaRequest) (*GetDomainSchemaResponse, error)
 	DeleteDomainSchema(context.Context, *DeleteDomainSchemaRequest) (*DeleteDomainSchemaResponse, error)
 	ValidateSchema(context.Context, *ValidateSchemaRequest) (*ValidateSchemaResponse, error)
+	PlanSchema(context.Context, *PlanSchemaRequest) (*PlanSchemaResponse, error)
+	ApplySchema(context.Context, *ApplySchemaRequest) (*ApplySchemaResponse, error)
 	mustEmbedUnimplementedAdminSchemaServiceServer()
 }
 
@@ -102,6 +128,12 @@ func (UnimplementedAdminSchemaServiceServer) DeleteDomainSchema(context.Context,
 }
 func (UnimplementedAdminSchemaServiceServer) ValidateSchema(context.Context, *ValidateSchemaRequest) (*ValidateSchemaResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ValidateSchema not implemented")
+}
+func (UnimplementedAdminSchemaServiceServer) PlanSchema(context.Context, *PlanSchemaRequest) (*PlanSchemaResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlanSchema not implemented")
+}
+func (UnimplementedAdminSchemaServiceServer) ApplySchema(context.Context, *ApplySchemaRequest) (*ApplySchemaResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ApplySchema not implemented")
 }
 func (UnimplementedAdminSchemaServiceServer) mustEmbedUnimplementedAdminSchemaServiceServer() {}
 func (UnimplementedAdminSchemaServiceServer) testEmbeddedByValue()                            {}
@@ -178,6 +210,42 @@ func _AdminSchemaService_ValidateSchema_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminSchemaService_PlanSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlanSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminSchemaServiceServer).PlanSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminSchemaService_PlanSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminSchemaServiceServer).PlanSchema(ctx, req.(*PlanSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminSchemaService_ApplySchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplySchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminSchemaServiceServer).ApplySchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminSchemaService_ApplySchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminSchemaServiceServer).ApplySchema(ctx, req.(*ApplySchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AdminSchemaService_ServiceDesc is the grpc.ServiceDesc for AdminSchemaService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -196,6 +264,14 @@ var AdminSchemaService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ValidateSchema",
 			Handler:    _AdminSchemaService_ValidateSchema_Handler,
+		},
+		{
+			MethodName: "PlanSchema",
+			Handler:    _AdminSchemaService_PlanSchema_Handler,
+		},
+		{
+			MethodName: "ApplySchema",
+			Handler:    _AdminSchemaService_ApplySchema_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

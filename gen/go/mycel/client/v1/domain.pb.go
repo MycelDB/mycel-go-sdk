@@ -130,58 +130,6 @@ func (DomainSearchMode) EnumDescriptor() ([]byte, []int) {
 	return file_mycel_client_v1_domain_proto_rawDescGZIP(), []int{1}
 }
 
-type DomainSemanticMode int32
-
-const (
-	DomainSemanticMode_DOMAIN_SEMANTIC_MODE_UNSPECIFIED   DomainSemanticMode = 0
-	DomainSemanticMode_DOMAIN_SEMANTIC_MODE_NORMAL        DomainSemanticMode = 1
-	DomainSemanticMode_DOMAIN_SEMANTIC_MODE_EXPLICIT_ONLY DomainSemanticMode = 2
-	DomainSemanticMode_DOMAIN_SEMANTIC_MODE_DISABLED      DomainSemanticMode = 3
-)
-
-// Enum value maps for DomainSemanticMode.
-var (
-	DomainSemanticMode_name = map[int32]string{
-		0: "DOMAIN_SEMANTIC_MODE_UNSPECIFIED",
-		1: "DOMAIN_SEMANTIC_MODE_NORMAL",
-		2: "DOMAIN_SEMANTIC_MODE_EXPLICIT_ONLY",
-		3: "DOMAIN_SEMANTIC_MODE_DISABLED",
-	}
-	DomainSemanticMode_value = map[string]int32{
-		"DOMAIN_SEMANTIC_MODE_UNSPECIFIED":   0,
-		"DOMAIN_SEMANTIC_MODE_NORMAL":        1,
-		"DOMAIN_SEMANTIC_MODE_EXPLICIT_ONLY": 2,
-		"DOMAIN_SEMANTIC_MODE_DISABLED":      3,
-	}
-)
-
-func (x DomainSemanticMode) Enum() *DomainSemanticMode {
-	p := new(DomainSemanticMode)
-	*p = x
-	return p
-}
-
-func (x DomainSemanticMode) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (DomainSemanticMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_mycel_client_v1_domain_proto_enumTypes[2].Descriptor()
-}
-
-func (DomainSemanticMode) Type() protoreflect.EnumType {
-	return &file_mycel_client_v1_domain_proto_enumTypes[2]
-}
-
-func (x DomainSemanticMode) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use DomainSemanticMode.Descriptor instead.
-func (DomainSemanticMode) EnumDescriptor() ([]byte, []int) {
-	return file_mycel_client_v1_domain_proto_rawDescGZIP(), []int{2}
-}
-
 type DomainState int32
 
 const (
@@ -212,11 +160,11 @@ func (x DomainState) String() string {
 }
 
 func (DomainState) Descriptor() protoreflect.EnumDescriptor {
-	return file_mycel_client_v1_domain_proto_enumTypes[3].Descriptor()
+	return file_mycel_client_v1_domain_proto_enumTypes[2].Descriptor()
 }
 
 func (DomainState) Type() protoreflect.EnumType {
-	return &file_mycel_client_v1_domain_proto_enumTypes[3]
+	return &file_mycel_client_v1_domain_proto_enumTypes[2]
 }
 
 func (x DomainState) Number() protoreflect.EnumNumber {
@@ -225,7 +173,7 @@ func (x DomainState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DomainState.Descriptor instead.
 func (DomainState) EnumDescriptor() ([]byte, []int) {
-	return file_mycel_client_v1_domain_proto_rawDescGZIP(), []int{3}
+	return file_mycel_client_v1_domain_proto_rawDescGZIP(), []int{2}
 }
 
 type ListDomainsRequest struct {
@@ -464,7 +412,6 @@ type CreateDomainRequest struct {
 	Key           string                 `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
 	DiscoveryMode DomainDiscoveryMode    `protobuf:"varint,5,opt,name=discovery_mode,json=discoveryMode,proto3,enum=mycel.client.v1.DomainDiscoveryMode" json:"discovery_mode,omitempty"`
 	SearchMode    DomainSearchMode       `protobuf:"varint,6,opt,name=search_mode,json=searchMode,proto3,enum=mycel.client.v1.DomainSearchMode" json:"search_mode,omitempty"`
-	SemanticMode  DomainSemanticMode     `protobuf:"varint,7,opt,name=semantic_mode,json=semanticMode,proto3,enum=mycel.client.v1.DomainSemanticMode" json:"semantic_mode,omitempty"`
 	ReadOnly      bool                   `protobuf:"varint,8,opt,name=read_only,json=readOnly,proto3" json:"read_only,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -542,13 +489,6 @@ func (x *CreateDomainRequest) GetSearchMode() DomainSearchMode {
 	return DomainSearchMode_DOMAIN_SEARCH_MODE_UNSPECIFIED
 }
 
-func (x *CreateDomainRequest) GetSemanticMode() DomainSemanticMode {
-	if x != nil {
-		return x.SemanticMode
-	}
-	return DomainSemanticMode_DOMAIN_SEMANTIC_MODE_UNSPECIFIED
-}
-
 func (x *CreateDomainRequest) GetReadOnly() bool {
 	if x != nil {
 		return x.ReadOnly
@@ -608,7 +548,7 @@ type UpdateDomainRequest struct {
 	// this resource and apply only fields listed in update_mask.
 	Domain *Domain `protobuf:"bytes,3,opt,name=domain,proto3" json:"domain,omitempty"`
 	// Mutable field paths currently include "name", "description",
-	// "discovery_mode", "search_mode", "semantic_mode", and "read_only".
+	// "discovery_mode", "search_mode", and "read_only".
 	// The default domain name cannot be changed.
 	UpdateMask    *fieldmaskpb.FieldMask `protobuf:"bytes,4,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -830,8 +770,6 @@ type Domain struct {
 	DiscoveryMode DomainDiscoveryMode `protobuf:"varint,12,opt,name=discovery_mode,json=discoveryMode,proto3,enum=mycel.client.v1.DomainDiscoveryMode" json:"discovery_mode,omitempty"`
 	// Controls whether the domain participates in graph query/search operations.
 	SearchMode DomainSearchMode `protobuf:"varint,13,opt,name=search_mode,json=searchMode,proto3,enum=mycel.client.v1.DomainSearchMode" json:"search_mode,omitempty"`
-	// Controls whether the domain participates in semantic generation and search.
-	SemanticMode DomainSemanticMode `protobuf:"varint,14,opt,name=semantic_mode,json=semanticMode,proto3,enum=mycel.client.v1.DomainSemanticMode" json:"semantic_mode,omitempty"`
 	// Read-only domains reject normal client/user graph mutations. Admin/import
 	// paths may still replace or update read-only domains.
 	ReadOnly      bool `protobuf:"varint,15,opt,name=read_only,json=readOnly,proto3" json:"read_only,omitempty"`
@@ -960,13 +898,6 @@ func (x *Domain) GetSearchMode() DomainSearchMode {
 	return DomainSearchMode_DOMAIN_SEARCH_MODE_UNSPECIFIED
 }
 
-func (x *Domain) GetSemanticMode() DomainSemanticMode {
-	if x != nil {
-		return x.SemanticMode
-	}
-	return DomainSemanticMode_DOMAIN_SEMANTIC_MODE_UNSPECIFIED
-}
-
 func (x *Domain) GetReadOnly() bool {
 	if x != nil {
 		return x.ReadOnly
@@ -993,7 +924,7 @@ const file_mycel_client_v1_domain_proto_rawDesc = "" +
 	"\tdomain_id\x18\x02 \x01(\tR\bdomainId\x12\x10\n" +
 	"\x03key\x18\x03 \x01(\tR\x03key\"D\n" +
 	"\x11GetDomainResponse\x12/\n" +
-	"\x06domain\x18\x01 \x01(\v2\x17.mycel.client.v1.DomainR\x06domain\"\xf0\x02\n" +
+	"\x06domain\x18\x01 \x01(\v2\x17.mycel.client.v1.DomainR\x06domain\"\xbb\x02\n" +
 	"\x13CreateDomainRequest\x12\x19\n" +
 	"\bspace_id\x18\x01 \x01(\tR\aspaceId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
@@ -1001,9 +932,8 @@ const file_mycel_client_v1_domain_proto_rawDesc = "" +
 	"\x03key\x18\x04 \x01(\tR\x03key\x12K\n" +
 	"\x0ediscovery_mode\x18\x05 \x01(\x0e2$.mycel.client.v1.DomainDiscoveryModeR\rdiscoveryMode\x12B\n" +
 	"\vsearch_mode\x18\x06 \x01(\x0e2!.mycel.client.v1.DomainSearchModeR\n" +
-	"searchMode\x12H\n" +
-	"\rsemantic_mode\x18\a \x01(\x0e2#.mycel.client.v1.DomainSemanticModeR\fsemanticMode\x12\x1b\n" +
-	"\tread_only\x18\b \x01(\bR\breadOnly\"G\n" +
+	"searchMode\x12\x1b\n" +
+	"\tread_only\x18\b \x01(\bR\breadOnlyJ\x04\b\a\x10\bR\rsemantic_mode\"G\n" +
 	"\x14CreateDomainResponse\x12/\n" +
 	"\x06domain\x18\x01 \x01(\v2\x17.mycel.client.v1.DomainR\x06domain\"\xbb\x01\n" +
 	"\x13UpdateDomainRequest\x12\x19\n" +
@@ -1017,7 +947,7 @@ const file_mycel_client_v1_domain_proto_rawDesc = "" +
 	"\x13DeleteDomainRequest\x12\x19\n" +
 	"\bspace_id\x18\x01 \x01(\tR\aspaceId\x12\x1b\n" +
 	"\tdomain_id\x18\x02 \x01(\tR\bdomainId\"\x16\n" +
-	"\x14DeleteDomainResponse\"\xa7\x05\n" +
+	"\x14DeleteDomainResponse\"\xf2\x04\n" +
 	"\x06Domain\x12\x19\n" +
 	"\bspace_id\x18\x01 \x01(\tR\aspaceId\x12\x1b\n" +
 	"\tdomain_id\x18\x02 \x01(\tR\bdomainId\x12\x12\n" +
@@ -1035,9 +965,8 @@ const file_mycel_client_v1_domain_proto_rawDesc = "" +
 	"\x03key\x18\v \x01(\tR\x03key\x12K\n" +
 	"\x0ediscovery_mode\x18\f \x01(\x0e2$.mycel.client.v1.DomainDiscoveryModeR\rdiscoveryMode\x12B\n" +
 	"\vsearch_mode\x18\r \x01(\x0e2!.mycel.client.v1.DomainSearchModeR\n" +
-	"searchMode\x12H\n" +
-	"\rsemantic_mode\x18\x0e \x01(\x0e2#.mycel.client.v1.DomainSemanticModeR\fsemanticMode\x12\x1b\n" +
-	"\tread_only\x18\x0f \x01(\bR\breadOnly*\xa9\x01\n" +
+	"searchMode\x12\x1b\n" +
+	"\tread_only\x18\x0f \x01(\bR\breadOnlyJ\x04\b\x0e\x10\x0fR\rsemantic_mode*\xa9\x01\n" +
 	"\x13DomainDiscoveryMode\x12%\n" +
 	"!DOMAIN_DISCOVERY_MODE_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cDOMAIN_DISCOVERY_MODE_NORMAL\x10\x01\x12'\n" +
@@ -1047,12 +976,7 @@ const file_mycel_client_v1_domain_proto_rawDesc = "" +
 	"\x1eDOMAIN_SEARCH_MODE_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19DOMAIN_SEARCH_MODE_NORMAL\x10\x01\x12$\n" +
 	" DOMAIN_SEARCH_MODE_EXPLICIT_ONLY\x10\x02\x12\x1f\n" +
-	"\x1bDOMAIN_SEARCH_MODE_DISABLED\x10\x03*\xa6\x01\n" +
-	"\x12DomainSemanticMode\x12$\n" +
-	" DOMAIN_SEMANTIC_MODE_UNSPECIFIED\x10\x00\x12\x1f\n" +
-	"\x1bDOMAIN_SEMANTIC_MODE_NORMAL\x10\x01\x12&\n" +
-	"\"DOMAIN_SEMANTIC_MODE_EXPLICIT_ONLY\x10\x02\x12!\n" +
-	"\x1dDOMAIN_SEMANTIC_MODE_DISABLED\x10\x03*D\n" +
+	"\x1bDOMAIN_SEARCH_MODE_DISABLED\x10\x03*D\n" +
 	"\vDomainState\x12\x1c\n" +
 	"\x18DOMAIN_STATE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13DOMAIN_STATE_ACTIVE\x10\x012\xd4\x03\n" +
@@ -1076,60 +1000,57 @@ func file_mycel_client_v1_domain_proto_rawDescGZIP() []byte {
 	return file_mycel_client_v1_domain_proto_rawDescData
 }
 
-var file_mycel_client_v1_domain_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_mycel_client_v1_domain_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_mycel_client_v1_domain_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_mycel_client_v1_domain_proto_goTypes = []any{
 	(DomainDiscoveryMode)(0),      // 0: mycel.client.v1.DomainDiscoveryMode
 	(DomainSearchMode)(0),         // 1: mycel.client.v1.DomainSearchMode
-	(DomainSemanticMode)(0),       // 2: mycel.client.v1.DomainSemanticMode
-	(DomainState)(0),              // 3: mycel.client.v1.DomainState
-	(*ListDomainsRequest)(nil),    // 4: mycel.client.v1.ListDomainsRequest
-	(*ListDomainsResponse)(nil),   // 5: mycel.client.v1.ListDomainsResponse
-	(*GetDomainRequest)(nil),      // 6: mycel.client.v1.GetDomainRequest
-	(*GetDomainResponse)(nil),     // 7: mycel.client.v1.GetDomainResponse
-	(*CreateDomainRequest)(nil),   // 8: mycel.client.v1.CreateDomainRequest
-	(*CreateDomainResponse)(nil),  // 9: mycel.client.v1.CreateDomainResponse
-	(*UpdateDomainRequest)(nil),   // 10: mycel.client.v1.UpdateDomainRequest
-	(*UpdateDomainResponse)(nil),  // 11: mycel.client.v1.UpdateDomainResponse
-	(*DeleteDomainRequest)(nil),   // 12: mycel.client.v1.DeleteDomainRequest
-	(*DeleteDomainResponse)(nil),  // 13: mycel.client.v1.DeleteDomainResponse
-	(*Domain)(nil),                // 14: mycel.client.v1.Domain
-	(*fieldmaskpb.FieldMask)(nil), // 15: google.protobuf.FieldMask
-	(*timestamppb.Timestamp)(nil), // 16: google.protobuf.Timestamp
-	(*v1.EffectiveAccess)(nil),    // 17: mycel.common.v1.EffectiveAccess
+	(DomainState)(0),              // 2: mycel.client.v1.DomainState
+	(*ListDomainsRequest)(nil),    // 3: mycel.client.v1.ListDomainsRequest
+	(*ListDomainsResponse)(nil),   // 4: mycel.client.v1.ListDomainsResponse
+	(*GetDomainRequest)(nil),      // 5: mycel.client.v1.GetDomainRequest
+	(*GetDomainResponse)(nil),     // 6: mycel.client.v1.GetDomainResponse
+	(*CreateDomainRequest)(nil),   // 7: mycel.client.v1.CreateDomainRequest
+	(*CreateDomainResponse)(nil),  // 8: mycel.client.v1.CreateDomainResponse
+	(*UpdateDomainRequest)(nil),   // 9: mycel.client.v1.UpdateDomainRequest
+	(*UpdateDomainResponse)(nil),  // 10: mycel.client.v1.UpdateDomainResponse
+	(*DeleteDomainRequest)(nil),   // 11: mycel.client.v1.DeleteDomainRequest
+	(*DeleteDomainResponse)(nil),  // 12: mycel.client.v1.DeleteDomainResponse
+	(*Domain)(nil),                // 13: mycel.client.v1.Domain
+	(*fieldmaskpb.FieldMask)(nil), // 14: google.protobuf.FieldMask
+	(*timestamppb.Timestamp)(nil), // 15: google.protobuf.Timestamp
+	(*v1.EffectiveAccess)(nil),    // 16: mycel.common.v1.EffectiveAccess
 }
 var file_mycel_client_v1_domain_proto_depIdxs = []int32{
-	14, // 0: mycel.client.v1.ListDomainsResponse.domains:type_name -> mycel.client.v1.Domain
-	14, // 1: mycel.client.v1.GetDomainResponse.domain:type_name -> mycel.client.v1.Domain
+	13, // 0: mycel.client.v1.ListDomainsResponse.domains:type_name -> mycel.client.v1.Domain
+	13, // 1: mycel.client.v1.GetDomainResponse.domain:type_name -> mycel.client.v1.Domain
 	0,  // 2: mycel.client.v1.CreateDomainRequest.discovery_mode:type_name -> mycel.client.v1.DomainDiscoveryMode
 	1,  // 3: mycel.client.v1.CreateDomainRequest.search_mode:type_name -> mycel.client.v1.DomainSearchMode
-	2,  // 4: mycel.client.v1.CreateDomainRequest.semantic_mode:type_name -> mycel.client.v1.DomainSemanticMode
-	14, // 5: mycel.client.v1.CreateDomainResponse.domain:type_name -> mycel.client.v1.Domain
-	14, // 6: mycel.client.v1.UpdateDomainRequest.domain:type_name -> mycel.client.v1.Domain
-	15, // 7: mycel.client.v1.UpdateDomainRequest.update_mask:type_name -> google.protobuf.FieldMask
-	14, // 8: mycel.client.v1.UpdateDomainResponse.domain:type_name -> mycel.client.v1.Domain
-	3,  // 9: mycel.client.v1.Domain.state:type_name -> mycel.client.v1.DomainState
-	16, // 10: mycel.client.v1.Domain.create_time:type_name -> google.protobuf.Timestamp
-	16, // 11: mycel.client.v1.Domain.update_time:type_name -> google.protobuf.Timestamp
-	17, // 12: mycel.client.v1.Domain.caller_access:type_name -> mycel.common.v1.EffectiveAccess
-	0,  // 13: mycel.client.v1.Domain.discovery_mode:type_name -> mycel.client.v1.DomainDiscoveryMode
-	1,  // 14: mycel.client.v1.Domain.search_mode:type_name -> mycel.client.v1.DomainSearchMode
-	2,  // 15: mycel.client.v1.Domain.semantic_mode:type_name -> mycel.client.v1.DomainSemanticMode
-	4,  // 16: mycel.client.v1.DomainService.ListDomains:input_type -> mycel.client.v1.ListDomainsRequest
-	6,  // 17: mycel.client.v1.DomainService.GetDomain:input_type -> mycel.client.v1.GetDomainRequest
-	8,  // 18: mycel.client.v1.DomainService.CreateDomain:input_type -> mycel.client.v1.CreateDomainRequest
-	10, // 19: mycel.client.v1.DomainService.UpdateDomain:input_type -> mycel.client.v1.UpdateDomainRequest
-	12, // 20: mycel.client.v1.DomainService.DeleteDomain:input_type -> mycel.client.v1.DeleteDomainRequest
-	5,  // 21: mycel.client.v1.DomainService.ListDomains:output_type -> mycel.client.v1.ListDomainsResponse
-	7,  // 22: mycel.client.v1.DomainService.GetDomain:output_type -> mycel.client.v1.GetDomainResponse
-	9,  // 23: mycel.client.v1.DomainService.CreateDomain:output_type -> mycel.client.v1.CreateDomainResponse
-	11, // 24: mycel.client.v1.DomainService.UpdateDomain:output_type -> mycel.client.v1.UpdateDomainResponse
-	13, // 25: mycel.client.v1.DomainService.DeleteDomain:output_type -> mycel.client.v1.DeleteDomainResponse
-	21, // [21:26] is the sub-list for method output_type
-	16, // [16:21] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	13, // 4: mycel.client.v1.CreateDomainResponse.domain:type_name -> mycel.client.v1.Domain
+	13, // 5: mycel.client.v1.UpdateDomainRequest.domain:type_name -> mycel.client.v1.Domain
+	14, // 6: mycel.client.v1.UpdateDomainRequest.update_mask:type_name -> google.protobuf.FieldMask
+	13, // 7: mycel.client.v1.UpdateDomainResponse.domain:type_name -> mycel.client.v1.Domain
+	2,  // 8: mycel.client.v1.Domain.state:type_name -> mycel.client.v1.DomainState
+	15, // 9: mycel.client.v1.Domain.create_time:type_name -> google.protobuf.Timestamp
+	15, // 10: mycel.client.v1.Domain.update_time:type_name -> google.protobuf.Timestamp
+	16, // 11: mycel.client.v1.Domain.caller_access:type_name -> mycel.common.v1.EffectiveAccess
+	0,  // 12: mycel.client.v1.Domain.discovery_mode:type_name -> mycel.client.v1.DomainDiscoveryMode
+	1,  // 13: mycel.client.v1.Domain.search_mode:type_name -> mycel.client.v1.DomainSearchMode
+	3,  // 14: mycel.client.v1.DomainService.ListDomains:input_type -> mycel.client.v1.ListDomainsRequest
+	5,  // 15: mycel.client.v1.DomainService.GetDomain:input_type -> mycel.client.v1.GetDomainRequest
+	7,  // 16: mycel.client.v1.DomainService.CreateDomain:input_type -> mycel.client.v1.CreateDomainRequest
+	9,  // 17: mycel.client.v1.DomainService.UpdateDomain:input_type -> mycel.client.v1.UpdateDomainRequest
+	11, // 18: mycel.client.v1.DomainService.DeleteDomain:input_type -> mycel.client.v1.DeleteDomainRequest
+	4,  // 19: mycel.client.v1.DomainService.ListDomains:output_type -> mycel.client.v1.ListDomainsResponse
+	6,  // 20: mycel.client.v1.DomainService.GetDomain:output_type -> mycel.client.v1.GetDomainResponse
+	8,  // 21: mycel.client.v1.DomainService.CreateDomain:output_type -> mycel.client.v1.CreateDomainResponse
+	10, // 22: mycel.client.v1.DomainService.UpdateDomain:output_type -> mycel.client.v1.UpdateDomainResponse
+	12, // 23: mycel.client.v1.DomainService.DeleteDomain:output_type -> mycel.client.v1.DeleteDomainResponse
+	19, // [19:24] is the sub-list for method output_type
+	14, // [14:19] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_mycel_client_v1_domain_proto_init() }
@@ -1142,7 +1063,7 @@ func file_mycel_client_v1_domain_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_client_v1_domain_proto_rawDesc), len(file_mycel_client_v1_domain_proto_rawDesc)),
-			NumEnums:      4,
+			NumEnums:      3,
 			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,

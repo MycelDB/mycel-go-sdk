@@ -46,6 +46,28 @@ func TestBeginTransactionWithOperationIDSendsOperationID(t *testing.T) {
 	}
 }
 
+func TestBeginReadOnlyTransactionWithContextSendsExactSelector(t *testing.T) {
+	transactions := &fakeTransactionServiceClient{
+		beginResponse: &clientv1.BeginTransactionResponse{Transaction: &clientv1.GraphTransaction{TransactionId: "tx-1", BaseRevision: 7}},
+	}
+	c := &Client{Transaction: transactions}
+	revision, err := NewDomainRevision("domain-1", "7")
+	if err != nil {
+		t.Fatal(err)
+	}
+	readContext, err := ExactReadContext(revision)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tx, err := c.BeginReadOnlyTransactionWithContext(context.Background(), "session-1", readContext)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tx.GetBaseRevision() != 7 || transactions.beginRequest.GetReadContext().GetExactRevision().GetRevision() != 7 {
+		t.Fatalf("transaction=%+v request=%+v", tx, transactions.beginRequest)
+	}
+}
+
 func TestCommitTransactionWithRevisionWitnesses(t *testing.T) {
 	witnesses := [][]byte{[]byte("witness-a"), []byte("witness-b")}
 	transactions := &fakeTransactionServiceClient{commitResponse: &clientv1.CommitTransactionResponse{Commit: &clientv1.TransactionCommit{CommitId: "commit-1"}}}
@@ -209,6 +231,10 @@ func (f *fakeTransactionServiceClient) BeginTransaction(ctx context.Context, in 
 }
 
 func (f *fakeTransactionServiceClient) GetTransaction(ctx context.Context, in *clientv1.GetTransactionRequest, opts ...grpc.CallOption) (*clientv1.GetTransactionResponse, error) {
+	return nil, nil
+}
+
+func (f *fakeTransactionServiceClient) GetCommitOutcome(ctx context.Context, in *clientv1.GetCommitOutcomeRequest, opts ...grpc.CallOption) (*clientv1.GetCommitOutcomeResponse, error) {
 	return nil, nil
 }
 

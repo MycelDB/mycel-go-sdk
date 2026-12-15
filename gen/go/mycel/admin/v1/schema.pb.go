@@ -9,9 +9,11 @@
 package adminv1
 
 import (
-	v1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/client/v1"
+	v11 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/client/v1"
+	v1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -23,6 +25,119 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+type SchemaEntityKind int32
+
+const (
+	SchemaEntityKind_SCHEMA_ENTITY_KIND_UNSPECIFIED SchemaEntityKind = 0
+	SchemaEntityKind_SCHEMA_ENTITY_KIND_NODE        SchemaEntityKind = 1
+	SchemaEntityKind_SCHEMA_ENTITY_KIND_EDGE        SchemaEntityKind = 2
+)
+
+// Enum value maps for SchemaEntityKind.
+var (
+	SchemaEntityKind_name = map[int32]string{
+		0: "SCHEMA_ENTITY_KIND_UNSPECIFIED",
+		1: "SCHEMA_ENTITY_KIND_NODE",
+		2: "SCHEMA_ENTITY_KIND_EDGE",
+	}
+	SchemaEntityKind_value = map[string]int32{
+		"SCHEMA_ENTITY_KIND_UNSPECIFIED": 0,
+		"SCHEMA_ENTITY_KIND_NODE":        1,
+		"SCHEMA_ENTITY_KIND_EDGE":        2,
+	}
+)
+
+func (x SchemaEntityKind) Enum() *SchemaEntityKind {
+	p := new(SchemaEntityKind)
+	*p = x
+	return p
+}
+
+func (x SchemaEntityKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SchemaEntityKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_admin_v1_schema_proto_enumTypes[0].Descriptor()
+}
+
+func (SchemaEntityKind) Type() protoreflect.EnumType {
+	return &file_mycel_admin_v1_schema_proto_enumTypes[0]
+}
+
+func (x SchemaEntityKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SchemaEntityKind.Descriptor instead.
+func (SchemaEntityKind) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{0}
+}
+
+type SchemaPlanActionKind int32
+
+const (
+	SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_UNSPECIFIED           SchemaPlanActionKind = 0
+	SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_CREATE                SchemaPlanActionKind = 1
+	SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_UPDATE                SchemaPlanActionKind = 2
+	SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_RENAME                SchemaPlanActionKind = 3
+	SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_PROMOTE_DYNAMIC_FIELD SchemaPlanActionKind = 4
+	SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_BACKFILL              SchemaPlanActionKind = 5
+	SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_DEPRECATE             SchemaPlanActionKind = 6
+	SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_DELETE                SchemaPlanActionKind = 7
+)
+
+// Enum value maps for SchemaPlanActionKind.
+var (
+	SchemaPlanActionKind_name = map[int32]string{
+		0: "SCHEMA_PLAN_ACTION_KIND_UNSPECIFIED",
+		1: "SCHEMA_PLAN_ACTION_KIND_CREATE",
+		2: "SCHEMA_PLAN_ACTION_KIND_UPDATE",
+		3: "SCHEMA_PLAN_ACTION_KIND_RENAME",
+		4: "SCHEMA_PLAN_ACTION_KIND_PROMOTE_DYNAMIC_FIELD",
+		5: "SCHEMA_PLAN_ACTION_KIND_BACKFILL",
+		6: "SCHEMA_PLAN_ACTION_KIND_DEPRECATE",
+		7: "SCHEMA_PLAN_ACTION_KIND_DELETE",
+	}
+	SchemaPlanActionKind_value = map[string]int32{
+		"SCHEMA_PLAN_ACTION_KIND_UNSPECIFIED":           0,
+		"SCHEMA_PLAN_ACTION_KIND_CREATE":                1,
+		"SCHEMA_PLAN_ACTION_KIND_UPDATE":                2,
+		"SCHEMA_PLAN_ACTION_KIND_RENAME":                3,
+		"SCHEMA_PLAN_ACTION_KIND_PROMOTE_DYNAMIC_FIELD": 4,
+		"SCHEMA_PLAN_ACTION_KIND_BACKFILL":              5,
+		"SCHEMA_PLAN_ACTION_KIND_DEPRECATE":             6,
+		"SCHEMA_PLAN_ACTION_KIND_DELETE":                7,
+	}
+)
+
+func (x SchemaPlanActionKind) Enum() *SchemaPlanActionKind {
+	p := new(SchemaPlanActionKind)
+	*p = x
+	return p
+}
+
+func (x SchemaPlanActionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SchemaPlanActionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_admin_v1_schema_proto_enumTypes[1].Descriptor()
+}
+
+func (SchemaPlanActionKind) Type() protoreflect.EnumType {
+	return &file_mycel_admin_v1_schema_proto_enumTypes[1]
+}
+
+func (x SchemaPlanActionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SchemaPlanActionKind.Descriptor instead.
+func (SchemaPlanActionKind) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{1}
+}
 
 type GetDomainSchemaRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -195,6 +310,8 @@ func (*DeleteDomainSchemaResponse) Descriptor() ([]byte, []int) {
 type ValidateSchemaRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Gwl           string                 `protobuf:"bytes,1,opt,name=gwl,proto3" json:"gwl,omitempty"`
+	DomainId      string                 `protobuf:"bytes,2,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	BaseRevision  *v1.DomainRevision     `protobuf:"bytes,3,opt,name=base_revision,json=baseRevision,proto3" json:"base_revision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -236,12 +353,32 @@ func (x *ValidateSchemaRequest) GetGwl() string {
 	return ""
 }
 
+func (x *ValidateSchemaRequest) GetDomainId() string {
+	if x != nil {
+		return x.DomainId
+	}
+	return ""
+}
+
+func (x *ValidateSchemaRequest) GetBaseRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.BaseRevision
+	}
+	return nil
+}
+
 type ValidateSchemaResponse struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Valid         bool                        `protobuf:"varint,1,opt,name=valid,proto3" json:"valid,omitempty"`
-	Issues        []*v1.SchemaValidationIssue `protobuf:"bytes,2,rep,name=issues,proto3" json:"issues,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                protoimpl.MessageState       `protogen:"open.v1"`
+	Valid                bool                         `protobuf:"varint,1,opt,name=valid,proto3" json:"valid,omitempty"`
+	Issues               []*v11.SchemaValidationIssue `protobuf:"bytes,2,rep,name=issues,proto3" json:"issues,omitempty"`
+	ValidatedRevision    *v1.DomainRevision           `protobuf:"bytes,3,opt,name=validated_revision,json=validatedRevision,proto3" json:"validated_revision,omitempty"`
+	InputFingerprint     []byte                       `protobuf:"bytes,4,opt,name=input_fingerprint,json=inputFingerprint,proto3" json:"input_fingerprint,omitempty"`
+	EntityTypes          []*SchemaEntityTypePlan      `protobuf:"bytes,5,rep,name=entity_types,json=entityTypes,proto3" json:"entity_types,omitempty"`
+	ResolvedDefaults     []*SchemaResolvedDefault     `protobuf:"bytes,6,rep,name=resolved_defaults,json=resolvedDefaults,proto3" json:"resolved_defaults,omitempty"`
+	ResolvedDependencies []*v1.ResolvedDependency     `protobuf:"bytes,7,rep,name=resolved_dependencies,json=resolvedDependencies,proto3" json:"resolved_dependencies,omitempty"`
+	Diagnostics          []*v1.ValidationDiagnostic   `protobuf:"bytes,8,rep,name=diagnostics,proto3" json:"diagnostics,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ValidateSchemaResponse) Reset() {
@@ -281,9 +418,823 @@ func (x *ValidateSchemaResponse) GetValid() bool {
 	return false
 }
 
-func (x *ValidateSchemaResponse) GetIssues() []*v1.SchemaValidationIssue {
+func (x *ValidateSchemaResponse) GetIssues() []*v11.SchemaValidationIssue {
 	if x != nil {
 		return x.Issues
+	}
+	return nil
+}
+
+func (x *ValidateSchemaResponse) GetValidatedRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.ValidatedRevision
+	}
+	return nil
+}
+
+func (x *ValidateSchemaResponse) GetInputFingerprint() []byte {
+	if x != nil {
+		return x.InputFingerprint
+	}
+	return nil
+}
+
+func (x *ValidateSchemaResponse) GetEntityTypes() []*SchemaEntityTypePlan {
+	if x != nil {
+		return x.EntityTypes
+	}
+	return nil
+}
+
+func (x *ValidateSchemaResponse) GetResolvedDefaults() []*SchemaResolvedDefault {
+	if x != nil {
+		return x.ResolvedDefaults
+	}
+	return nil
+}
+
+func (x *ValidateSchemaResponse) GetResolvedDependencies() []*v1.ResolvedDependency {
+	if x != nil {
+		return x.ResolvedDependencies
+	}
+	return nil
+}
+
+func (x *ValidateSchemaResponse) GetDiagnostics() []*v1.ValidationDiagnostic {
+	if x != nil {
+		return x.Diagnostics
+	}
+	return nil
+}
+
+type SchemaFieldPlan struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	FieldId               string                 `protobuf:"bytes,1,opt,name=field_id,json=fieldId,proto3" json:"field_id,omitempty"`
+	Namespace             string                 `protobuf:"bytes,2,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	Name                  string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	PreviousNames         []string               `protobuf:"bytes,4,rep,name=previous_names,json=previousNames,proto3" json:"previous_names,omitempty"`
+	ValueType             string                 `protobuf:"bytes,5,opt,name=value_type,json=valueType,proto3" json:"value_type,omitempty"`
+	Required              bool                   `protobuf:"varint,6,opt,name=required,proto3" json:"required,omitempty"`
+	DynamicFieldPromotion bool                   `protobuf:"varint,7,opt,name=dynamic_field_promotion,json=dynamicFieldPromotion,proto3" json:"dynamic_field_promotion,omitempty"`
+	PromotedDynamicPath   string                 `protobuf:"bytes,8,opt,name=promoted_dynamic_path,json=promotedDynamicPath,proto3" json:"promoted_dynamic_path,omitempty"`
+	StructuralFingerprint []byte                 `protobuf:"bytes,9,opt,name=structural_fingerprint,json=structuralFingerprint,proto3" json:"structural_fingerprint,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *SchemaFieldPlan) Reset() {
+	*x = SchemaFieldPlan{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SchemaFieldPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SchemaFieldPlan) ProtoMessage() {}
+
+func (x *SchemaFieldPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SchemaFieldPlan.ProtoReflect.Descriptor instead.
+func (*SchemaFieldPlan) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *SchemaFieldPlan) GetFieldId() string {
+	if x != nil {
+		return x.FieldId
+	}
+	return ""
+}
+
+func (x *SchemaFieldPlan) GetNamespace() string {
+	if x != nil {
+		return x.Namespace
+	}
+	return ""
+}
+
+func (x *SchemaFieldPlan) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SchemaFieldPlan) GetPreviousNames() []string {
+	if x != nil {
+		return x.PreviousNames
+	}
+	return nil
+}
+
+func (x *SchemaFieldPlan) GetValueType() string {
+	if x != nil {
+		return x.ValueType
+	}
+	return ""
+}
+
+func (x *SchemaFieldPlan) GetRequired() bool {
+	if x != nil {
+		return x.Required
+	}
+	return false
+}
+
+func (x *SchemaFieldPlan) GetDynamicFieldPromotion() bool {
+	if x != nil {
+		return x.DynamicFieldPromotion
+	}
+	return false
+}
+
+func (x *SchemaFieldPlan) GetPromotedDynamicPath() string {
+	if x != nil {
+		return x.PromotedDynamicPath
+	}
+	return ""
+}
+
+func (x *SchemaFieldPlan) GetStructuralFingerprint() []byte {
+	if x != nil {
+		return x.StructuralFingerprint
+	}
+	return nil
+}
+
+type SchemaEntityTypePlan struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	EntityTypeId          string                 `protobuf:"bytes,1,opt,name=entity_type_id,json=entityTypeId,proto3" json:"entity_type_id,omitempty"`
+	EntityKind            SchemaEntityKind       `protobuf:"varint,2,opt,name=entity_kind,json=entityKind,proto3,enum=mycel.admin.v1.SchemaEntityKind" json:"entity_kind,omitempty"`
+	Namespace             string                 `protobuf:"bytes,3,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	Name                  string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	PreviousNames         []string               `protobuf:"bytes,5,rep,name=previous_names,json=previousNames,proto3" json:"previous_names,omitempty"`
+	Fields                []*SchemaFieldPlan     `protobuf:"bytes,6,rep,name=fields,proto3" json:"fields,omitempty"`
+	StructuralFingerprint []byte                 `protobuf:"bytes,7,opt,name=structural_fingerprint,json=structuralFingerprint,proto3" json:"structural_fingerprint,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *SchemaEntityTypePlan) Reset() {
+	*x = SchemaEntityTypePlan{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SchemaEntityTypePlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SchemaEntityTypePlan) ProtoMessage() {}
+
+func (x *SchemaEntityTypePlan) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SchemaEntityTypePlan.ProtoReflect.Descriptor instead.
+func (*SchemaEntityTypePlan) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SchemaEntityTypePlan) GetEntityTypeId() string {
+	if x != nil {
+		return x.EntityTypeId
+	}
+	return ""
+}
+
+func (x *SchemaEntityTypePlan) GetEntityKind() SchemaEntityKind {
+	if x != nil {
+		return x.EntityKind
+	}
+	return SchemaEntityKind_SCHEMA_ENTITY_KIND_UNSPECIFIED
+}
+
+func (x *SchemaEntityTypePlan) GetNamespace() string {
+	if x != nil {
+		return x.Namespace
+	}
+	return ""
+}
+
+func (x *SchemaEntityTypePlan) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SchemaEntityTypePlan) GetPreviousNames() []string {
+	if x != nil {
+		return x.PreviousNames
+	}
+	return nil
+}
+
+func (x *SchemaEntityTypePlan) GetFields() []*SchemaFieldPlan {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+func (x *SchemaEntityTypePlan) GetStructuralFingerprint() []byte {
+	if x != nil {
+		return x.StructuralFingerprint
+	}
+	return nil
+}
+
+type SchemaResolvedDefault struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Path                  string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	Resource              *v1.ResourceIdentity   `protobuf:"bytes,2,opt,name=resource,proto3" json:"resource,omitempty"`
+	StructuralFingerprint []byte                 `protobuf:"bytes,3,opt,name=structural_fingerprint,json=structuralFingerprint,proto3" json:"structural_fingerprint,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *SchemaResolvedDefault) Reset() {
+	*x = SchemaResolvedDefault{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SchemaResolvedDefault) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SchemaResolvedDefault) ProtoMessage() {}
+
+func (x *SchemaResolvedDefault) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SchemaResolvedDefault.ProtoReflect.Descriptor instead.
+func (*SchemaResolvedDefault) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *SchemaResolvedDefault) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *SchemaResolvedDefault) GetResource() *v1.ResourceIdentity {
+	if x != nil {
+		return x.Resource
+	}
+	return nil
+}
+
+func (x *SchemaResolvedDefault) GetStructuralFingerprint() []byte {
+	if x != nil {
+		return x.StructuralFingerprint
+	}
+	return nil
+}
+
+type SchemaPlanAction struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Kind          SchemaPlanActionKind       `protobuf:"varint,1,opt,name=kind,proto3,enum=mycel.admin.v1.SchemaPlanActionKind" json:"kind,omitempty"`
+	Path          string                     `protobuf:"bytes,2,opt,name=path,proto3" json:"path,omitempty"`
+	Target        *v1.ResourceIdentity       `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
+	PreviousName  string                     `protobuf:"bytes,4,opt,name=previous_name,json=previousName,proto3" json:"previous_name,omitempty"`
+	NextName      string                     `protobuf:"bytes,5,opt,name=next_name,json=nextName,proto3" json:"next_name,omitempty"`
+	DynamicPath   string                     `protobuf:"bytes,6,opt,name=dynamic_path,json=dynamicPath,proto3" json:"dynamic_path,omitempty"`
+	Destructive   bool                       `protobuf:"varint,7,opt,name=destructive,proto3" json:"destructive,omitempty"`
+	Diagnostics   []*v1.ValidationDiagnostic `protobuf:"bytes,8,rep,name=diagnostics,proto3" json:"diagnostics,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SchemaPlanAction) Reset() {
+	*x = SchemaPlanAction{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SchemaPlanAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SchemaPlanAction) ProtoMessage() {}
+
+func (x *SchemaPlanAction) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SchemaPlanAction.ProtoReflect.Descriptor instead.
+func (*SchemaPlanAction) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *SchemaPlanAction) GetKind() SchemaPlanActionKind {
+	if x != nil {
+		return x.Kind
+	}
+	return SchemaPlanActionKind_SCHEMA_PLAN_ACTION_KIND_UNSPECIFIED
+}
+
+func (x *SchemaPlanAction) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *SchemaPlanAction) GetTarget() *v1.ResourceIdentity {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *SchemaPlanAction) GetPreviousName() string {
+	if x != nil {
+		return x.PreviousName
+	}
+	return ""
+}
+
+func (x *SchemaPlanAction) GetNextName() string {
+	if x != nil {
+		return x.NextName
+	}
+	return ""
+}
+
+func (x *SchemaPlanAction) GetDynamicPath() string {
+	if x != nil {
+		return x.DynamicPath
+	}
+	return ""
+}
+
+func (x *SchemaPlanAction) GetDestructive() bool {
+	if x != nil {
+		return x.Destructive
+	}
+	return false
+}
+
+func (x *SchemaPlanAction) GetDiagnostics() []*v1.ValidationDiagnostic {
+	if x != nil {
+		return x.Diagnostics
+	}
+	return nil
+}
+
+type SchemaPlan struct {
+	state                        protoimpl.MessageState     `protogen:"open.v1"`
+	SchemaPlanId                 string                     `protobuf:"bytes,1,opt,name=schema_plan_id,json=schemaPlanId,proto3" json:"schema_plan_id,omitempty"`
+	DomainId                     string                     `protobuf:"bytes,2,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	BaseRevision                 *v1.DomainRevision         `protobuf:"bytes,3,opt,name=base_revision,json=baseRevision,proto3" json:"base_revision,omitempty"`
+	InputFingerprint             []byte                     `protobuf:"bytes,4,opt,name=input_fingerprint,json=inputFingerprint,proto3" json:"input_fingerprint,omitempty"`
+	StructuralFingerprint        []byte                     `protobuf:"bytes,5,opt,name=structural_fingerprint,json=structuralFingerprint,proto3" json:"structural_fingerprint,omitempty"`
+	EntityTypes                  []*SchemaEntityTypePlan    `protobuf:"bytes,6,rep,name=entity_types,json=entityTypes,proto3" json:"entity_types,omitempty"`
+	ResolvedDefaults             []*SchemaResolvedDefault   `protobuf:"bytes,7,rep,name=resolved_defaults,json=resolvedDefaults,proto3" json:"resolved_defaults,omitempty"`
+	ResolvedDependencies         []*v1.ResolvedDependency   `protobuf:"bytes,8,rep,name=resolved_dependencies,json=resolvedDependencies,proto3" json:"resolved_dependencies,omitempty"`
+	Actions                      []*SchemaPlanAction        `protobuf:"bytes,9,rep,name=actions,proto3" json:"actions,omitempty"`
+	DependencyDiagnostics        []*v1.ValidationDiagnostic `protobuf:"bytes,10,rep,name=dependency_diagnostics,json=dependencyDiagnostics,proto3" json:"dependency_diagnostics,omitempty"`
+	AmbiguityDiagnostics         []*v1.ValidationDiagnostic `protobuf:"bytes,11,rep,name=ambiguity_diagnostics,json=ambiguityDiagnostics,proto3" json:"ambiguity_diagnostics,omitempty"`
+	DestructiveChangeDiagnostics []*v1.ValidationDiagnostic `protobuf:"bytes,12,rep,name=destructive_change_diagnostics,json=destructiveChangeDiagnostics,proto3" json:"destructive_change_diagnostics,omitempty"`
+	Applicable                   bool                       `protobuf:"varint,13,opt,name=applicable,proto3" json:"applicable,omitempty"`
+	CreateTime                   *timestamppb.Timestamp     `protobuf:"bytes,14,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	ExpireTime                   *timestamppb.Timestamp     `protobuf:"bytes,15,opt,name=expire_time,json=expireTime,proto3" json:"expire_time,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *SchemaPlan) Reset() {
+	*x = SchemaPlan{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SchemaPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SchemaPlan) ProtoMessage() {}
+
+func (x *SchemaPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SchemaPlan.ProtoReflect.Descriptor instead.
+func (*SchemaPlan) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SchemaPlan) GetSchemaPlanId() string {
+	if x != nil {
+		return x.SchemaPlanId
+	}
+	return ""
+}
+
+func (x *SchemaPlan) GetDomainId() string {
+	if x != nil {
+		return x.DomainId
+	}
+	return ""
+}
+
+func (x *SchemaPlan) GetBaseRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.BaseRevision
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetInputFingerprint() []byte {
+	if x != nil {
+		return x.InputFingerprint
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetStructuralFingerprint() []byte {
+	if x != nil {
+		return x.StructuralFingerprint
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetEntityTypes() []*SchemaEntityTypePlan {
+	if x != nil {
+		return x.EntityTypes
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetResolvedDefaults() []*SchemaResolvedDefault {
+	if x != nil {
+		return x.ResolvedDefaults
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetResolvedDependencies() []*v1.ResolvedDependency {
+	if x != nil {
+		return x.ResolvedDependencies
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetActions() []*SchemaPlanAction {
+	if x != nil {
+		return x.Actions
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetDependencyDiagnostics() []*v1.ValidationDiagnostic {
+	if x != nil {
+		return x.DependencyDiagnostics
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetAmbiguityDiagnostics() []*v1.ValidationDiagnostic {
+	if x != nil {
+		return x.AmbiguityDiagnostics
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetDestructiveChangeDiagnostics() []*v1.ValidationDiagnostic {
+	if x != nil {
+		return x.DestructiveChangeDiagnostics
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetApplicable() bool {
+	if x != nil {
+		return x.Applicable
+	}
+	return false
+}
+
+func (x *SchemaPlan) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *SchemaPlan) GetExpireTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpireTime
+	}
+	return nil
+}
+
+type PlanSchemaRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DomainId      string                 `protobuf:"bytes,1,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	Gwl           string                 `protobuf:"bytes,2,opt,name=gwl,proto3" json:"gwl,omitempty"`
+	BaseRevision  *v1.DomainRevision     `protobuf:"bytes,3,opt,name=base_revision,json=baseRevision,proto3" json:"base_revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanSchemaRequest) Reset() {
+	*x = PlanSchemaRequest{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanSchemaRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanSchemaRequest) ProtoMessage() {}
+
+func (x *PlanSchemaRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanSchemaRequest.ProtoReflect.Descriptor instead.
+func (*PlanSchemaRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *PlanSchemaRequest) GetDomainId() string {
+	if x != nil {
+		return x.DomainId
+	}
+	return ""
+}
+
+func (x *PlanSchemaRequest) GetGwl() string {
+	if x != nil {
+		return x.Gwl
+	}
+	return ""
+}
+
+func (x *PlanSchemaRequest) GetBaseRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.BaseRevision
+	}
+	return nil
+}
+
+type PlanSchemaResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Plan          *SchemaPlan            `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanSchemaResponse) Reset() {
+	*x = PlanSchemaResponse{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanSchemaResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanSchemaResponse) ProtoMessage() {}
+
+func (x *PlanSchemaResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanSchemaResponse.ProtoReflect.Descriptor instead.
+func (*PlanSchemaResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *PlanSchemaResponse) GetPlan() *SchemaPlan {
+	if x != nil {
+		return x.Plan
+	}
+	return nil
+}
+
+type ApplySchemaRequest struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	DomainId                string                 `protobuf:"bytes,1,opt,name=domain_id,json=domainId,proto3" json:"domain_id,omitempty"`
+	SchemaPlanId            string                 `protobuf:"bytes,2,opt,name=schema_plan_id,json=schemaPlanId,proto3" json:"schema_plan_id,omitempty"`
+	ExpectedPlanFingerprint []byte                 `protobuf:"bytes,3,opt,name=expected_plan_fingerprint,json=expectedPlanFingerprint,proto3" json:"expected_plan_fingerprint,omitempty"`
+	ExpectedBaseRevision    *v1.DomainRevision     `protobuf:"bytes,4,opt,name=expected_base_revision,json=expectedBaseRevision,proto3" json:"expected_base_revision,omitempty"`
+	IdempotencyKey          string                 `protobuf:"bytes,5,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *ApplySchemaRequest) Reset() {
+	*x = ApplySchemaRequest{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplySchemaRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplySchemaRequest) ProtoMessage() {}
+
+func (x *ApplySchemaRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplySchemaRequest.ProtoReflect.Descriptor instead.
+func (*ApplySchemaRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ApplySchemaRequest) GetDomainId() string {
+	if x != nil {
+		return x.DomainId
+	}
+	return ""
+}
+
+func (x *ApplySchemaRequest) GetSchemaPlanId() string {
+	if x != nil {
+		return x.SchemaPlanId
+	}
+	return ""
+}
+
+func (x *ApplySchemaRequest) GetExpectedPlanFingerprint() []byte {
+	if x != nil {
+		return x.ExpectedPlanFingerprint
+	}
+	return nil
+}
+
+func (x *ApplySchemaRequest) GetExpectedBaseRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.ExpectedBaseRevision
+	}
+	return nil
+}
+
+func (x *ApplySchemaRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+type ApplySchemaResponse struct {
+	state                   protoimpl.MessageState   `protogen:"open.v1"`
+	SchemaPlanId            string                   `protobuf:"bytes,1,opt,name=schema_plan_id,json=schemaPlanId,proto3" json:"schema_plan_id,omitempty"`
+	SchemaRevision          *v1.DomainRevision       `protobuf:"bytes,2,opt,name=schema_revision,json=schemaRevision,proto3" json:"schema_revision,omitempty"`
+	ActiveSchemaFingerprint []byte                   `protobuf:"bytes,3,opt,name=active_schema_fingerprint,json=activeSchemaFingerprint,proto3" json:"active_schema_fingerprint,omitempty"`
+	CreatedResources        []*v1.ResourceIdentity   `protobuf:"bytes,4,rep,name=created_resources,json=createdResources,proto3" json:"created_resources,omitempty"`
+	ResolvedDependencies    []*v1.ResolvedDependency `protobuf:"bytes,5,rep,name=resolved_dependencies,json=resolvedDependencies,proto3" json:"resolved_dependencies,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *ApplySchemaResponse) Reset() {
+	*x = ApplySchemaResponse{}
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplySchemaResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplySchemaResponse) ProtoMessage() {}
+
+func (x *ApplySchemaResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_admin_v1_schema_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplySchemaResponse.ProtoReflect.Descriptor instead.
+func (*ApplySchemaResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_admin_v1_schema_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ApplySchemaResponse) GetSchemaPlanId() string {
+	if x != nil {
+		return x.SchemaPlanId
+	}
+	return ""
+}
+
+func (x *ApplySchemaResponse) GetSchemaRevision() *v1.DomainRevision {
+	if x != nil {
+		return x.SchemaRevision
+	}
+	return nil
+}
+
+func (x *ApplySchemaResponse) GetActiveSchemaFingerprint() []byte {
+	if x != nil {
+		return x.ActiveSchemaFingerprint
+	}
+	return nil
+}
+
+func (x *ApplySchemaResponse) GetCreatedResources() []*v1.ResourceIdentity {
+	if x != nil {
+		return x.CreatedResources
+	}
+	return nil
+}
+
+func (x *ApplySchemaResponse) GetResolvedDependencies() []*v1.ResolvedDependency {
+	if x != nil {
+		return x.ResolvedDependencies
 	}
 	return nil
 }
@@ -292,23 +1243,120 @@ var File_mycel_admin_v1_schema_proto protoreflect.FileDescriptor
 
 const file_mycel_admin_v1_schema_proto_rawDesc = "" +
 	"\n" +
-	"\x1bmycel/admin/v1/schema.proto\x12\x0emycel.admin.v1\x1a\x1cmycel/client/v1/schema.proto\"5\n" +
+	"\x1bmycel/admin/v1/schema.proto\x12\x0emycel.admin.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cmycel/client/v1/schema.proto\x1a\x1dmycel/common/v1/catalog.proto\x1a\x1emycel/common/v1/revision.proto\"5\n" +
 	"\x16GetDomainSchemaRequest\x12\x1b\n" +
 	"\tdomain_id\x18\x01 \x01(\tR\bdomainId\"+\n" +
 	"\x17GetDomainSchemaResponse\x12\x10\n" +
 	"\x03gwl\x18\x01 \x01(\tR\x03gwl\"8\n" +
 	"\x19DeleteDomainSchemaRequest\x12\x1b\n" +
 	"\tdomain_id\x18\x01 \x01(\tR\bdomainId\"\x1c\n" +
-	"\x1aDeleteDomainSchemaResponse\")\n" +
+	"\x1aDeleteDomainSchemaResponse\"\x8c\x01\n" +
 	"\x15ValidateSchemaRequest\x12\x10\n" +
-	"\x03gwl\x18\x01 \x01(\tR\x03gwl\"n\n" +
+	"\x03gwl\x18\x01 \x01(\tR\x03gwl\x12\x1b\n" +
+	"\tdomain_id\x18\x02 \x01(\tR\bdomainId\x12D\n" +
+	"\rbase_revision\x18\x03 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\fbaseRevision\"\xab\x04\n" +
 	"\x16ValidateSchemaResponse\x12\x14\n" +
 	"\x05valid\x18\x01 \x01(\bR\x05valid\x12>\n" +
-	"\x06issues\x18\x02 \x03(\v2&.mycel.client.v1.SchemaValidationIssueR\x06issues2\xc6\x02\n" +
+	"\x06issues\x18\x02 \x03(\v2&.mycel.client.v1.SchemaValidationIssueR\x06issues\x12N\n" +
+	"\x12validated_revision\x18\x03 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x11validatedRevision\x12+\n" +
+	"\x11input_fingerprint\x18\x04 \x01(\fR\x10inputFingerprint\x12G\n" +
+	"\fentity_types\x18\x05 \x03(\v2$.mycel.admin.v1.SchemaEntityTypePlanR\ventityTypes\x12R\n" +
+	"\x11resolved_defaults\x18\x06 \x03(\v2%.mycel.admin.v1.SchemaResolvedDefaultR\x10resolvedDefaults\x12X\n" +
+	"\x15resolved_dependencies\x18\a \x03(\v2#.mycel.common.v1.ResolvedDependencyR\x14resolvedDependencies\x12G\n" +
+	"\vdiagnostics\x18\b \x03(\v2%.mycel.common.v1.ValidationDiagnosticR\vdiagnostics\"\xe3\x02\n" +
+	"\x0fSchemaFieldPlan\x12\x19\n" +
+	"\bfield_id\x18\x01 \x01(\tR\afieldId\x12\x1c\n" +
+	"\tnamespace\x18\x02 \x01(\tR\tnamespace\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12%\n" +
+	"\x0eprevious_names\x18\x04 \x03(\tR\rpreviousNames\x12\x1d\n" +
+	"\n" +
+	"value_type\x18\x05 \x01(\tR\tvalueType\x12\x1a\n" +
+	"\brequired\x18\x06 \x01(\bR\brequired\x126\n" +
+	"\x17dynamic_field_promotion\x18\a \x01(\bR\x15dynamicFieldPromotion\x122\n" +
+	"\x15promoted_dynamic_path\x18\b \x01(\tR\x13promotedDynamicPath\x125\n" +
+	"\x16structural_fingerprint\x18\t \x01(\fR\x15structuralFingerprint\"\xc8\x02\n" +
+	"\x14SchemaEntityTypePlan\x12$\n" +
+	"\x0eentity_type_id\x18\x01 \x01(\tR\fentityTypeId\x12A\n" +
+	"\ventity_kind\x18\x02 \x01(\x0e2 .mycel.admin.v1.SchemaEntityKindR\n" +
+	"entityKind\x12\x1c\n" +
+	"\tnamespace\x18\x03 \x01(\tR\tnamespace\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12%\n" +
+	"\x0eprevious_names\x18\x05 \x03(\tR\rpreviousNames\x127\n" +
+	"\x06fields\x18\x06 \x03(\v2\x1f.mycel.admin.v1.SchemaFieldPlanR\x06fields\x125\n" +
+	"\x16structural_fingerprint\x18\a \x01(\fR\x15structuralFingerprint\"\xa1\x01\n" +
+	"\x15SchemaResolvedDefault\x12\x12\n" +
+	"\x04path\x18\x01 \x01(\tR\x04path\x12=\n" +
+	"\bresource\x18\x02 \x01(\v2!.mycel.common.v1.ResourceIdentityR\bresource\x125\n" +
+	"\x16structural_fingerprint\x18\x03 \x01(\fR\x15structuralFingerprint\"\xeb\x02\n" +
+	"\x10SchemaPlanAction\x128\n" +
+	"\x04kind\x18\x01 \x01(\x0e2$.mycel.admin.v1.SchemaPlanActionKindR\x04kind\x12\x12\n" +
+	"\x04path\x18\x02 \x01(\tR\x04path\x129\n" +
+	"\x06target\x18\x03 \x01(\v2!.mycel.common.v1.ResourceIdentityR\x06target\x12#\n" +
+	"\rprevious_name\x18\x04 \x01(\tR\fpreviousName\x12\x1b\n" +
+	"\tnext_name\x18\x05 \x01(\tR\bnextName\x12!\n" +
+	"\fdynamic_path\x18\x06 \x01(\tR\vdynamicPath\x12 \n" +
+	"\vdestructive\x18\a \x01(\bR\vdestructive\x12G\n" +
+	"\vdiagnostics\x18\b \x03(\v2%.mycel.common.v1.ValidationDiagnosticR\vdiagnostics\"\xed\a\n" +
+	"\n" +
+	"SchemaPlan\x12$\n" +
+	"\x0eschema_plan_id\x18\x01 \x01(\tR\fschemaPlanId\x12\x1b\n" +
+	"\tdomain_id\x18\x02 \x01(\tR\bdomainId\x12D\n" +
+	"\rbase_revision\x18\x03 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\fbaseRevision\x12+\n" +
+	"\x11input_fingerprint\x18\x04 \x01(\fR\x10inputFingerprint\x125\n" +
+	"\x16structural_fingerprint\x18\x05 \x01(\fR\x15structuralFingerprint\x12G\n" +
+	"\fentity_types\x18\x06 \x03(\v2$.mycel.admin.v1.SchemaEntityTypePlanR\ventityTypes\x12R\n" +
+	"\x11resolved_defaults\x18\a \x03(\v2%.mycel.admin.v1.SchemaResolvedDefaultR\x10resolvedDefaults\x12X\n" +
+	"\x15resolved_dependencies\x18\b \x03(\v2#.mycel.common.v1.ResolvedDependencyR\x14resolvedDependencies\x12:\n" +
+	"\aactions\x18\t \x03(\v2 .mycel.admin.v1.SchemaPlanActionR\aactions\x12\\\n" +
+	"\x16dependency_diagnostics\x18\n" +
+	" \x03(\v2%.mycel.common.v1.ValidationDiagnosticR\x15dependencyDiagnostics\x12Z\n" +
+	"\x15ambiguity_diagnostics\x18\v \x03(\v2%.mycel.common.v1.ValidationDiagnosticR\x14ambiguityDiagnostics\x12k\n" +
+	"\x1edestructive_change_diagnostics\x18\f \x03(\v2%.mycel.common.v1.ValidationDiagnosticR\x1cdestructiveChangeDiagnostics\x12\x1e\n" +
+	"\n" +
+	"applicable\x18\r \x01(\bR\n" +
+	"applicable\x12;\n" +
+	"\vcreate_time\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12;\n" +
+	"\vexpire_time\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"expireTime\"\x88\x01\n" +
+	"\x11PlanSchemaRequest\x12\x1b\n" +
+	"\tdomain_id\x18\x01 \x01(\tR\bdomainId\x12\x10\n" +
+	"\x03gwl\x18\x02 \x01(\tR\x03gwl\x12D\n" +
+	"\rbase_revision\x18\x03 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\fbaseRevision\"D\n" +
+	"\x12PlanSchemaResponse\x12.\n" +
+	"\x04plan\x18\x01 \x01(\v2\x1a.mycel.admin.v1.SchemaPlanR\x04plan\"\x93\x02\n" +
+	"\x12ApplySchemaRequest\x12\x1b\n" +
+	"\tdomain_id\x18\x01 \x01(\tR\bdomainId\x12$\n" +
+	"\x0eschema_plan_id\x18\x02 \x01(\tR\fschemaPlanId\x12:\n" +
+	"\x19expected_plan_fingerprint\x18\x03 \x01(\fR\x17expectedPlanFingerprint\x12U\n" +
+	"\x16expected_base_revision\x18\x04 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x14expectedBaseRevision\x12'\n" +
+	"\x0fidempotency_key\x18\x05 \x01(\tR\x0eidempotencyKey\"\xeb\x02\n" +
+	"\x13ApplySchemaResponse\x12$\n" +
+	"\x0eschema_plan_id\x18\x01 \x01(\tR\fschemaPlanId\x12H\n" +
+	"\x0fschema_revision\x18\x02 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x0eschemaRevision\x12:\n" +
+	"\x19active_schema_fingerprint\x18\x03 \x01(\fR\x17activeSchemaFingerprint\x12N\n" +
+	"\x11created_resources\x18\x04 \x03(\v2!.mycel.common.v1.ResourceIdentityR\x10createdResources\x12X\n" +
+	"\x15resolved_dependencies\x18\x05 \x03(\v2#.mycel.common.v1.ResolvedDependencyR\x14resolvedDependencies*p\n" +
+	"\x10SchemaEntityKind\x12\"\n" +
+	"\x1eSCHEMA_ENTITY_KIND_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17SCHEMA_ENTITY_KIND_NODE\x10\x01\x12\x1b\n" +
+	"\x17SCHEMA_ENTITY_KIND_EDGE\x10\x02*\xcf\x02\n" +
+	"\x14SchemaPlanActionKind\x12'\n" +
+	"#SCHEMA_PLAN_ACTION_KIND_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x1eSCHEMA_PLAN_ACTION_KIND_CREATE\x10\x01\x12\"\n" +
+	"\x1eSCHEMA_PLAN_ACTION_KIND_UPDATE\x10\x02\x12\"\n" +
+	"\x1eSCHEMA_PLAN_ACTION_KIND_RENAME\x10\x03\x121\n" +
+	"-SCHEMA_PLAN_ACTION_KIND_PROMOTE_DYNAMIC_FIELD\x10\x04\x12$\n" +
+	" SCHEMA_PLAN_ACTION_KIND_BACKFILL\x10\x05\x12%\n" +
+	"!SCHEMA_PLAN_ACTION_KIND_DEPRECATE\x10\x06\x12\"\n" +
+	"\x1eSCHEMA_PLAN_ACTION_KIND_DELETE\x10\a2\xf3\x03\n" +
 	"\x12AdminSchemaService\x12b\n" +
 	"\x0fGetDomainSchema\x12&.mycel.admin.v1.GetDomainSchemaRequest\x1a'.mycel.admin.v1.GetDomainSchemaResponse\x12k\n" +
 	"\x12DeleteDomainSchema\x12).mycel.admin.v1.DeleteDomainSchemaRequest\x1a*.mycel.admin.v1.DeleteDomainSchemaResponse\x12_\n" +
-	"\x0eValidateSchema\x12%.mycel.admin.v1.ValidateSchemaRequest\x1a&.mycel.admin.v1.ValidateSchemaResponseB\xba\x01\n" +
+	"\x0eValidateSchema\x12%.mycel.admin.v1.ValidateSchemaRequest\x1a&.mycel.admin.v1.ValidateSchemaResponse\x12S\n" +
+	"\n" +
+	"PlanSchema\x12!.mycel.admin.v1.PlanSchemaRequest\x1a\".mycel.admin.v1.PlanSchemaResponse\x12V\n" +
+	"\vApplySchema\x12\".mycel.admin.v1.ApplySchemaRequest\x1a#.mycel.admin.v1.ApplySchemaResponseB\xba\x01\n" +
 	"\x12com.mycel.admin.v1B\vSchemaProtoP\x01Z=github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x0eMycel.Admin.V1\xca\x02\x0eMycel\\Admin\\V1\xe2\x02\x1aMycel\\Admin\\V1\\GPBMetadata\xea\x02\x10Mycel::Admin::V1b\x06proto3"
 
 var (
@@ -323,29 +1371,78 @@ func file_mycel_admin_v1_schema_proto_rawDescGZIP() []byte {
 	return file_mycel_admin_v1_schema_proto_rawDescData
 }
 
-var file_mycel_admin_v1_schema_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_mycel_admin_v1_schema_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_mycel_admin_v1_schema_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_mycel_admin_v1_schema_proto_goTypes = []any{
-	(*GetDomainSchemaRequest)(nil),     // 0: mycel.admin.v1.GetDomainSchemaRequest
-	(*GetDomainSchemaResponse)(nil),    // 1: mycel.admin.v1.GetDomainSchemaResponse
-	(*DeleteDomainSchemaRequest)(nil),  // 2: mycel.admin.v1.DeleteDomainSchemaRequest
-	(*DeleteDomainSchemaResponse)(nil), // 3: mycel.admin.v1.DeleteDomainSchemaResponse
-	(*ValidateSchemaRequest)(nil),      // 4: mycel.admin.v1.ValidateSchemaRequest
-	(*ValidateSchemaResponse)(nil),     // 5: mycel.admin.v1.ValidateSchemaResponse
-	(*v1.SchemaValidationIssue)(nil),   // 6: mycel.client.v1.SchemaValidationIssue
+	(SchemaEntityKind)(0),              // 0: mycel.admin.v1.SchemaEntityKind
+	(SchemaPlanActionKind)(0),          // 1: mycel.admin.v1.SchemaPlanActionKind
+	(*GetDomainSchemaRequest)(nil),     // 2: mycel.admin.v1.GetDomainSchemaRequest
+	(*GetDomainSchemaResponse)(nil),    // 3: mycel.admin.v1.GetDomainSchemaResponse
+	(*DeleteDomainSchemaRequest)(nil),  // 4: mycel.admin.v1.DeleteDomainSchemaRequest
+	(*DeleteDomainSchemaResponse)(nil), // 5: mycel.admin.v1.DeleteDomainSchemaResponse
+	(*ValidateSchemaRequest)(nil),      // 6: mycel.admin.v1.ValidateSchemaRequest
+	(*ValidateSchemaResponse)(nil),     // 7: mycel.admin.v1.ValidateSchemaResponse
+	(*SchemaFieldPlan)(nil),            // 8: mycel.admin.v1.SchemaFieldPlan
+	(*SchemaEntityTypePlan)(nil),       // 9: mycel.admin.v1.SchemaEntityTypePlan
+	(*SchemaResolvedDefault)(nil),      // 10: mycel.admin.v1.SchemaResolvedDefault
+	(*SchemaPlanAction)(nil),           // 11: mycel.admin.v1.SchemaPlanAction
+	(*SchemaPlan)(nil),                 // 12: mycel.admin.v1.SchemaPlan
+	(*PlanSchemaRequest)(nil),          // 13: mycel.admin.v1.PlanSchemaRequest
+	(*PlanSchemaResponse)(nil),         // 14: mycel.admin.v1.PlanSchemaResponse
+	(*ApplySchemaRequest)(nil),         // 15: mycel.admin.v1.ApplySchemaRequest
+	(*ApplySchemaResponse)(nil),        // 16: mycel.admin.v1.ApplySchemaResponse
+	(*v1.DomainRevision)(nil),          // 17: mycel.common.v1.DomainRevision
+	(*v11.SchemaValidationIssue)(nil),  // 18: mycel.client.v1.SchemaValidationIssue
+	(*v1.ResolvedDependency)(nil),      // 19: mycel.common.v1.ResolvedDependency
+	(*v1.ValidationDiagnostic)(nil),    // 20: mycel.common.v1.ValidationDiagnostic
+	(*v1.ResourceIdentity)(nil),        // 21: mycel.common.v1.ResourceIdentity
+	(*timestamppb.Timestamp)(nil),      // 22: google.protobuf.Timestamp
 }
 var file_mycel_admin_v1_schema_proto_depIdxs = []int32{
-	6, // 0: mycel.admin.v1.ValidateSchemaResponse.issues:type_name -> mycel.client.v1.SchemaValidationIssue
-	0, // 1: mycel.admin.v1.AdminSchemaService.GetDomainSchema:input_type -> mycel.admin.v1.GetDomainSchemaRequest
-	2, // 2: mycel.admin.v1.AdminSchemaService.DeleteDomainSchema:input_type -> mycel.admin.v1.DeleteDomainSchemaRequest
-	4, // 3: mycel.admin.v1.AdminSchemaService.ValidateSchema:input_type -> mycel.admin.v1.ValidateSchemaRequest
-	1, // 4: mycel.admin.v1.AdminSchemaService.GetDomainSchema:output_type -> mycel.admin.v1.GetDomainSchemaResponse
-	3, // 5: mycel.admin.v1.AdminSchemaService.DeleteDomainSchema:output_type -> mycel.admin.v1.DeleteDomainSchemaResponse
-	5, // 6: mycel.admin.v1.AdminSchemaService.ValidateSchema:output_type -> mycel.admin.v1.ValidateSchemaResponse
-	4, // [4:7] is the sub-list for method output_type
-	1, // [1:4] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	17, // 0: mycel.admin.v1.ValidateSchemaRequest.base_revision:type_name -> mycel.common.v1.DomainRevision
+	18, // 1: mycel.admin.v1.ValidateSchemaResponse.issues:type_name -> mycel.client.v1.SchemaValidationIssue
+	17, // 2: mycel.admin.v1.ValidateSchemaResponse.validated_revision:type_name -> mycel.common.v1.DomainRevision
+	9,  // 3: mycel.admin.v1.ValidateSchemaResponse.entity_types:type_name -> mycel.admin.v1.SchemaEntityTypePlan
+	10, // 4: mycel.admin.v1.ValidateSchemaResponse.resolved_defaults:type_name -> mycel.admin.v1.SchemaResolvedDefault
+	19, // 5: mycel.admin.v1.ValidateSchemaResponse.resolved_dependencies:type_name -> mycel.common.v1.ResolvedDependency
+	20, // 6: mycel.admin.v1.ValidateSchemaResponse.diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
+	0,  // 7: mycel.admin.v1.SchemaEntityTypePlan.entity_kind:type_name -> mycel.admin.v1.SchemaEntityKind
+	8,  // 8: mycel.admin.v1.SchemaEntityTypePlan.fields:type_name -> mycel.admin.v1.SchemaFieldPlan
+	21, // 9: mycel.admin.v1.SchemaResolvedDefault.resource:type_name -> mycel.common.v1.ResourceIdentity
+	1,  // 10: mycel.admin.v1.SchemaPlanAction.kind:type_name -> mycel.admin.v1.SchemaPlanActionKind
+	21, // 11: mycel.admin.v1.SchemaPlanAction.target:type_name -> mycel.common.v1.ResourceIdentity
+	20, // 12: mycel.admin.v1.SchemaPlanAction.diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
+	17, // 13: mycel.admin.v1.SchemaPlan.base_revision:type_name -> mycel.common.v1.DomainRevision
+	9,  // 14: mycel.admin.v1.SchemaPlan.entity_types:type_name -> mycel.admin.v1.SchemaEntityTypePlan
+	10, // 15: mycel.admin.v1.SchemaPlan.resolved_defaults:type_name -> mycel.admin.v1.SchemaResolvedDefault
+	19, // 16: mycel.admin.v1.SchemaPlan.resolved_dependencies:type_name -> mycel.common.v1.ResolvedDependency
+	11, // 17: mycel.admin.v1.SchemaPlan.actions:type_name -> mycel.admin.v1.SchemaPlanAction
+	20, // 18: mycel.admin.v1.SchemaPlan.dependency_diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
+	20, // 19: mycel.admin.v1.SchemaPlan.ambiguity_diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
+	20, // 20: mycel.admin.v1.SchemaPlan.destructive_change_diagnostics:type_name -> mycel.common.v1.ValidationDiagnostic
+	22, // 21: mycel.admin.v1.SchemaPlan.create_time:type_name -> google.protobuf.Timestamp
+	22, // 22: mycel.admin.v1.SchemaPlan.expire_time:type_name -> google.protobuf.Timestamp
+	17, // 23: mycel.admin.v1.PlanSchemaRequest.base_revision:type_name -> mycel.common.v1.DomainRevision
+	12, // 24: mycel.admin.v1.PlanSchemaResponse.plan:type_name -> mycel.admin.v1.SchemaPlan
+	17, // 25: mycel.admin.v1.ApplySchemaRequest.expected_base_revision:type_name -> mycel.common.v1.DomainRevision
+	17, // 26: mycel.admin.v1.ApplySchemaResponse.schema_revision:type_name -> mycel.common.v1.DomainRevision
+	21, // 27: mycel.admin.v1.ApplySchemaResponse.created_resources:type_name -> mycel.common.v1.ResourceIdentity
+	19, // 28: mycel.admin.v1.ApplySchemaResponse.resolved_dependencies:type_name -> mycel.common.v1.ResolvedDependency
+	2,  // 29: mycel.admin.v1.AdminSchemaService.GetDomainSchema:input_type -> mycel.admin.v1.GetDomainSchemaRequest
+	4,  // 30: mycel.admin.v1.AdminSchemaService.DeleteDomainSchema:input_type -> mycel.admin.v1.DeleteDomainSchemaRequest
+	6,  // 31: mycel.admin.v1.AdminSchemaService.ValidateSchema:input_type -> mycel.admin.v1.ValidateSchemaRequest
+	13, // 32: mycel.admin.v1.AdminSchemaService.PlanSchema:input_type -> mycel.admin.v1.PlanSchemaRequest
+	15, // 33: mycel.admin.v1.AdminSchemaService.ApplySchema:input_type -> mycel.admin.v1.ApplySchemaRequest
+	3,  // 34: mycel.admin.v1.AdminSchemaService.GetDomainSchema:output_type -> mycel.admin.v1.GetDomainSchemaResponse
+	5,  // 35: mycel.admin.v1.AdminSchemaService.DeleteDomainSchema:output_type -> mycel.admin.v1.DeleteDomainSchemaResponse
+	7,  // 36: mycel.admin.v1.AdminSchemaService.ValidateSchema:output_type -> mycel.admin.v1.ValidateSchemaResponse
+	14, // 37: mycel.admin.v1.AdminSchemaService.PlanSchema:output_type -> mycel.admin.v1.PlanSchemaResponse
+	16, // 38: mycel.admin.v1.AdminSchemaService.ApplySchema:output_type -> mycel.admin.v1.ApplySchemaResponse
+	34, // [34:39] is the sub-list for method output_type
+	29, // [29:34] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_mycel_admin_v1_schema_proto_init() }
@@ -358,13 +1455,14 @@ func file_mycel_admin_v1_schema_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_admin_v1_schema_proto_rawDesc), len(file_mycel_admin_v1_schema_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   6,
+			NumEnums:      2,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_mycel_admin_v1_schema_proto_goTypes,
 		DependencyIndexes: file_mycel_admin_v1_schema_proto_depIdxs,
+		EnumInfos:         file_mycel_admin_v1_schema_proto_enumTypes,
 		MessageInfos:      file_mycel_admin_v1_schema_proto_msgTypes,
 	}.Build()
 	File_mycel_admin_v1_schema_proto = out.File

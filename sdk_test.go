@@ -285,6 +285,10 @@ func (f *fakeClientAuth) GetMyAccess(context.Context, *commonv1.GetMyAccessReque
 	return &commonv1.GetMyAccessResponse{}, nil
 }
 
+func (f *fakeClientAuth) GetServerCompatibility(context.Context, *commonv1.GetServerCompatibilityRequest, ...grpc.CallOption) (*commonv1.GetServerCompatibilityResponse, error) {
+	return &commonv1.GetServerCompatibilityResponse{Compatibility: &commonv1.ServerCompatibility{ApiContractId: "myceldb-semantic-refactoring-2.0"}}, nil
+}
+
 func (f *fakeClientAuth) ListAuthSessions(context.Context, *commonv1.ListAuthSessionsRequest, ...grpc.CallOption) (*commonv1.ListAuthSessionsResponse, error) {
 	return &commonv1.ListAuthSessionsResponse{}, nil
 }

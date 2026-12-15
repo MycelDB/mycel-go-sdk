@@ -8,6 +8,7 @@ import (
 	"unicode/utf8"
 
 	clientv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/client/v1"
+	commonv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -60,9 +61,19 @@ func (c *Client) BeginTransaction(ctx context.Context, sessionID string, mode cl
 // generate an operation ID. The returned transaction includes the resolved
 // operation ID.
 func (c *Client) BeginTransactionWithOperationID(ctx context.Context, sessionID string, mode clientv1.TransactionMode, operationID string) (*clientv1.GraphTransaction, error) {
+	return c.beginTransaction(ctx, &clientv1.BeginTransactionRequest{SessionId: sessionID, Mode: mode, OperationId: operationID})
+}
+
+// BeginReadOnlyTransactionWithContext creates or selects a bounded read-only
+// snapshot using one of the latest, exact, minimum, or transaction selectors.
+func (c *Client) BeginReadOnlyTransactionWithContext(ctx context.Context, sessionID string, readContext *commonv1.ReadContext) (*clientv1.GraphTransaction, error) {
+	return c.beginTransaction(ctx, &clientv1.BeginTransactionRequest{SessionId: sessionID, Mode: clientv1.TransactionMode_TRANSACTION_MODE_READ_ONLY, ReadContext: readContext})
+}
+
+func (c *Client) beginTransaction(ctx context.Context, request *clientv1.BeginTransactionRequest) (*clientv1.GraphTransaction, error) {
 	callCtx, cancel := c.AuthCallContext(ctx)
 	defer cancel()
-	res, err := c.Transaction.BeginTransaction(callCtx, &clientv1.BeginTransactionRequest{SessionId: sessionID, Mode: mode, OperationId: operationID})
+	res, err := c.Transaction.BeginTransaction(callCtx, request)
 	if err != nil {
 		return nil, err
 	}
