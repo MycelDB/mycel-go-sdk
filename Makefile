@@ -1,7 +1,10 @@
-.PHONY: generate test
+.PHONY: generate check-phase12-removed-surfaces test
 
 generate:
 	./scripts/generate-proto.sh
 
-test: generate
+check-phase12-removed-surfaces:
+	./scripts/check-phase12-removed-surfaces.sh
+
+test: generate check-phase12-removed-surfaces
 	go test ./...
