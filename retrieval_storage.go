@@ -47,7 +47,7 @@ func (c *AdminClient) PlanRetrievalStorageAction(ctx context.Context, inspection
 	if err != nil {
 		return nil, err
 	}
-	response, err := c.RetrievalStorage.PlanRetrievalStorageAction(ctx, &adminv1.PlanRetrievalStorageActionRequest{Scope: cloneScope(inspection.GetScope()), Action: action, InventoryDigest: append([]byte(nil), inspection.GetInventoryDigest()...), SelectedItemIds: selected})
+	response, err := c.RetrievalStorage.PlanRetrievalStorageAction(ctx, retrievalStoragePlanRequest(inspection.GetScope(), action, inspection.GetInventoryDigest(), selected))
 	if err != nil {
 		return nil, err
 	}
@@ -87,7 +87,7 @@ func (c *AdminClient) ApplyRetrievalStorageAction(ctx context.Context, plan *adm
 	if requirements.GetRequiresExternalDataAcknowledgement() && !options.AcknowledgeExternalDataCannotRegenerate {
 		return nil, errors.New("retrieval storage plan requires explicit external-data acknowledgement")
 	}
-	request := &adminv1.ApplyRetrievalStorageActionRequest{Scope: cloneScope(plan.GetScope()), PlanId: plan.GetPlanId(), PlanDigest: append([]byte(nil), plan.GetPlanDigest()...), ConfirmationToken: append([]byte(nil), plan.GetConfirmationToken()...), VerifiedBackupSetId: strings.TrimSpace(options.VerifiedBackupSetID), AcknowledgeExternalDataCannotBeRegenerated: options.AcknowledgeExternalDataCannotRegenerate, IdempotencyKey: strings.TrimSpace(options.IdempotencyKey)}
+	request := retrievalStorageApplyRequest(plan, options)
 	response, err := c.RetrievalStorage.ApplyRetrievalStorageAction(ctx, request)
 	if err != nil {
 		return nil, err
@@ -213,6 +213,14 @@ func (c *AdminClient) CancelRetrievalStorageOperation(ctx context.Context, scope
 		return nil, err
 	}
 	return requireStorageOperation(response.GetOperation(), "cancel")
+}
+
+func retrievalStoragePlanRequest(scope *commonv1.ResourceScope, action adminv1.RetrievalStorageAction, inventoryDigest []byte, selectedItemIDs []string) *adminv1.PlanRetrievalStorageActionRequest {
+	return &adminv1.PlanRetrievalStorageActionRequest{Scope: cloneScope(scope), Action: action, InventoryDigest: append([]byte(nil), inventoryDigest...), SelectedItemIds: append([]string(nil), selectedItemIDs...)}
+}
+
+func retrievalStorageApplyRequest(plan *adminv1.RetrievalStorageActionPlan, options RetrievalStorageApplyOptions) *adminv1.ApplyRetrievalStorageActionRequest {
+	return &adminv1.ApplyRetrievalStorageActionRequest{Scope: cloneScope(plan.GetScope()), PlanId: plan.GetPlanId(), PlanDigest: append([]byte(nil), plan.GetPlanDigest()...), ConfirmationToken: append([]byte(nil), plan.GetConfirmationToken()...), VerifiedBackupSetId: strings.TrimSpace(options.VerifiedBackupSetID), AcknowledgeExternalDataCannotBeRegenerated: options.AcknowledgeExternalDataCannotRegenerate, IdempotencyKey: strings.TrimSpace(options.IdempotencyKey)}
 }
 
 func requireStorageOperation(operation *commonv1.LongRunningOperation, action string) (*commonv1.LongRunningOperation, error) {

@@ -7,6 +7,7 @@ import (
 	"reflect"
 	"testing"
 
+	adminv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1"
 	clientv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/client/v1"
 	commonv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
 	statuspb "google.golang.org/genproto/googleapis/rpc/status"
@@ -33,6 +34,34 @@ type phase13InteropFixture struct {
 			ExecutionLimitsOmitted    bool `json:"executionLimitsOmitted"`
 		} `json:"expected"`
 	} `json:"continuation"`
+	MaintenanceStorageEvidence struct {
+		Scope struct {
+			SpaceID  string `json:"spaceId"`
+			DomainID string `json:"domainId"`
+		} `json:"scope"`
+		OperationID       string   `json:"operationId"`
+		WatchCursor       []int    `json:"watchCursorBytes"`
+		InventoryDigest   []int    `json:"inventoryDigestBytes"`
+		Action            int32    `json:"action"`
+		SelectedItemIDs   []string `json:"selectedItemIds"`
+		PlanID            string   `json:"planId"`
+		PlanDigest        []int    `json:"planDigestBytes"`
+		ConfirmationToken []int    `json:"confirmationTokenBytes"`
+		Apply             struct {
+			IdempotencyKey      string `json:"idempotencyKey"`
+			VerifiedBackupSetID string `json:"verifiedBackupSetId"`
+			AcknowledgeExternal bool   `json:"acknowledgeExternalDataCannotBeRegenerated"`
+		} `json:"apply"`
+		Expected struct {
+			WatchCursorPreserved       bool `json:"watchCursorPreserved"`
+			InventoryDigestPreserved   bool `json:"inventoryDigestPreserved"`
+			SelectedItemOrderPreserved bool `json:"selectedItemOrderPreserved"`
+			PlanIDPreserved            bool `json:"planIdPreserved"`
+			PlanDigestPreserved        bool `json:"planDigestPreserved"`
+			ConfirmationTokenPreserved bool `json:"confirmationTokenPreserved"`
+			EvidenceSynthesizedBySDK   bool `json:"evidenceSynthesizedBySdk"`
+		} `json:"expected"`
+	} `json:"maintenanceStorageEvidence"`
 	StructuredError struct {
 		GRPCCode   int32  `json:"grpcCode"`
 		Message    string `json:"message"`
@@ -84,6 +113,19 @@ func TestPhase13InteroperabilityFixturePreservesContinuationAndStructuredErrors(
 	continuation := fake.requests[1]
 	if continuation.GetScope().GetSpaceId() != fixture.Continuation.Scope.SpaceID || continuation.GetScope().GetDomainId() != fixture.Continuation.Scope.DomainID || continuation.GetPageSize() != fixture.Continuation.PageSize || !reflect.DeepEqual(continuation.GetPageToken(), token) || continuation.GetRetrieval() != nil || continuation.GetRetrievalRequestId() != "" || continuation.GetExecutionLimits() != nil {
 		t.Fatalf("continuation=%+v", continuation)
+	}
+
+	evidence := fixture.MaintenanceStorageEvidence
+	scope := &commonv1.ResourceScope{SpaceId: evidence.Scope.SpaceID, DomainId: evidence.Scope.DomainID}
+	cursorBytes := fixtureBytes(t, evidence.WatchCursor)
+	watchRequest := retrievalMaintenanceWatchRequest(scope, evidence.OperationID, &commonv1.OperationWatchCursor{Token: cursorBytes})
+	inventoryDigest := fixtureBytes(t, evidence.InventoryDigest)
+	planRequest := retrievalStoragePlanRequest(scope, adminv1.RetrievalStorageAction(evidence.Action), inventoryDigest, evidence.SelectedItemIDs)
+	planDigest := fixtureBytes(t, evidence.PlanDigest)
+	confirmationToken := fixtureBytes(t, evidence.ConfirmationToken)
+	applyRequest := retrievalStorageApplyRequest(&adminv1.RetrievalStorageActionPlan{Scope: scope, PlanId: evidence.PlanID, PlanDigest: planDigest, ConfirmationToken: confirmationToken}, RetrievalStorageApplyOptions{IdempotencyKey: evidence.Apply.IdempotencyKey, VerifiedBackupSetID: evidence.Apply.VerifiedBackupSetID, AcknowledgeExternalDataCannotRegenerate: evidence.Apply.AcknowledgeExternal})
+	if !evidence.Expected.WatchCursorPreserved || !reflect.DeepEqual(watchRequest.GetCursor().GetToken(), cursorBytes) || !evidence.Expected.InventoryDigestPreserved || !reflect.DeepEqual(planRequest.GetInventoryDigest(), inventoryDigest) || !evidence.Expected.SelectedItemOrderPreserved || !reflect.DeepEqual(planRequest.GetSelectedItemIds(), evidence.SelectedItemIDs) || !evidence.Expected.PlanIDPreserved || applyRequest.GetPlanId() != evidence.PlanID || !evidence.Expected.PlanDigestPreserved || !reflect.DeepEqual(applyRequest.GetPlanDigest(), planDigest) || !evidence.Expected.ConfirmationTokenPreserved || !reflect.DeepEqual(applyRequest.GetConfirmationToken(), confirmationToken) || evidence.Expected.EvidenceSynthesizedBySDK {
+		t.Fatalf("maintenance/storage evidence was not preserved: watch=%+v plan=%+v apply=%+v", watchRequest, planRequest, applyRequest)
 	}
 
 	var rpcStatus statuspb.Status
