@@ -21,11 +21,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	QueryService_ExecuteQuery_FullMethodName     = "/mycel.client.v1.QueryService/ExecuteQuery"
-	QueryService_ExecuteGQL_FullMethodName       = "/mycel.client.v1.QueryService/ExecuteGQL"
-	QueryService_ExplainQuery_FullMethodName     = "/mycel.client.v1.QueryService/ExplainQuery"
-	QueryService_ExplainGQL_FullMethodName       = "/mycel.client.v1.QueryService/ExplainGQL"
-	QueryService_ExecuteGQLScript_FullMethodName = "/mycel.client.v1.QueryService/ExecuteGQLScript"
+	QueryService_ExecuteQuery_FullMethodName         = "/mycel.client.v1.QueryService/ExecuteQuery"
+	QueryService_ExecuteGQL_FullMethodName           = "/mycel.client.v1.QueryService/ExecuteGQL"
+	QueryService_ExplainQuery_FullMethodName         = "/mycel.client.v1.QueryService/ExplainQuery"
+	QueryService_ExplainGQL_FullMethodName           = "/mycel.client.v1.QueryService/ExplainGQL"
+	QueryService_ExecuteGQLScript_FullMethodName     = "/mycel.client.v1.QueryService/ExecuteGQLScript"
+	QueryService_GetQueryCapabilities_FullMethodName = "/mycel.client.v1.QueryService/GetQueryCapabilities"
+	QueryService_ExecuteBoundedQuery_FullMethodName  = "/mycel.client.v1.QueryService/ExecuteBoundedQuery"
+	QueryService_ExplainBoundedQuery_FullMethodName  = "/mycel.client.v1.QueryService/ExplainBoundedQuery"
 )
 
 // QueryServiceClient is the client API for QueryService service.
@@ -46,6 +49,15 @@ type QueryServiceClient interface {
 	ExplainGQL(ctx context.Context, in *ExplainGQLRequest, opts ...grpc.CallOption) (*ExplainGQLResponse, error)
 	// ExecuteGQLScript executes multiple semicolon-separated Mycel GQL statements.
 	ExecuteGQLScript(ctx context.Context, in *ExecuteGQLScriptRequest, opts ...grpc.CallOption) (*ExecuteGQLScriptResponse, error)
+	// GetQueryCapabilities advertises optional query features for the authorized
+	// transaction. Availability does not imply that every query can be planned.
+	GetQueryCapabilities(ctx context.Context, in *GetQueryCapabilitiesRequest, opts ...grpc.CallOption) (*GetQueryCapabilitiesResponse, error)
+	// ExecuteBoundedQuery executes a structured read using the bounded predicate
+	// negation contract. Never retry this request through ExecuteQuery: older
+	// servers can ignore the unknown negation arm of Expr.
+	ExecuteBoundedQuery(ctx context.Context, in *ExecuteBoundedQueryRequest, opts ...grpc.CallOption) (*ExecuteBoundedQueryResponse, error)
+	// ExplainBoundedQuery checks the same bounded plan without reading graph data.
+	ExplainBoundedQuery(ctx context.Context, in *ExplainBoundedQueryRequest, opts ...grpc.CallOption) (*ExplainBoundedQueryResponse, error)
 }
 
 type queryServiceClient struct {
@@ -106,6 +118,36 @@ func (c *queryServiceClient) ExecuteGQLScript(ctx context.Context, in *ExecuteGQ
 	return out, nil
 }
 
+func (c *queryServiceClient) GetQueryCapabilities(ctx context.Context, in *GetQueryCapabilitiesRequest, opts ...grpc.CallOption) (*GetQueryCapabilitiesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetQueryCapabilitiesResponse)
+	err := c.cc.Invoke(ctx, QueryService_GetQueryCapabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *queryServiceClient) ExecuteBoundedQuery(ctx context.Context, in *ExecuteBoundedQueryRequest, opts ...grpc.CallOption) (*ExecuteBoundedQueryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExecuteBoundedQueryResponse)
+	err := c.cc.Invoke(ctx, QueryService_ExecuteBoundedQuery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *queryServiceClient) ExplainBoundedQuery(ctx context.Context, in *ExplainBoundedQueryRequest, opts ...grpc.CallOption) (*ExplainBoundedQueryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExplainBoundedQueryResponse)
+	err := c.cc.Invoke(ctx, QueryService_ExplainBoundedQuery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // QueryServiceServer is the server API for QueryService service.
 // All implementations must embed UnimplementedQueryServiceServer
 // for forward compatibility.
@@ -124,6 +166,15 @@ type QueryServiceServer interface {
 	ExplainGQL(context.Context, *ExplainGQLRequest) (*ExplainGQLResponse, error)
 	// ExecuteGQLScript executes multiple semicolon-separated Mycel GQL statements.
 	ExecuteGQLScript(context.Context, *ExecuteGQLScriptRequest) (*ExecuteGQLScriptResponse, error)
+	// GetQueryCapabilities advertises optional query features for the authorized
+	// transaction. Availability does not imply that every query can be planned.
+	GetQueryCapabilities(context.Context, *GetQueryCapabilitiesRequest) (*GetQueryCapabilitiesResponse, error)
+	// ExecuteBoundedQuery executes a structured read using the bounded predicate
+	// negation contract. Never retry this request through ExecuteQuery: older
+	// servers can ignore the unknown negation arm of Expr.
+	ExecuteBoundedQuery(context.Context, *ExecuteBoundedQueryRequest) (*ExecuteBoundedQueryResponse, error)
+	// ExplainBoundedQuery checks the same bounded plan without reading graph data.
+	ExplainBoundedQuery(context.Context, *ExplainBoundedQueryRequest) (*ExplainBoundedQueryResponse, error)
 	mustEmbedUnimplementedQueryServiceServer()
 }
 
@@ -148,6 +199,15 @@ func (UnimplementedQueryServiceServer) ExplainGQL(context.Context, *ExplainGQLRe
 }
 func (UnimplementedQueryServiceServer) ExecuteGQLScript(context.Context, *ExecuteGQLScriptRequest) (*ExecuteGQLScriptResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ExecuteGQLScript not implemented")
+}
+func (UnimplementedQueryServiceServer) GetQueryCapabilities(context.Context, *GetQueryCapabilitiesRequest) (*GetQueryCapabilitiesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetQueryCapabilities not implemented")
+}
+func (UnimplementedQueryServiceServer) ExecuteBoundedQuery(context.Context, *ExecuteBoundedQueryRequest) (*ExecuteBoundedQueryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ExecuteBoundedQuery not implemented")
+}
+func (UnimplementedQueryServiceServer) ExplainBoundedQuery(context.Context, *ExplainBoundedQueryRequest) (*ExplainBoundedQueryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ExplainBoundedQuery not implemented")
 }
 func (UnimplementedQueryServiceServer) mustEmbedUnimplementedQueryServiceServer() {}
 func (UnimplementedQueryServiceServer) testEmbeddedByValue()                      {}
@@ -260,6 +320,60 @@ func _QueryService_ExecuteGQLScript_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _QueryService_GetQueryCapabilities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetQueryCapabilitiesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QueryServiceServer).GetQueryCapabilities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: QueryService_GetQueryCapabilities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QueryServiceServer).GetQueryCapabilities(ctx, req.(*GetQueryCapabilitiesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _QueryService_ExecuteBoundedQuery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExecuteBoundedQueryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QueryServiceServer).ExecuteBoundedQuery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: QueryService_ExecuteBoundedQuery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QueryServiceServer).ExecuteBoundedQuery(ctx, req.(*ExecuteBoundedQueryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _QueryService_ExplainBoundedQuery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExplainBoundedQueryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QueryServiceServer).ExplainBoundedQuery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: QueryService_ExplainBoundedQuery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QueryServiceServer).ExplainBoundedQuery(ctx, req.(*ExplainBoundedQueryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // QueryService_ServiceDesc is the grpc.ServiceDesc for QueryService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -286,6 +400,18 @@ var QueryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ExecuteGQLScript",
 			Handler:    _QueryService_ExecuteGQLScript_Handler,
+		},
+		{
+			MethodName: "GetQueryCapabilities",
+			Handler:    _QueryService_GetQueryCapabilities_Handler,
+		},
+		{
+			MethodName: "ExecuteBoundedQuery",
+			Handler:    _QueryService_ExecuteBoundedQuery_Handler,
+		},
+		{
+			MethodName: "ExplainBoundedQuery",
+			Handler:    _QueryService_ExplainBoundedQuery_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

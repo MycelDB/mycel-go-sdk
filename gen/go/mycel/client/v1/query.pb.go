@@ -504,6 +504,382 @@ func (SortDirection) EnumDescriptor() ([]byte, []int) {
 	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{6}
 }
 
+type GetQueryCapabilitiesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TransactionId string                 `protobuf:"bytes,1,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetQueryCapabilitiesRequest) Reset() {
+	*x = GetQueryCapabilitiesRequest{}
+	mi := &file_mycel_client_v1_query_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetQueryCapabilitiesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetQueryCapabilitiesRequest) ProtoMessage() {}
+
+func (x *GetQueryCapabilitiesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_query_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetQueryCapabilitiesRequest.ProtoReflect.Descriptor instead.
+func (*GetQueryCapabilitiesRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *GetQueryCapabilitiesRequest) GetTransactionId() string {
+	if x != nil {
+		return x.TransactionId
+	}
+	return ""
+}
+
+type GetQueryCapabilitiesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Absent if bounded predicate negation is unavailable for this transaction.
+	BoundedPredicateNegation *BoundedPredicateNegation `protobuf:"bytes,1,opt,name=bounded_predicate_negation,json=boundedPredicateNegation,proto3" json:"bounded_predicate_negation,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *GetQueryCapabilitiesResponse) Reset() {
+	*x = GetQueryCapabilitiesResponse{}
+	mi := &file_mycel_client_v1_query_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetQueryCapabilitiesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetQueryCapabilitiesResponse) ProtoMessage() {}
+
+func (x *GetQueryCapabilitiesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_query_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetQueryCapabilitiesResponse.ProtoReflect.Descriptor instead.
+func (*GetQueryCapabilitiesResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *GetQueryCapabilitiesResponse) GetBoundedPredicateNegation() *BoundedPredicateNegation {
+	if x != nil {
+		return x.BoundedPredicateNegation
+	}
+	return nil
+}
+
+type BoundedPredicateNegation struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Maximum size of the exact node ID universe considered by the planner;
+	// independent of page size and query result limits.
+	MaxNodeIds    int32 `protobuf:"varint,1,opt,name=max_node_ids,json=maxNodeIds,proto3" json:"max_node_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoundedPredicateNegation) Reset() {
+	*x = BoundedPredicateNegation{}
+	mi := &file_mycel_client_v1_query_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundedPredicateNegation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundedPredicateNegation) ProtoMessage() {}
+
+func (x *BoundedPredicateNegation) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_query_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundedPredicateNegation.ProtoReflect.Descriptor instead.
+func (*BoundedPredicateNegation) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *BoundedPredicateNegation) GetMaxNodeIds() int32 {
+	if x != nil {
+		return x.MaxNodeIds
+	}
+	return 0
+}
+
+type ExecuteBoundedQueryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TransactionId string                 `protobuf:"bytes,1,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	Query         *GraphQuery            `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Opaque continuation for the same query and transaction.
+	PageToken     string       `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	ReadOptions   *ReadOptions `protobuf:"bytes,5,opt,name=read_options,json=readOptions,proto3" json:"read_options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExecuteBoundedQueryRequest) Reset() {
+	*x = ExecuteBoundedQueryRequest{}
+	mi := &file_mycel_client_v1_query_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecuteBoundedQueryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecuteBoundedQueryRequest) ProtoMessage() {}
+
+func (x *ExecuteBoundedQueryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_query_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecuteBoundedQueryRequest.ProtoReflect.Descriptor instead.
+func (*ExecuteBoundedQueryRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ExecuteBoundedQueryRequest) GetTransactionId() string {
+	if x != nil {
+		return x.TransactionId
+	}
+	return ""
+}
+
+func (x *ExecuteBoundedQueryRequest) GetQuery() *GraphQuery {
+	if x != nil {
+		return x.Query
+	}
+	return nil
+}
+
+func (x *ExecuteBoundedQueryRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ExecuteBoundedQueryRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ExecuteBoundedQueryRequest) GetReadOptions() *ReadOptions {
+	if x != nil {
+		return x.ReadOptions
+	}
+	return nil
+}
+
+type ExecuteBoundedQueryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Result        *QueryResult           `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	ReadMetadata  *ReadMetadata          `protobuf:"bytes,2,opt,name=read_metadata,json=readMetadata,proto3" json:"read_metadata,omitempty"`
+	Diagnostics   *QueryDiagnostics      `protobuf:"bytes,3,opt,name=diagnostics,proto3" json:"diagnostics,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExecuteBoundedQueryResponse) Reset() {
+	*x = ExecuteBoundedQueryResponse{}
+	mi := &file_mycel_client_v1_query_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecuteBoundedQueryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecuteBoundedQueryResponse) ProtoMessage() {}
+
+func (x *ExecuteBoundedQueryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_query_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecuteBoundedQueryResponse.ProtoReflect.Descriptor instead.
+func (*ExecuteBoundedQueryResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ExecuteBoundedQueryResponse) GetResult() *QueryResult {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *ExecuteBoundedQueryResponse) GetReadMetadata() *ReadMetadata {
+	if x != nil {
+		return x.ReadMetadata
+	}
+	return nil
+}
+
+func (x *ExecuteBoundedQueryResponse) GetDiagnostics() *QueryDiagnostics {
+	if x != nil {
+		return x.Diagnostics
+	}
+	return nil
+}
+
+type ExplainBoundedQueryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TransactionId string                 `protobuf:"bytes,1,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	Query         *GraphQuery            `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
+	ReadOptions   *ReadOptions           `protobuf:"bytes,3,opt,name=read_options,json=readOptions,proto3" json:"read_options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExplainBoundedQueryRequest) Reset() {
+	*x = ExplainBoundedQueryRequest{}
+	mi := &file_mycel_client_v1_query_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExplainBoundedQueryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExplainBoundedQueryRequest) ProtoMessage() {}
+
+func (x *ExplainBoundedQueryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_query_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExplainBoundedQueryRequest.ProtoReflect.Descriptor instead.
+func (*ExplainBoundedQueryRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ExplainBoundedQueryRequest) GetTransactionId() string {
+	if x != nil {
+		return x.TransactionId
+	}
+	return ""
+}
+
+func (x *ExplainBoundedQueryRequest) GetQuery() *GraphQuery {
+	if x != nil {
+		return x.Query
+	}
+	return nil
+}
+
+func (x *ExplainBoundedQueryRequest) GetReadOptions() *ReadOptions {
+	if x != nil {
+		return x.ReadOptions
+	}
+	return nil
+}
+
+type ExplainBoundedQueryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Diagnostics   *QueryDiagnostics      `protobuf:"bytes,1,opt,name=diagnostics,proto3" json:"diagnostics,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExplainBoundedQueryResponse) Reset() {
+	*x = ExplainBoundedQueryResponse{}
+	mi := &file_mycel_client_v1_query_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExplainBoundedQueryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExplainBoundedQueryResponse) ProtoMessage() {}
+
+func (x *ExplainBoundedQueryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_query_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExplainBoundedQueryResponse.ProtoReflect.Descriptor instead.
+func (*ExplainBoundedQueryResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ExplainBoundedQueryResponse) GetDiagnostics() *QueryDiagnostics {
+	if x != nil {
+		return x.Diagnostics
+	}
+	return nil
+}
+
 type ExecuteQueryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TransactionId string                 `protobuf:"bytes,1,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
@@ -521,7 +897,7 @@ type ExecuteQueryRequest struct {
 
 func (x *ExecuteQueryRequest) Reset() {
 	*x = ExecuteQueryRequest{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[0]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -533,7 +909,7 @@ func (x *ExecuteQueryRequest) String() string {
 func (*ExecuteQueryRequest) ProtoMessage() {}
 
 func (x *ExecuteQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[0]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -546,7 +922,7 @@ func (x *ExecuteQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteQueryRequest.ProtoReflect.Descriptor instead.
 func (*ExecuteQueryRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{0}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ExecuteQueryRequest) GetTransactionId() string {
@@ -605,7 +981,7 @@ type ExecuteQueryResponse struct {
 
 func (x *ExecuteQueryResponse) Reset() {
 	*x = ExecuteQueryResponse{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[1]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -617,7 +993,7 @@ func (x *ExecuteQueryResponse) String() string {
 func (*ExecuteQueryResponse) ProtoMessage() {}
 
 func (x *ExecuteQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[1]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -630,7 +1006,7 @@ func (x *ExecuteQueryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteQueryResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteQueryResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{1}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ExecuteQueryResponse) GetRows() []*QueryRow {
@@ -683,7 +1059,7 @@ type ExecuteGQLRequest struct {
 
 func (x *ExecuteGQLRequest) Reset() {
 	*x = ExecuteGQLRequest{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[2]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -695,7 +1071,7 @@ func (x *ExecuteGQLRequest) String() string {
 func (*ExecuteGQLRequest) ProtoMessage() {}
 
 func (x *ExecuteGQLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[2]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -708,7 +1084,7 @@ func (x *ExecuteGQLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteGQLRequest.ProtoReflect.Descriptor instead.
 func (*ExecuteGQLRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{2}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ExecuteGQLRequest) GetTransactionId() string {
@@ -771,7 +1147,7 @@ type ExecuteGQLResponse struct {
 
 func (x *ExecuteGQLResponse) Reset() {
 	*x = ExecuteGQLResponse{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[3]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -783,7 +1159,7 @@ func (x *ExecuteGQLResponse) String() string {
 func (*ExecuteGQLResponse) ProtoMessage() {}
 
 func (x *ExecuteGQLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[3]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -796,7 +1172,7 @@ func (x *ExecuteGQLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteGQLResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteGQLResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{3}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ExecuteGQLResponse) GetResult() *QueryResult {
@@ -832,7 +1208,7 @@ type ExplainQueryRequest struct {
 
 func (x *ExplainQueryRequest) Reset() {
 	*x = ExplainQueryRequest{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[4]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -844,7 +1220,7 @@ func (x *ExplainQueryRequest) String() string {
 func (*ExplainQueryRequest) ProtoMessage() {}
 
 func (x *ExplainQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[4]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -857,7 +1233,7 @@ func (x *ExplainQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainQueryRequest.ProtoReflect.Descriptor instead.
 func (*ExplainQueryRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{4}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ExplainQueryRequest) GetTransactionId() string {
@@ -897,7 +1273,7 @@ type ExplainQueryResponse struct {
 
 func (x *ExplainQueryResponse) Reset() {
 	*x = ExplainQueryResponse{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[5]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -909,7 +1285,7 @@ func (x *ExplainQueryResponse) String() string {
 func (*ExplainQueryResponse) ProtoMessage() {}
 
 func (x *ExplainQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[5]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -922,7 +1298,7 @@ func (x *ExplainQueryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainQueryResponse.ProtoReflect.Descriptor instead.
 func (*ExplainQueryResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{5}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ExplainQueryResponse) GetDiagnostics() *QueryDiagnostics {
@@ -945,7 +1321,7 @@ type ExplainGQLRequest struct {
 
 func (x *ExplainGQLRequest) Reset() {
 	*x = ExplainGQLRequest{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[6]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -957,7 +1333,7 @@ func (x *ExplainGQLRequest) String() string {
 func (*ExplainGQLRequest) ProtoMessage() {}
 
 func (x *ExplainGQLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[6]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -970,7 +1346,7 @@ func (x *ExplainGQLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainGQLRequest.ProtoReflect.Descriptor instead.
 func (*ExplainGQLRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{6}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ExplainGQLRequest) GetTransactionId() string {
@@ -1017,7 +1393,7 @@ type ExplainGQLResponse struct {
 
 func (x *ExplainGQLResponse) Reset() {
 	*x = ExplainGQLResponse{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[7]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1029,7 +1405,7 @@ func (x *ExplainGQLResponse) String() string {
 func (*ExplainGQLResponse) ProtoMessage() {}
 
 func (x *ExplainGQLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[7]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1042,7 +1418,7 @@ func (x *ExplainGQLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainGQLResponse.ProtoReflect.Descriptor instead.
 func (*ExplainGQLResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{7}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ExplainGQLResponse) GetDiagnostics() *QueryDiagnostics {
@@ -1067,7 +1443,7 @@ type ExecuteGQLScriptRequest struct {
 
 func (x *ExecuteGQLScriptRequest) Reset() {
 	*x = ExecuteGQLScriptRequest{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[8]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1079,7 +1455,7 @@ func (x *ExecuteGQLScriptRequest) String() string {
 func (*ExecuteGQLScriptRequest) ProtoMessage() {}
 
 func (x *ExecuteGQLScriptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[8]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1092,7 +1468,7 @@ func (x *ExecuteGQLScriptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteGQLScriptRequest.ProtoReflect.Descriptor instead.
 func (*ExecuteGQLScriptRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{8}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ExecuteGQLScriptRequest) GetTransactionId() string {
@@ -1155,7 +1531,7 @@ type ExecuteGQLScriptResponse struct {
 
 func (x *ExecuteGQLScriptResponse) Reset() {
 	*x = ExecuteGQLScriptResponse{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[9]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1167,7 +1543,7 @@ func (x *ExecuteGQLScriptResponse) String() string {
 func (*ExecuteGQLScriptResponse) ProtoMessage() {}
 
 func (x *ExecuteGQLScriptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[9]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1180,7 +1556,7 @@ func (x *ExecuteGQLScriptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteGQLScriptResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteGQLScriptResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{9}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ExecuteGQLScriptResponse) GetStatements() []*GQLStatementResult {
@@ -1218,7 +1594,7 @@ type GQLStatementResult struct {
 
 func (x *GQLStatementResult) Reset() {
 	*x = GQLStatementResult{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[10]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1230,7 +1606,7 @@ func (x *GQLStatementResult) String() string {
 func (*GQLStatementResult) ProtoMessage() {}
 
 func (x *GQLStatementResult) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[10]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1243,7 +1619,7 @@ func (x *GQLStatementResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GQLStatementResult.ProtoReflect.Descriptor instead.
 func (*GQLStatementResult) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{10}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GQLStatementResult) GetIndex() int32 {
@@ -1306,7 +1682,7 @@ type QueryParameterValue struct {
 
 func (x *QueryParameterValue) Reset() {
 	*x = QueryParameterValue{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[11]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1318,7 +1694,7 @@ func (x *QueryParameterValue) String() string {
 func (*QueryParameterValue) ProtoMessage() {}
 
 func (x *QueryParameterValue) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[11]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1331,7 +1707,7 @@ func (x *QueryParameterValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryParameterValue.ProtoReflect.Descriptor instead.
 func (*QueryParameterValue) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{11}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *QueryParameterValue) GetValue() isQueryParameterValue_Value {
@@ -1401,7 +1777,7 @@ type QueryResourceLimits struct {
 
 func (x *QueryResourceLimits) Reset() {
 	*x = QueryResourceLimits{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[12]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1413,7 +1789,7 @@ func (x *QueryResourceLimits) String() string {
 func (*QueryResourceLimits) ProtoMessage() {}
 
 func (x *QueryResourceLimits) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[12]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1426,7 +1802,7 @@ func (x *QueryResourceLimits) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryResourceLimits.ProtoReflect.Descriptor instead.
 func (*QueryResourceLimits) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{12}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *QueryResourceLimits) GetMaximumRetrievalPaths() uint64 {
@@ -1546,7 +1922,7 @@ type QueryResult struct {
 
 func (x *QueryResult) Reset() {
 	*x = QueryResult{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[13]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1558,7 +1934,7 @@ func (x *QueryResult) String() string {
 func (*QueryResult) ProtoMessage() {}
 
 func (x *QueryResult) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[13]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1571,7 +1947,7 @@ func (x *QueryResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryResult.ProtoReflect.Descriptor instead.
 func (*QueryResult) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{13}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *QueryResult) GetRows() []*QueryRow {
@@ -1612,7 +1988,7 @@ type ResultGraph struct {
 
 func (x *ResultGraph) Reset() {
 	*x = ResultGraph{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[14]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1624,7 +2000,7 @@ func (x *ResultGraph) String() string {
 func (*ResultGraph) ProtoMessage() {}
 
 func (x *ResultGraph) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[14]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1637,7 +2013,7 @@ func (x *ResultGraph) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultGraph.ProtoReflect.Descriptor instead.
 func (*ResultGraph) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{14}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ResultGraph) GetNodes() []*Node {
@@ -1668,7 +2044,7 @@ type QueryCounters struct {
 
 func (x *QueryCounters) Reset() {
 	*x = QueryCounters{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[15]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1680,7 +2056,7 @@ func (x *QueryCounters) String() string {
 func (*QueryCounters) ProtoMessage() {}
 
 func (x *QueryCounters) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[15]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1693,7 +2069,7 @@ func (x *QueryCounters) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryCounters.ProtoReflect.Descriptor instead.
 func (*QueryCounters) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{15}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *QueryCounters) GetRowsReturned() int32 {
@@ -1754,7 +2130,7 @@ type QueryResourceLimitEvidence struct {
 
 func (x *QueryResourceLimitEvidence) Reset() {
 	*x = QueryResourceLimitEvidence{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[16]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1766,7 +2142,7 @@ func (x *QueryResourceLimitEvidence) String() string {
 func (*QueryResourceLimitEvidence) ProtoMessage() {}
 
 func (x *QueryResourceLimitEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[16]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1779,7 +2155,7 @@ func (x *QueryResourceLimitEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryResourceLimitEvidence.ProtoReflect.Descriptor instead.
 func (*QueryResourceLimitEvidence) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{16}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *QueryResourceLimitEvidence) GetResource() QueryResourceKind {
@@ -1835,7 +2211,7 @@ type QueryExecutionPrecondition struct {
 
 func (x *QueryExecutionPrecondition) Reset() {
 	*x = QueryExecutionPrecondition{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[17]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1847,7 +2223,7 @@ func (x *QueryExecutionPrecondition) String() string {
 func (*QueryExecutionPrecondition) ProtoMessage() {}
 
 func (x *QueryExecutionPrecondition) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[17]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1860,7 +2236,7 @@ func (x *QueryExecutionPrecondition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryExecutionPrecondition.ProtoReflect.Descriptor instead.
 func (*QueryExecutionPrecondition) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{17}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *QueryExecutionPrecondition) GetCode() string {
@@ -1899,7 +2275,7 @@ type QueryPlanCacheStatistics struct {
 
 func (x *QueryPlanCacheStatistics) Reset() {
 	*x = QueryPlanCacheStatistics{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[18]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1911,7 +2287,7 @@ func (x *QueryPlanCacheStatistics) String() string {
 func (*QueryPlanCacheStatistics) ProtoMessage() {}
 
 func (x *QueryPlanCacheStatistics) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[18]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1924,7 +2300,7 @@ func (x *QueryPlanCacheStatistics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryPlanCacheStatistics.ProtoReflect.Descriptor instead.
 func (*QueryPlanCacheStatistics) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{18}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *QueryPlanCacheStatistics) GetHits() uint64 {
@@ -2010,7 +2386,7 @@ type QueryDiagnostics struct {
 
 func (x *QueryDiagnostics) Reset() {
 	*x = QueryDiagnostics{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[19]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2022,7 +2398,7 @@ func (x *QueryDiagnostics) String() string {
 func (*QueryDiagnostics) ProtoMessage() {}
 
 func (x *QueryDiagnostics) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[19]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2035,7 +2411,7 @@ func (x *QueryDiagnostics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDiagnostics.ProtoReflect.Descriptor instead.
 func (*QueryDiagnostics) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{19}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *QueryDiagnostics) GetPlan() string {
@@ -2351,7 +2727,7 @@ type GraphQuery struct {
 
 func (x *GraphQuery) Reset() {
 	*x = GraphQuery{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[20]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2363,7 +2739,7 @@ func (x *GraphQuery) String() string {
 func (*GraphQuery) ProtoMessage() {}
 
 func (x *GraphQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[20]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2376,7 +2752,7 @@ func (x *GraphQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GraphQuery.ProtoReflect.Descriptor instead.
 func (*GraphQuery) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{20}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GraphQuery) GetMatch() *GraphPattern {
@@ -2467,7 +2843,7 @@ type GraphPattern struct {
 
 func (x *GraphPattern) Reset() {
 	*x = GraphPattern{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[21]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2479,7 +2855,7 @@ func (x *GraphPattern) String() string {
 func (*GraphPattern) ProtoMessage() {}
 
 func (x *GraphPattern) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[21]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2492,7 +2868,7 @@ func (x *GraphPattern) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GraphPattern.ProtoReflect.Descriptor instead.
 func (*GraphPattern) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{21}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GraphPattern) GetStart() *NodePattern {
@@ -2523,7 +2899,7 @@ type NodePattern struct {
 
 func (x *NodePattern) Reset() {
 	*x = NodePattern{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[22]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2535,7 +2911,7 @@ func (x *NodePattern) String() string {
 func (*NodePattern) ProtoMessage() {}
 
 func (x *NodePattern) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[22]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2548,7 +2924,7 @@ func (x *NodePattern) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodePattern.ProtoReflect.Descriptor instead.
 func (*NodePattern) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{22}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *NodePattern) GetAlias() string {
@@ -2587,7 +2963,7 @@ type TraversalStep struct {
 
 func (x *TraversalStep) Reset() {
 	*x = TraversalStep{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[23]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2599,7 +2975,7 @@ func (x *TraversalStep) String() string {
 func (*TraversalStep) ProtoMessage() {}
 
 func (x *TraversalStep) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[23]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2612,7 +2988,7 @@ func (x *TraversalStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TraversalStep.ProtoReflect.Descriptor instead.
 func (*TraversalStep) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{23}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *TraversalStep) GetDirection() TraversalDirection {
@@ -2661,7 +3037,7 @@ type DepthSpec struct {
 
 func (x *DepthSpec) Reset() {
 	*x = DepthSpec{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[24]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2673,7 +3049,7 @@ func (x *DepthSpec) String() string {
 func (*DepthSpec) ProtoMessage() {}
 
 func (x *DepthSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[24]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2686,7 +3062,7 @@ func (x *DepthSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DepthSpec.ProtoReflect.Descriptor instead.
 func (*DepthSpec) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{24}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *DepthSpec) GetMinDepth() int32 {
@@ -2717,6 +3093,7 @@ type Expr struct {
 	//	*Expr_Null
 	//	*Expr_StringPredicate
 	//	*Expr_Text
+	//	*Expr_Not
 	Expr          isExpr_Expr `protobuf_oneof:"expr"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2724,7 +3101,7 @@ type Expr struct {
 
 func (x *Expr) Reset() {
 	*x = Expr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[25]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2736,7 +3113,7 @@ func (x *Expr) String() string {
 func (*Expr) ProtoMessage() {}
 
 func (x *Expr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[25]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2749,7 +3126,7 @@ func (x *Expr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Expr.ProtoReflect.Descriptor instead.
 func (*Expr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{25}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *Expr) GetExpr() isExpr_Expr {
@@ -2849,6 +3226,15 @@ func (x *Expr) GetText() *TextSearchExpr {
 	return nil
 }
 
+func (x *Expr) GetNot() *NotExpr {
+	if x != nil {
+		if x, ok := x.Expr.(*Expr_Not); ok {
+			return x.Not
+		}
+	}
+	return nil
+}
+
 type isExpr_Expr interface {
 	isExpr_Expr()
 }
@@ -2893,6 +3279,11 @@ type Expr_Text struct {
 	Text *TextSearchExpr `protobuf:"bytes,10,opt,name=text,proto3,oneof"`
 }
 
+type Expr_Not struct {
+	// Only valid in ExecuteBoundedQuery and ExplainBoundedQuery.
+	Not *NotExpr `protobuf:"bytes,12,opt,name=not,proto3,oneof"`
+}
+
 func (*Expr_Between) isExpr_Expr() {}
 
 func (*Expr_And) isExpr_Expr() {}
@@ -2913,6 +3304,8 @@ func (*Expr_StringPredicate) isExpr_Expr() {}
 
 func (*Expr_Text) isExpr_Expr() {}
 
+func (*Expr_Not) isExpr_Expr() {}
+
 type BetweenExpr struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Value         *ValueExpr             `protobuf:"bytes,1,opt,name=value,proto3" json:"value,omitempty"`
@@ -2924,7 +3317,7 @@ type BetweenExpr struct {
 
 func (x *BetweenExpr) Reset() {
 	*x = BetweenExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[26]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2936,7 +3329,7 @@ func (x *BetweenExpr) String() string {
 func (*BetweenExpr) ProtoMessage() {}
 
 func (x *BetweenExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[26]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2949,7 +3342,7 @@ func (x *BetweenExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BetweenExpr.ProtoReflect.Descriptor instead.
 func (*BetweenExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{26}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *BetweenExpr) GetValue() *ValueExpr {
@@ -2984,7 +3377,7 @@ type LessThanExpr struct {
 
 func (x *LessThanExpr) Reset() {
 	*x = LessThanExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[27]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2996,7 +3389,7 @@ func (x *LessThanExpr) String() string {
 func (*LessThanExpr) ProtoMessage() {}
 
 func (x *LessThanExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[27]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3009,7 +3402,7 @@ func (x *LessThanExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LessThanExpr.ProtoReflect.Descriptor instead.
 func (*LessThanExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{27}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *LessThanExpr) GetLeft() *ValueExpr {
@@ -3035,7 +3428,7 @@ type AndExpr struct {
 
 func (x *AndExpr) Reset() {
 	*x = AndExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[28]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3047,7 +3440,7 @@ func (x *AndExpr) String() string {
 func (*AndExpr) ProtoMessage() {}
 
 func (x *AndExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[28]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3060,7 +3453,7 @@ func (x *AndExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AndExpr.ProtoReflect.Descriptor instead.
 func (*AndExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{28}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *AndExpr) GetExprs() []*Expr {
@@ -3079,7 +3472,7 @@ type OrExpr struct {
 
 func (x *OrExpr) Reset() {
 	*x = OrExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[29]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3091,7 +3484,7 @@ func (x *OrExpr) String() string {
 func (*OrExpr) ProtoMessage() {}
 
 func (x *OrExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[29]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3104,12 +3497,60 @@ func (x *OrExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrExpr.ProtoReflect.Descriptor instead.
 func (*OrExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{29}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *OrExpr) GetExprs() []*Expr {
 	if x != nil {
 		return x.Exprs
+	}
+	return nil
+}
+
+// NotExpr inverts the match result of exactly one required child predicate
+// within a proven bounded set of visible nodes. It does not change inequality
+// semantics: NOT(property_equals) also matches a missing property, whereas
+// GQL != requires both operands to be present.
+type NotExpr struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Expr          *Expr                  `protobuf:"bytes,1,opt,name=expr,proto3" json:"expr,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NotExpr) Reset() {
+	*x = NotExpr{}
+	mi := &file_mycel_client_v1_query_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NotExpr) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NotExpr) ProtoMessage() {}
+
+func (x *NotExpr) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_query_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NotExpr.ProtoReflect.Descriptor instead.
+func (*NotExpr) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *NotExpr) GetExpr() *Expr {
+	if x != nil {
+		return x.Expr
 	}
 	return nil
 }
@@ -3126,7 +3567,7 @@ type HasTagExpr struct {
 
 func (x *HasTagExpr) Reset() {
 	*x = HasTagExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[30]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3138,7 +3579,7 @@ func (x *HasTagExpr) String() string {
 func (*HasTagExpr) ProtoMessage() {}
 
 func (x *HasTagExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[30]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3151,7 +3592,7 @@ func (x *HasTagExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HasTagExpr.ProtoReflect.Descriptor instead.
 func (*HasTagExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{30}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *HasTagExpr) GetAlias() string {
@@ -3180,7 +3621,7 @@ type PropertyExistsExpr struct {
 
 func (x *PropertyExistsExpr) Reset() {
 	*x = PropertyExistsExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[31]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3192,7 +3633,7 @@ func (x *PropertyExistsExpr) String() string {
 func (*PropertyExistsExpr) ProtoMessage() {}
 
 func (x *PropertyExistsExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[31]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3205,7 +3646,7 @@ func (x *PropertyExistsExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropertyExistsExpr.ProtoReflect.Descriptor instead.
 func (*PropertyExistsExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{31}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *PropertyExistsExpr) GetAlias() string {
@@ -3235,7 +3676,7 @@ type PropertyEqualsExpr struct {
 
 func (x *PropertyEqualsExpr) Reset() {
 	*x = PropertyEqualsExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[32]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3247,7 +3688,7 @@ func (x *PropertyEqualsExpr) String() string {
 func (*PropertyEqualsExpr) ProtoMessage() {}
 
 func (x *PropertyEqualsExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[32]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3260,7 +3701,7 @@ func (x *PropertyEqualsExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropertyEqualsExpr.ProtoReflect.Descriptor instead.
 func (*PropertyEqualsExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{32}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *PropertyEqualsExpr) GetAlias() string {
@@ -3297,7 +3738,7 @@ type NullExpr struct {
 
 func (x *NullExpr) Reset() {
 	*x = NullExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[33]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3309,7 +3750,7 @@ func (x *NullExpr) String() string {
 func (*NullExpr) ProtoMessage() {}
 
 func (x *NullExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[33]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3322,7 +3763,7 @@ func (x *NullExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NullExpr.ProtoReflect.Descriptor instead.
 func (*NullExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{33}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *NullExpr) GetAlias() string {
@@ -3357,7 +3798,7 @@ type StringPredicateExpr struct {
 
 func (x *StringPredicateExpr) Reset() {
 	*x = StringPredicateExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[34]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3369,7 +3810,7 @@ func (x *StringPredicateExpr) String() string {
 func (*StringPredicateExpr) ProtoMessage() {}
 
 func (x *StringPredicateExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[34]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3382,7 +3823,7 @@ func (x *StringPredicateExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StringPredicateExpr.ProtoReflect.Descriptor instead.
 func (*StringPredicateExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{34}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *StringPredicateExpr) GetValue() *ValueExpr {
@@ -3417,7 +3858,7 @@ type TextSearchExpr struct {
 
 func (x *TextSearchExpr) Reset() {
 	*x = TextSearchExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[35]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3429,7 +3870,7 @@ func (x *TextSearchExpr) String() string {
 func (*TextSearchExpr) ProtoMessage() {}
 
 func (x *TextSearchExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[35]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3442,7 +3883,7 @@ func (x *TextSearchExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TextSearchExpr.ProtoReflect.Descriptor instead.
 func (*TextSearchExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{35}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *TextSearchExpr) GetAlias() string {
@@ -3481,7 +3922,7 @@ type ValueExpr struct {
 
 func (x *ValueExpr) Reset() {
 	*x = ValueExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[36]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3493,7 +3934,7 @@ func (x *ValueExpr) String() string {
 func (*ValueExpr) ProtoMessage() {}
 
 func (x *ValueExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[36]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3506,7 +3947,7 @@ func (x *ValueExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValueExpr.ProtoReflect.Descriptor instead.
 func (*ValueExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{36}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ValueExpr) GetExpr() isValueExpr_Expr {
@@ -3590,7 +4031,7 @@ type PropExpr struct {
 
 func (x *PropExpr) Reset() {
 	*x = PropExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[37]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3602,7 +4043,7 @@ func (x *PropExpr) String() string {
 func (*PropExpr) ProtoMessage() {}
 
 func (x *PropExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[37]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3615,7 +4056,7 @@ func (x *PropExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PropExpr.ProtoReflect.Descriptor instead.
 func (*PropExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{37}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *PropExpr) GetAlias() string {
@@ -3641,7 +4082,7 @@ type LiteralExpr struct {
 
 func (x *LiteralExpr) Reset() {
 	*x = LiteralExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[38]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3653,7 +4094,7 @@ func (x *LiteralExpr) String() string {
 func (*LiteralExpr) ProtoMessage() {}
 
 func (x *LiteralExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[38]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3666,7 +4107,7 @@ func (x *LiteralExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiteralExpr.ProtoReflect.Descriptor instead.
 func (*LiteralExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{38}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *LiteralExpr) GetValue() *structpb.Value {
@@ -3688,7 +4129,7 @@ type DateExpr struct {
 
 func (x *DateExpr) Reset() {
 	*x = DateExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[39]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3700,7 +4141,7 @@ func (x *DateExpr) String() string {
 func (*DateExpr) ProtoMessage() {}
 
 func (x *DateExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[39]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3713,7 +4154,7 @@ func (x *DateExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DateExpr.ProtoReflect.Descriptor instead.
 func (*DateExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{39}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *DateExpr) GetValue() string {
@@ -3740,7 +4181,7 @@ type CurrentDateExpr struct {
 
 func (x *CurrentDateExpr) Reset() {
 	*x = CurrentDateExpr{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[40]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3752,7 +4193,7 @@ func (x *CurrentDateExpr) String() string {
 func (*CurrentDateExpr) ProtoMessage() {}
 
 func (x *CurrentDateExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[40]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3765,7 +4206,7 @@ func (x *CurrentDateExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CurrentDateExpr.ProtoReflect.Descriptor instead.
 func (*CurrentDateExpr) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{40}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *CurrentDateExpr) GetOffsetDays() int32 {
@@ -3786,7 +4227,7 @@ type ReturnProjection struct {
 
 func (x *ReturnProjection) Reset() {
 	*x = ReturnProjection{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[41]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3798,7 +4239,7 @@ func (x *ReturnProjection) String() string {
 func (*ReturnProjection) ProtoMessage() {}
 
 func (x *ReturnProjection) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[41]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3811,7 +4252,7 @@ func (x *ReturnProjection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReturnProjection.ProtoReflect.Descriptor instead.
 func (*ReturnProjection) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{41}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ReturnProjection) GetAlias() string {
@@ -3849,7 +4290,7 @@ type AggregateArgument struct {
 
 func (x *AggregateArgument) Reset() {
 	*x = AggregateArgument{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[42]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3861,7 +4302,7 @@ func (x *AggregateArgument) String() string {
 func (*AggregateArgument) ProtoMessage() {}
 
 func (x *AggregateArgument) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[42]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3874,7 +4315,7 @@ func (x *AggregateArgument) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AggregateArgument.ProtoReflect.Descriptor instead.
 func (*AggregateArgument) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{42}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *AggregateArgument) GetArgument() isAggregateArgument_Argument {
@@ -3944,7 +4385,7 @@ type AggregateProjection struct {
 
 func (x *AggregateProjection) Reset() {
 	*x = AggregateProjection{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[43]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3956,7 +4397,7 @@ func (x *AggregateProjection) String() string {
 func (*AggregateProjection) ProtoMessage() {}
 
 func (x *AggregateProjection) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[43]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3969,7 +4410,7 @@ func (x *AggregateProjection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AggregateProjection.ProtoReflect.Descriptor instead.
 func (*AggregateProjection) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{43}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *AggregateProjection) GetOutputName() string {
@@ -4003,7 +4444,7 @@ type OrderSpec struct {
 
 func (x *OrderSpec) Reset() {
 	*x = OrderSpec{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[44]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4015,7 +4456,7 @@ func (x *OrderSpec) String() string {
 func (*OrderSpec) ProtoMessage() {}
 
 func (x *OrderSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[44]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4028,7 +4469,7 @@ func (x *OrderSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderSpec.ProtoReflect.Descriptor instead.
 func (*OrderSpec) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{44}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *OrderSpec) GetValue() *ValueExpr {
@@ -4054,7 +4495,7 @@ type QueryRow struct {
 
 func (x *QueryRow) Reset() {
 	*x = QueryRow{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[45]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4066,7 +4507,7 @@ func (x *QueryRow) String() string {
 func (*QueryRow) ProtoMessage() {}
 
 func (x *QueryRow) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[45]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4079,7 +4520,7 @@ func (x *QueryRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryRow.ProtoReflect.Descriptor instead.
 func (*QueryRow) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{45}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *QueryRow) GetFields() map[string]*QueryValue {
@@ -4108,7 +4549,7 @@ type QueryValue struct {
 
 func (x *QueryValue) Reset() {
 	*x = QueryValue{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[46]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4120,7 +4561,7 @@ func (x *QueryValue) String() string {
 func (*QueryValue) ProtoMessage() {}
 
 func (x *QueryValue) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[46]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4133,7 +4574,7 @@ func (x *QueryValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryValue.ProtoReflect.Descriptor instead.
 func (*QueryValue) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{46}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *QueryValue) GetValue() isQueryValue_Value {
@@ -4276,7 +4717,7 @@ type QueryScoreValue struct {
 
 func (x *QueryScoreValue) Reset() {
 	*x = QueryScoreValue{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[47]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4288,7 +4729,7 @@ func (x *QueryScoreValue) String() string {
 func (*QueryScoreValue) ProtoMessage() {}
 
 func (x *QueryScoreValue) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[47]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4301,7 +4742,7 @@ func (x *QueryScoreValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryScoreValue.ProtoReflect.Descriptor instead.
 func (*QueryScoreValue) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{47}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *QueryScoreValue) GetValue() float64 {
@@ -4320,7 +4761,7 @@ type QueryRankValue struct {
 
 func (x *QueryRankValue) Reset() {
 	*x = QueryRankValue{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[48]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4332,7 +4773,7 @@ func (x *QueryRankValue) String() string {
 func (*QueryRankValue) ProtoMessage() {}
 
 func (x *QueryRankValue) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[48]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4345,7 +4786,7 @@ func (x *QueryRankValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryRankValue.ProtoReflect.Descriptor instead.
 func (*QueryRankValue) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{48}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *QueryRankValue) GetValue() uint32 {
@@ -4379,7 +4820,7 @@ type QueryRetrievalEvidence struct {
 
 func (x *QueryRetrievalEvidence) Reset() {
 	*x = QueryRetrievalEvidence{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[49]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4391,7 +4832,7 @@ func (x *QueryRetrievalEvidence) String() string {
 func (*QueryRetrievalEvidence) ProtoMessage() {}
 
 func (x *QueryRetrievalEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[49]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4404,7 +4845,7 @@ func (x *QueryRetrievalEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryRetrievalEvidence.ProtoReflect.Descriptor instead.
 func (*QueryRetrievalEvidence) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{49}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *QueryRetrievalEvidence) GetPathId() string {
@@ -4500,7 +4941,7 @@ type PathValue struct {
 
 func (x *PathValue) Reset() {
 	*x = PathValue{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[50]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4512,7 +4953,7 @@ func (x *PathValue) String() string {
 func (*PathValue) ProtoMessage() {}
 
 func (x *PathValue) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[50]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4525,7 +4966,7 @@ func (x *PathValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PathValue.ProtoReflect.Descriptor instead.
 func (*PathValue) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{50}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *PathValue) GetNodes() []*Node {
@@ -4551,7 +4992,7 @@ type Tree struct {
 
 func (x *Tree) Reset() {
 	*x = Tree{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[51]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4563,7 +5004,7 @@ func (x *Tree) String() string {
 func (*Tree) ProtoMessage() {}
 
 func (x *Tree) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[51]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4576,7 +5017,7 @@ func (x *Tree) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Tree.ProtoReflect.Descriptor instead.
 func (*Tree) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{51}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *Tree) GetRoots() []*TreeNode {
@@ -4596,7 +5037,7 @@ type TreeNode struct {
 
 func (x *TreeNode) Reset() {
 	*x = TreeNode{}
-	mi := &file_mycel_client_v1_query_proto_msgTypes[52]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4608,7 +5049,7 @@ func (x *TreeNode) String() string {
 func (*TreeNode) ProtoMessage() {}
 
 func (x *TreeNode) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_query_proto_msgTypes[52]
+	mi := &file_mycel_client_v1_query_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4621,7 +5062,7 @@ func (x *TreeNode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TreeNode.ProtoReflect.Descriptor instead.
 func (*TreeNode) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{52}
+	return file_mycel_client_v1_query_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *TreeNode) GetNode() *Node {
@@ -4642,7 +5083,31 @@ var File_mycel_client_v1_query_proto protoreflect.FileDescriptor
 
 const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"\n" +
-	"\x1bmycel/client/v1/query.proto\x12\x0fmycel.client.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bmycel/client/v1/graph.proto\x1a\x1fmycel/client/v1/retrieval.proto\x1a\x1fmycel/common/v1/retrieval.proto\"\xbb\x02\n" +
+	"\x1bmycel/client/v1/query.proto\x12\x0fmycel.client.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bmycel/client/v1/graph.proto\x1a\x1fmycel/client/v1/retrieval.proto\x1a\x1fmycel/common/v1/retrieval.proto\"D\n" +
+	"\x1bGetQueryCapabilitiesRequest\x12%\n" +
+	"\x0etransaction_id\x18\x01 \x01(\tR\rtransactionId\"\x87\x01\n" +
+	"\x1cGetQueryCapabilitiesResponse\x12g\n" +
+	"\x1abounded_predicate_negation\x18\x01 \x01(\v2).mycel.client.v1.BoundedPredicateNegationR\x18boundedPredicateNegation\"<\n" +
+	"\x18BoundedPredicateNegation\x12 \n" +
+	"\fmax_node_ids\x18\x01 \x01(\x05R\n" +
+	"maxNodeIds\"\xf3\x01\n" +
+	"\x1aExecuteBoundedQueryRequest\x12%\n" +
+	"\x0etransaction_id\x18\x01 \x01(\tR\rtransactionId\x121\n" +
+	"\x05query\x18\x02 \x01(\v2\x1b.mycel.client.v1.GraphQueryR\x05query\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x04 \x01(\tR\tpageToken\x12?\n" +
+	"\fread_options\x18\x05 \x01(\v2\x1c.mycel.client.v1.ReadOptionsR\vreadOptions\"\xdc\x01\n" +
+	"\x1bExecuteBoundedQueryResponse\x124\n" +
+	"\x06result\x18\x01 \x01(\v2\x1c.mycel.client.v1.QueryResultR\x06result\x12B\n" +
+	"\rread_metadata\x18\x02 \x01(\v2\x1d.mycel.client.v1.ReadMetadataR\freadMetadata\x12C\n" +
+	"\vdiagnostics\x18\x03 \x01(\v2!.mycel.client.v1.QueryDiagnosticsR\vdiagnostics\"\xb7\x01\n" +
+	"\x1aExplainBoundedQueryRequest\x12%\n" +
+	"\x0etransaction_id\x18\x01 \x01(\tR\rtransactionId\x121\n" +
+	"\x05query\x18\x02 \x01(\v2\x1b.mycel.client.v1.GraphQueryR\x05query\x12?\n" +
+	"\fread_options\x18\x03 \x01(\v2\x1c.mycel.client.v1.ReadOptionsR\vreadOptions\"b\n" +
+	"\x1bExplainBoundedQueryResponse\x12C\n" +
+	"\vdiagnostics\x18\x01 \x01(\v2!.mycel.client.v1.QueryDiagnosticsR\vdiagnostics\"\xbb\x02\n" +
 	"\x13ExecuteQueryRequest\x12%\n" +
 	"\x0etransaction_id\x18\x01 \x01(\tR\rtransactionId\x121\n" +
 	"\x05query\x18\x02 \x01(\v2\x1b.mycel.client.v1.GraphQueryR\x05query\x12\x1b\n" +
@@ -4860,7 +5325,7 @@ const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"edge_alias\x18\x05 \x01(\tR\tedgeAlias\"E\n" +
 	"\tDepthSpec\x12\x1b\n" +
 	"\tmin_depth\x18\x01 \x01(\x05R\bminDepth\x12\x1b\n" +
-	"\tmax_depth\x18\x02 \x01(\x05R\bmaxDepth\"\x82\x05\n" +
+	"\tmax_depth\x18\x02 \x01(\x05R\bmaxDepth\"\xb0\x05\n" +
 	"\x04Expr\x128\n" +
 	"\abetween\x18\x01 \x01(\v2\x1c.mycel.client.v1.BetweenExprH\x00R\abetween\x12,\n" +
 	"\x03and\x18\x02 \x01(\v2\x18.mycel.client.v1.AndExprH\x00R\x03and\x126\n" +
@@ -4872,7 +5337,8 @@ const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"\x04null\x18\b \x01(\v2\x19.mycel.client.v1.NullExprH\x00R\x04null\x12Q\n" +
 	"\x10string_predicate\x18\t \x01(\v2$.mycel.client.v1.StringPredicateExprH\x00R\x0fstringPredicate\x125\n" +
 	"\x04text\x18\n" +
-	" \x01(\v2\x1f.mycel.client.v1.TextSearchExprH\x00R\x04textB\x06\n" +
+	" \x01(\v2\x1f.mycel.client.v1.TextSearchExprH\x00R\x04text\x12,\n" +
+	"\x03not\x18\f \x01(\v2\x18.mycel.client.v1.NotExprH\x00R\x03notB\x06\n" +
 	"\x04exprJ\x04\b\v\x10\fR\bsemantic\"\x9d\x01\n" +
 	"\vBetweenExpr\x120\n" +
 	"\x05value\x18\x01 \x01(\v2\x1a.mycel.client.v1.ValueExprR\x05value\x12,\n" +
@@ -4885,6 +5351,8 @@ const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"\x05exprs\x18\x01 \x03(\v2\x15.mycel.client.v1.ExprR\x05exprs\"5\n" +
 	"\x06OrExpr\x12+\n" +
 	"\x05exprs\x18\x01 \x03(\v2\x15.mycel.client.v1.ExprR\x05exprs\"4\n" +
+	"\aNotExpr\x12)\n" +
+	"\x04expr\x18\x01 \x01(\v2\x15.mycel.client.v1.ExprR\x04expr\"4\n" +
 	"\n" +
 	"HasTagExpr\x12\x14\n" +
 	"\x05alias\x18\x01 \x01(\tR\x05alias\x12\x10\n" +
@@ -5058,7 +5526,7 @@ const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"\rSortDirection\x12\x1e\n" +
 	"\x1aSORT_DIRECTION_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12SORT_DIRECTION_ASC\x10\x01\x12\x17\n" +
-	"\x13SORT_DIRECTION_DESC\x10\x022\xdf\x03\n" +
+	"\x13SORT_DIRECTION_DESC\x10\x022\xb8\x06\n" +
 	"\fQueryService\x12[\n" +
 	"\fExecuteQuery\x12$.mycel.client.v1.ExecuteQueryRequest\x1a%.mycel.client.v1.ExecuteQueryResponse\x12U\n" +
 	"\n" +
@@ -5066,7 +5534,10 @@ const file_mycel_client_v1_query_proto_rawDesc = "" +
 	"\fExplainQuery\x12$.mycel.client.v1.ExplainQueryRequest\x1a%.mycel.client.v1.ExplainQueryResponse\x12U\n" +
 	"\n" +
 	"ExplainGQL\x12\".mycel.client.v1.ExplainGQLRequest\x1a#.mycel.client.v1.ExplainGQLResponse\x12g\n" +
-	"\x10ExecuteGQLScript\x12(.mycel.client.v1.ExecuteGQLScriptRequest\x1a).mycel.client.v1.ExecuteGQLScriptResponseB\xc0\x01\n" +
+	"\x10ExecuteGQLScript\x12(.mycel.client.v1.ExecuteGQLScriptRequest\x1a).mycel.client.v1.ExecuteGQLScriptResponse\x12s\n" +
+	"\x14GetQueryCapabilities\x12,.mycel.client.v1.GetQueryCapabilitiesRequest\x1a-.mycel.client.v1.GetQueryCapabilitiesResponse\x12p\n" +
+	"\x13ExecuteBoundedQuery\x12+.mycel.client.v1.ExecuteBoundedQueryRequest\x1a,.mycel.client.v1.ExecuteBoundedQueryResponse\x12p\n" +
+	"\x13ExplainBoundedQuery\x12+.mycel.client.v1.ExplainBoundedQueryRequest\x1a,.mycel.client.v1.ExplainBoundedQueryResponseB\xc0\x01\n" +
 	"\x13com.mycel.client.v1B\n" +
 	"QueryProtoP\x01Z?github.com/myceldb/mycel-go-sdk/gen/go/mycel/client/v1;clientv1\xa2\x02\x03MCX\xaa\x02\x0fMycel.Client.V1\xca\x02\x0fMycel\\Client\\V1\xe2\x02\x1bMycel\\Client\\V1\\GPBMetadata\xea\x02\x11Mycel::Client::V1b\x06proto3"
 
@@ -5083,207 +5554,232 @@ func file_mycel_client_v1_query_proto_rawDescGZIP() []byte {
 }
 
 var file_mycel_client_v1_query_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
-var file_mycel_client_v1_query_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
+var file_mycel_client_v1_query_proto_msgTypes = make([]protoimpl.MessageInfo, 65)
 var file_mycel_client_v1_query_proto_goTypes = []any{
-	(QueryResourceKind)(0),              // 0: mycel.client.v1.QueryResourceKind
-	(QueryResourceExhaustionReason)(0),  // 1: mycel.client.v1.QueryResourceExhaustionReason
-	(TraversalDirection)(0),             // 2: mycel.client.v1.TraversalDirection
-	(StringPredicateMode)(0),            // 3: mycel.client.v1.StringPredicateMode
-	(AggregateFunction)(0),              // 4: mycel.client.v1.AggregateFunction
-	(ReturnProjectionKind)(0),           // 5: mycel.client.v1.ReturnProjectionKind
-	(SortDirection)(0),                  // 6: mycel.client.v1.SortDirection
-	(*ExecuteQueryRequest)(nil),         // 7: mycel.client.v1.ExecuteQueryRequest
-	(*ExecuteQueryResponse)(nil),        // 8: mycel.client.v1.ExecuteQueryResponse
-	(*ExecuteGQLRequest)(nil),           // 9: mycel.client.v1.ExecuteGQLRequest
-	(*ExecuteGQLResponse)(nil),          // 10: mycel.client.v1.ExecuteGQLResponse
-	(*ExplainQueryRequest)(nil),         // 11: mycel.client.v1.ExplainQueryRequest
-	(*ExplainQueryResponse)(nil),        // 12: mycel.client.v1.ExplainQueryResponse
-	(*ExplainGQLRequest)(nil),           // 13: mycel.client.v1.ExplainGQLRequest
-	(*ExplainGQLResponse)(nil),          // 14: mycel.client.v1.ExplainGQLResponse
-	(*ExecuteGQLScriptRequest)(nil),     // 15: mycel.client.v1.ExecuteGQLScriptRequest
-	(*ExecuteGQLScriptResponse)(nil),    // 16: mycel.client.v1.ExecuteGQLScriptResponse
-	(*GQLStatementResult)(nil),          // 17: mycel.client.v1.GQLStatementResult
-	(*QueryParameterValue)(nil),         // 18: mycel.client.v1.QueryParameterValue
-	(*QueryResourceLimits)(nil),         // 19: mycel.client.v1.QueryResourceLimits
-	(*QueryResult)(nil),                 // 20: mycel.client.v1.QueryResult
-	(*ResultGraph)(nil),                 // 21: mycel.client.v1.ResultGraph
-	(*QueryCounters)(nil),               // 22: mycel.client.v1.QueryCounters
-	(*QueryResourceLimitEvidence)(nil),  // 23: mycel.client.v1.QueryResourceLimitEvidence
-	(*QueryExecutionPrecondition)(nil),  // 24: mycel.client.v1.QueryExecutionPrecondition
-	(*QueryPlanCacheStatistics)(nil),    // 25: mycel.client.v1.QueryPlanCacheStatistics
-	(*QueryDiagnostics)(nil),            // 26: mycel.client.v1.QueryDiagnostics
-	(*GraphQuery)(nil),                  // 27: mycel.client.v1.GraphQuery
-	(*GraphPattern)(nil),                // 28: mycel.client.v1.GraphPattern
-	(*NodePattern)(nil),                 // 29: mycel.client.v1.NodePattern
-	(*TraversalStep)(nil),               // 30: mycel.client.v1.TraversalStep
-	(*DepthSpec)(nil),                   // 31: mycel.client.v1.DepthSpec
-	(*Expr)(nil),                        // 32: mycel.client.v1.Expr
-	(*BetweenExpr)(nil),                 // 33: mycel.client.v1.BetweenExpr
-	(*LessThanExpr)(nil),                // 34: mycel.client.v1.LessThanExpr
-	(*AndExpr)(nil),                     // 35: mycel.client.v1.AndExpr
-	(*OrExpr)(nil),                      // 36: mycel.client.v1.OrExpr
-	(*HasTagExpr)(nil),                  // 37: mycel.client.v1.HasTagExpr
-	(*PropertyExistsExpr)(nil),          // 38: mycel.client.v1.PropertyExistsExpr
-	(*PropertyEqualsExpr)(nil),          // 39: mycel.client.v1.PropertyEqualsExpr
-	(*NullExpr)(nil),                    // 40: mycel.client.v1.NullExpr
-	(*StringPredicateExpr)(nil),         // 41: mycel.client.v1.StringPredicateExpr
-	(*TextSearchExpr)(nil),              // 42: mycel.client.v1.TextSearchExpr
-	(*ValueExpr)(nil),                   // 43: mycel.client.v1.ValueExpr
-	(*PropExpr)(nil),                    // 44: mycel.client.v1.PropExpr
-	(*LiteralExpr)(nil),                 // 45: mycel.client.v1.LiteralExpr
-	(*DateExpr)(nil),                    // 46: mycel.client.v1.DateExpr
-	(*CurrentDateExpr)(nil),             // 47: mycel.client.v1.CurrentDateExpr
-	(*ReturnProjection)(nil),            // 48: mycel.client.v1.ReturnProjection
-	(*AggregateArgument)(nil),           // 49: mycel.client.v1.AggregateArgument
-	(*AggregateProjection)(nil),         // 50: mycel.client.v1.AggregateProjection
-	(*OrderSpec)(nil),                   // 51: mycel.client.v1.OrderSpec
-	(*QueryRow)(nil),                    // 52: mycel.client.v1.QueryRow
-	(*QueryValue)(nil),                  // 53: mycel.client.v1.QueryValue
-	(*QueryScoreValue)(nil),             // 54: mycel.client.v1.QueryScoreValue
-	(*QueryRankValue)(nil),              // 55: mycel.client.v1.QueryRankValue
-	(*QueryRetrievalEvidence)(nil),      // 56: mycel.client.v1.QueryRetrievalEvidence
-	(*PathValue)(nil),                   // 57: mycel.client.v1.PathValue
-	(*Tree)(nil),                        // 58: mycel.client.v1.Tree
-	(*TreeNode)(nil),                    // 59: mycel.client.v1.TreeNode
-	nil,                                 // 60: mycel.client.v1.ExecuteGQLRequest.ParamsEntry
-	nil,                                 // 61: mycel.client.v1.ExplainGQLRequest.ParamsEntry
-	nil,                                 // 62: mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry
-	nil,                                 // 63: mycel.client.v1.QueryRow.FieldsEntry
-	(*ReadOptions)(nil),                 // 64: mycel.client.v1.ReadOptions
-	(*ReadMetadata)(nil),                // 65: mycel.client.v1.ReadMetadata
-	(*structpb.Value)(nil),              // 66: google.protobuf.Value
-	(*TypedQueryVector)(nil),            // 67: mycel.client.v1.TypedQueryVector
-	(*durationpb.Duration)(nil),         // 68: google.protobuf.Duration
-	(*Node)(nil),                        // 69: mycel.client.v1.Node
-	(*Edge)(nil),                        // 70: mycel.client.v1.Edge
-	(v1.RetrievalAccessPathKind)(0),     // 71: mycel.common.v1.RetrievalAccessPathKind
-	(*VectorRetrievalEvidence)(nil),     // 72: mycel.client.v1.VectorRetrievalEvidence
-	(*LexicalRetrievalEvidence)(nil),    // 73: mycel.client.v1.LexicalRetrievalEvidence
-	(*RetrievalResultPathEvidence)(nil), // 74: mycel.client.v1.RetrievalResultPathEvidence
-	(*RetrievalFusionEvidence)(nil),     // 75: mycel.client.v1.RetrievalFusionEvidence
+	(QueryResourceKind)(0),               // 0: mycel.client.v1.QueryResourceKind
+	(QueryResourceExhaustionReason)(0),   // 1: mycel.client.v1.QueryResourceExhaustionReason
+	(TraversalDirection)(0),              // 2: mycel.client.v1.TraversalDirection
+	(StringPredicateMode)(0),             // 3: mycel.client.v1.StringPredicateMode
+	(AggregateFunction)(0),               // 4: mycel.client.v1.AggregateFunction
+	(ReturnProjectionKind)(0),            // 5: mycel.client.v1.ReturnProjectionKind
+	(SortDirection)(0),                   // 6: mycel.client.v1.SortDirection
+	(*GetQueryCapabilitiesRequest)(nil),  // 7: mycel.client.v1.GetQueryCapabilitiesRequest
+	(*GetQueryCapabilitiesResponse)(nil), // 8: mycel.client.v1.GetQueryCapabilitiesResponse
+	(*BoundedPredicateNegation)(nil),     // 9: mycel.client.v1.BoundedPredicateNegation
+	(*ExecuteBoundedQueryRequest)(nil),   // 10: mycel.client.v1.ExecuteBoundedQueryRequest
+	(*ExecuteBoundedQueryResponse)(nil),  // 11: mycel.client.v1.ExecuteBoundedQueryResponse
+	(*ExplainBoundedQueryRequest)(nil),   // 12: mycel.client.v1.ExplainBoundedQueryRequest
+	(*ExplainBoundedQueryResponse)(nil),  // 13: mycel.client.v1.ExplainBoundedQueryResponse
+	(*ExecuteQueryRequest)(nil),          // 14: mycel.client.v1.ExecuteQueryRequest
+	(*ExecuteQueryResponse)(nil),         // 15: mycel.client.v1.ExecuteQueryResponse
+	(*ExecuteGQLRequest)(nil),            // 16: mycel.client.v1.ExecuteGQLRequest
+	(*ExecuteGQLResponse)(nil),           // 17: mycel.client.v1.ExecuteGQLResponse
+	(*ExplainQueryRequest)(nil),          // 18: mycel.client.v1.ExplainQueryRequest
+	(*ExplainQueryResponse)(nil),         // 19: mycel.client.v1.ExplainQueryResponse
+	(*ExplainGQLRequest)(nil),            // 20: mycel.client.v1.ExplainGQLRequest
+	(*ExplainGQLResponse)(nil),           // 21: mycel.client.v1.ExplainGQLResponse
+	(*ExecuteGQLScriptRequest)(nil),      // 22: mycel.client.v1.ExecuteGQLScriptRequest
+	(*ExecuteGQLScriptResponse)(nil),     // 23: mycel.client.v1.ExecuteGQLScriptResponse
+	(*GQLStatementResult)(nil),           // 24: mycel.client.v1.GQLStatementResult
+	(*QueryParameterValue)(nil),          // 25: mycel.client.v1.QueryParameterValue
+	(*QueryResourceLimits)(nil),          // 26: mycel.client.v1.QueryResourceLimits
+	(*QueryResult)(nil),                  // 27: mycel.client.v1.QueryResult
+	(*ResultGraph)(nil),                  // 28: mycel.client.v1.ResultGraph
+	(*QueryCounters)(nil),                // 29: mycel.client.v1.QueryCounters
+	(*QueryResourceLimitEvidence)(nil),   // 30: mycel.client.v1.QueryResourceLimitEvidence
+	(*QueryExecutionPrecondition)(nil),   // 31: mycel.client.v1.QueryExecutionPrecondition
+	(*QueryPlanCacheStatistics)(nil),     // 32: mycel.client.v1.QueryPlanCacheStatistics
+	(*QueryDiagnostics)(nil),             // 33: mycel.client.v1.QueryDiagnostics
+	(*GraphQuery)(nil),                   // 34: mycel.client.v1.GraphQuery
+	(*GraphPattern)(nil),                 // 35: mycel.client.v1.GraphPattern
+	(*NodePattern)(nil),                  // 36: mycel.client.v1.NodePattern
+	(*TraversalStep)(nil),                // 37: mycel.client.v1.TraversalStep
+	(*DepthSpec)(nil),                    // 38: mycel.client.v1.DepthSpec
+	(*Expr)(nil),                         // 39: mycel.client.v1.Expr
+	(*BetweenExpr)(nil),                  // 40: mycel.client.v1.BetweenExpr
+	(*LessThanExpr)(nil),                 // 41: mycel.client.v1.LessThanExpr
+	(*AndExpr)(nil),                      // 42: mycel.client.v1.AndExpr
+	(*OrExpr)(nil),                       // 43: mycel.client.v1.OrExpr
+	(*NotExpr)(nil),                      // 44: mycel.client.v1.NotExpr
+	(*HasTagExpr)(nil),                   // 45: mycel.client.v1.HasTagExpr
+	(*PropertyExistsExpr)(nil),           // 46: mycel.client.v1.PropertyExistsExpr
+	(*PropertyEqualsExpr)(nil),           // 47: mycel.client.v1.PropertyEqualsExpr
+	(*NullExpr)(nil),                     // 48: mycel.client.v1.NullExpr
+	(*StringPredicateExpr)(nil),          // 49: mycel.client.v1.StringPredicateExpr
+	(*TextSearchExpr)(nil),               // 50: mycel.client.v1.TextSearchExpr
+	(*ValueExpr)(nil),                    // 51: mycel.client.v1.ValueExpr
+	(*PropExpr)(nil),                     // 52: mycel.client.v1.PropExpr
+	(*LiteralExpr)(nil),                  // 53: mycel.client.v1.LiteralExpr
+	(*DateExpr)(nil),                     // 54: mycel.client.v1.DateExpr
+	(*CurrentDateExpr)(nil),              // 55: mycel.client.v1.CurrentDateExpr
+	(*ReturnProjection)(nil),             // 56: mycel.client.v1.ReturnProjection
+	(*AggregateArgument)(nil),            // 57: mycel.client.v1.AggregateArgument
+	(*AggregateProjection)(nil),          // 58: mycel.client.v1.AggregateProjection
+	(*OrderSpec)(nil),                    // 59: mycel.client.v1.OrderSpec
+	(*QueryRow)(nil),                     // 60: mycel.client.v1.QueryRow
+	(*QueryValue)(nil),                   // 61: mycel.client.v1.QueryValue
+	(*QueryScoreValue)(nil),              // 62: mycel.client.v1.QueryScoreValue
+	(*QueryRankValue)(nil),               // 63: mycel.client.v1.QueryRankValue
+	(*QueryRetrievalEvidence)(nil),       // 64: mycel.client.v1.QueryRetrievalEvidence
+	(*PathValue)(nil),                    // 65: mycel.client.v1.PathValue
+	(*Tree)(nil),                         // 66: mycel.client.v1.Tree
+	(*TreeNode)(nil),                     // 67: mycel.client.v1.TreeNode
+	nil,                                  // 68: mycel.client.v1.ExecuteGQLRequest.ParamsEntry
+	nil,                                  // 69: mycel.client.v1.ExplainGQLRequest.ParamsEntry
+	nil,                                  // 70: mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry
+	nil,                                  // 71: mycel.client.v1.QueryRow.FieldsEntry
+	(*ReadOptions)(nil),                  // 72: mycel.client.v1.ReadOptions
+	(*ReadMetadata)(nil),                 // 73: mycel.client.v1.ReadMetadata
+	(*structpb.Value)(nil),               // 74: google.protobuf.Value
+	(*TypedQueryVector)(nil),             // 75: mycel.client.v1.TypedQueryVector
+	(*durationpb.Duration)(nil),          // 76: google.protobuf.Duration
+	(*Node)(nil),                         // 77: mycel.client.v1.Node
+	(*Edge)(nil),                         // 78: mycel.client.v1.Edge
+	(v1.RetrievalAccessPathKind)(0),      // 79: mycel.common.v1.RetrievalAccessPathKind
+	(*VectorRetrievalEvidence)(nil),      // 80: mycel.client.v1.VectorRetrievalEvidence
+	(*LexicalRetrievalEvidence)(nil),     // 81: mycel.client.v1.LexicalRetrievalEvidence
+	(*RetrievalResultPathEvidence)(nil),  // 82: mycel.client.v1.RetrievalResultPathEvidence
+	(*RetrievalFusionEvidence)(nil),      // 83: mycel.client.v1.RetrievalFusionEvidence
 }
 var file_mycel_client_v1_query_proto_depIdxs = []int32{
-	27,  // 0: mycel.client.v1.ExecuteQueryRequest.query:type_name -> mycel.client.v1.GraphQuery
-	64,  // 1: mycel.client.v1.ExecuteQueryRequest.read_options:type_name -> mycel.client.v1.ReadOptions
-	19,  // 2: mycel.client.v1.ExecuteQueryRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
-	52,  // 3: mycel.client.v1.ExecuteQueryResponse.rows:type_name -> mycel.client.v1.QueryRow
-	20,  // 4: mycel.client.v1.ExecuteQueryResponse.result:type_name -> mycel.client.v1.QueryResult
-	65,  // 5: mycel.client.v1.ExecuteQueryResponse.read_metadata:type_name -> mycel.client.v1.ReadMetadata
-	26,  // 6: mycel.client.v1.ExecuteQueryResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
-	60,  // 7: mycel.client.v1.ExecuteGQLRequest.params:type_name -> mycel.client.v1.ExecuteGQLRequest.ParamsEntry
-	64,  // 8: mycel.client.v1.ExecuteGQLRequest.read_options:type_name -> mycel.client.v1.ReadOptions
-	19,  // 9: mycel.client.v1.ExecuteGQLRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
-	20,  // 10: mycel.client.v1.ExecuteGQLResponse.result:type_name -> mycel.client.v1.QueryResult
-	65,  // 11: mycel.client.v1.ExecuteGQLResponse.read_metadata:type_name -> mycel.client.v1.ReadMetadata
-	26,  // 12: mycel.client.v1.ExecuteGQLResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
-	27,  // 13: mycel.client.v1.ExplainQueryRequest.query:type_name -> mycel.client.v1.GraphQuery
-	64,  // 14: mycel.client.v1.ExplainQueryRequest.read_options:type_name -> mycel.client.v1.ReadOptions
-	19,  // 15: mycel.client.v1.ExplainQueryRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
-	26,  // 16: mycel.client.v1.ExplainQueryResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
-	61,  // 17: mycel.client.v1.ExplainGQLRequest.params:type_name -> mycel.client.v1.ExplainGQLRequest.ParamsEntry
-	64,  // 18: mycel.client.v1.ExplainGQLRequest.read_options:type_name -> mycel.client.v1.ReadOptions
-	19,  // 19: mycel.client.v1.ExplainGQLRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
-	26,  // 20: mycel.client.v1.ExplainGQLResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
-	62,  // 21: mycel.client.v1.ExecuteGQLScriptRequest.params:type_name -> mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry
-	64,  // 22: mycel.client.v1.ExecuteGQLScriptRequest.read_options:type_name -> mycel.client.v1.ReadOptions
-	19,  // 23: mycel.client.v1.ExecuteGQLScriptRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
-	17,  // 24: mycel.client.v1.ExecuteGQLScriptResponse.statements:type_name -> mycel.client.v1.GQLStatementResult
-	20,  // 25: mycel.client.v1.ExecuteGQLScriptResponse.result:type_name -> mycel.client.v1.QueryResult
-	65,  // 26: mycel.client.v1.ExecuteGQLScriptResponse.read_metadata:type_name -> mycel.client.v1.ReadMetadata
-	20,  // 27: mycel.client.v1.GQLStatementResult.result:type_name -> mycel.client.v1.QueryResult
-	65,  // 28: mycel.client.v1.GQLStatementResult.read_metadata:type_name -> mycel.client.v1.ReadMetadata
-	66,  // 29: mycel.client.v1.QueryParameterValue.scalar_or_structured:type_name -> google.protobuf.Value
-	67,  // 30: mycel.client.v1.QueryParameterValue.typed_vector:type_name -> mycel.client.v1.TypedQueryVector
-	68,  // 31: mycel.client.v1.QueryResourceLimits.maximum_execution_time:type_name -> google.protobuf.Duration
-	52,  // 32: mycel.client.v1.QueryResult.rows:type_name -> mycel.client.v1.QueryRow
-	21,  // 33: mycel.client.v1.QueryResult.graph:type_name -> mycel.client.v1.ResultGraph
-	22,  // 34: mycel.client.v1.QueryResult.counters:type_name -> mycel.client.v1.QueryCounters
-	69,  // 35: mycel.client.v1.ResultGraph.nodes:type_name -> mycel.client.v1.Node
-	70,  // 36: mycel.client.v1.ResultGraph.edges:type_name -> mycel.client.v1.Edge
-	0,   // 37: mycel.client.v1.QueryResourceLimitEvidence.resource:type_name -> mycel.client.v1.QueryResourceKind
-	1,   // 38: mycel.client.v1.QueryResourceLimitEvidence.exhaustion_reason:type_name -> mycel.client.v1.QueryResourceExhaustionReason
-	23,  // 39: mycel.client.v1.QueryDiagnostics.resource_limit_evidence:type_name -> mycel.client.v1.QueryResourceLimitEvidence
-	24,  // 40: mycel.client.v1.QueryDiagnostics.execution_preconditions:type_name -> mycel.client.v1.QueryExecutionPrecondition
-	25,  // 41: mycel.client.v1.QueryDiagnostics.plan_cache_statistics:type_name -> mycel.client.v1.QueryPlanCacheStatistics
-	28,  // 42: mycel.client.v1.GraphQuery.match:type_name -> mycel.client.v1.GraphPattern
-	32,  // 43: mycel.client.v1.GraphQuery.where:type_name -> mycel.client.v1.Expr
-	48,  // 44: mycel.client.v1.GraphQuery.returns:type_name -> mycel.client.v1.ReturnProjection
-	51,  // 45: mycel.client.v1.GraphQuery.order_by:type_name -> mycel.client.v1.OrderSpec
-	50,  // 46: mycel.client.v1.GraphQuery.aggregate_returns:type_name -> mycel.client.v1.AggregateProjection
-	29,  // 47: mycel.client.v1.GraphPattern.start:type_name -> mycel.client.v1.NodePattern
-	30,  // 48: mycel.client.v1.GraphPattern.steps:type_name -> mycel.client.v1.TraversalStep
-	2,   // 49: mycel.client.v1.TraversalStep.direction:type_name -> mycel.client.v1.TraversalDirection
-	31,  // 50: mycel.client.v1.TraversalStep.depth:type_name -> mycel.client.v1.DepthSpec
-	29,  // 51: mycel.client.v1.TraversalStep.target:type_name -> mycel.client.v1.NodePattern
-	33,  // 52: mycel.client.v1.Expr.between:type_name -> mycel.client.v1.BetweenExpr
-	35,  // 53: mycel.client.v1.Expr.and:type_name -> mycel.client.v1.AndExpr
-	37,  // 54: mycel.client.v1.Expr.has_tag:type_name -> mycel.client.v1.HasTagExpr
-	38,  // 55: mycel.client.v1.Expr.property_exists:type_name -> mycel.client.v1.PropertyExistsExpr
-	39,  // 56: mycel.client.v1.Expr.property_equals:type_name -> mycel.client.v1.PropertyEqualsExpr
-	34,  // 57: mycel.client.v1.Expr.less_than:type_name -> mycel.client.v1.LessThanExpr
-	36,  // 58: mycel.client.v1.Expr.or:type_name -> mycel.client.v1.OrExpr
-	40,  // 59: mycel.client.v1.Expr.null:type_name -> mycel.client.v1.NullExpr
-	41,  // 60: mycel.client.v1.Expr.string_predicate:type_name -> mycel.client.v1.StringPredicateExpr
-	42,  // 61: mycel.client.v1.Expr.text:type_name -> mycel.client.v1.TextSearchExpr
-	43,  // 62: mycel.client.v1.BetweenExpr.value:type_name -> mycel.client.v1.ValueExpr
-	43,  // 63: mycel.client.v1.BetweenExpr.low:type_name -> mycel.client.v1.ValueExpr
-	43,  // 64: mycel.client.v1.BetweenExpr.high:type_name -> mycel.client.v1.ValueExpr
-	43,  // 65: mycel.client.v1.LessThanExpr.left:type_name -> mycel.client.v1.ValueExpr
-	43,  // 66: mycel.client.v1.LessThanExpr.right:type_name -> mycel.client.v1.ValueExpr
-	32,  // 67: mycel.client.v1.AndExpr.exprs:type_name -> mycel.client.v1.Expr
-	32,  // 68: mycel.client.v1.OrExpr.exprs:type_name -> mycel.client.v1.Expr
-	66,  // 69: mycel.client.v1.PropertyEqualsExpr.value:type_name -> google.protobuf.Value
-	43,  // 70: mycel.client.v1.StringPredicateExpr.value:type_name -> mycel.client.v1.ValueExpr
-	3,   // 71: mycel.client.v1.StringPredicateExpr.mode:type_name -> mycel.client.v1.StringPredicateMode
-	44,  // 72: mycel.client.v1.ValueExpr.prop:type_name -> mycel.client.v1.PropExpr
-	45,  // 73: mycel.client.v1.ValueExpr.literal:type_name -> mycel.client.v1.LiteralExpr
-	46,  // 74: mycel.client.v1.ValueExpr.date:type_name -> mycel.client.v1.DateExpr
-	47,  // 75: mycel.client.v1.ValueExpr.current_date:type_name -> mycel.client.v1.CurrentDateExpr
-	66,  // 76: mycel.client.v1.LiteralExpr.value:type_name -> google.protobuf.Value
-	5,   // 77: mycel.client.v1.ReturnProjection.kind:type_name -> mycel.client.v1.ReturnProjectionKind
-	43,  // 78: mycel.client.v1.AggregateArgument.value:type_name -> mycel.client.v1.ValueExpr
-	4,   // 79: mycel.client.v1.AggregateProjection.function:type_name -> mycel.client.v1.AggregateFunction
-	49,  // 80: mycel.client.v1.AggregateProjection.argument:type_name -> mycel.client.v1.AggregateArgument
-	43,  // 81: mycel.client.v1.OrderSpec.value:type_name -> mycel.client.v1.ValueExpr
-	6,   // 82: mycel.client.v1.OrderSpec.direction:type_name -> mycel.client.v1.SortDirection
-	63,  // 83: mycel.client.v1.QueryRow.fields:type_name -> mycel.client.v1.QueryRow.FieldsEntry
-	69,  // 84: mycel.client.v1.QueryValue.node:type_name -> mycel.client.v1.Node
-	58,  // 85: mycel.client.v1.QueryValue.tree:type_name -> mycel.client.v1.Tree
-	66,  // 86: mycel.client.v1.QueryValue.scalar:type_name -> google.protobuf.Value
-	70,  // 87: mycel.client.v1.QueryValue.edge:type_name -> mycel.client.v1.Edge
-	57,  // 88: mycel.client.v1.QueryValue.path:type_name -> mycel.client.v1.PathValue
-	54,  // 89: mycel.client.v1.QueryValue.score:type_name -> mycel.client.v1.QueryScoreValue
-	55,  // 90: mycel.client.v1.QueryValue.rank:type_name -> mycel.client.v1.QueryRankValue
-	56,  // 91: mycel.client.v1.QueryValue.evidence:type_name -> mycel.client.v1.QueryRetrievalEvidence
-	71,  // 92: mycel.client.v1.QueryRetrievalEvidence.kind:type_name -> mycel.common.v1.RetrievalAccessPathKind
-	72,  // 93: mycel.client.v1.QueryRetrievalEvidence.vector:type_name -> mycel.client.v1.VectorRetrievalEvidence
-	73,  // 94: mycel.client.v1.QueryRetrievalEvidence.lexical:type_name -> mycel.client.v1.LexicalRetrievalEvidence
-	74,  // 95: mycel.client.v1.QueryRetrievalEvidence.path_evidence:type_name -> mycel.client.v1.RetrievalResultPathEvidence
-	75,  // 96: mycel.client.v1.QueryRetrievalEvidence.fusion_evidence:type_name -> mycel.client.v1.RetrievalFusionEvidence
-	69,  // 97: mycel.client.v1.PathValue.nodes:type_name -> mycel.client.v1.Node
-	70,  // 98: mycel.client.v1.PathValue.edges:type_name -> mycel.client.v1.Edge
-	59,  // 99: mycel.client.v1.Tree.roots:type_name -> mycel.client.v1.TreeNode
-	69,  // 100: mycel.client.v1.TreeNode.node:type_name -> mycel.client.v1.Node
-	59,  // 101: mycel.client.v1.TreeNode.children:type_name -> mycel.client.v1.TreeNode
-	18,  // 102: mycel.client.v1.ExecuteGQLRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
-	18,  // 103: mycel.client.v1.ExplainGQLRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
-	18,  // 104: mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
-	53,  // 105: mycel.client.v1.QueryRow.FieldsEntry.value:type_name -> mycel.client.v1.QueryValue
-	7,   // 106: mycel.client.v1.QueryService.ExecuteQuery:input_type -> mycel.client.v1.ExecuteQueryRequest
-	9,   // 107: mycel.client.v1.QueryService.ExecuteGQL:input_type -> mycel.client.v1.ExecuteGQLRequest
-	11,  // 108: mycel.client.v1.QueryService.ExplainQuery:input_type -> mycel.client.v1.ExplainQueryRequest
-	13,  // 109: mycel.client.v1.QueryService.ExplainGQL:input_type -> mycel.client.v1.ExplainGQLRequest
-	15,  // 110: mycel.client.v1.QueryService.ExecuteGQLScript:input_type -> mycel.client.v1.ExecuteGQLScriptRequest
-	8,   // 111: mycel.client.v1.QueryService.ExecuteQuery:output_type -> mycel.client.v1.ExecuteQueryResponse
-	10,  // 112: mycel.client.v1.QueryService.ExecuteGQL:output_type -> mycel.client.v1.ExecuteGQLResponse
-	12,  // 113: mycel.client.v1.QueryService.ExplainQuery:output_type -> mycel.client.v1.ExplainQueryResponse
-	14,  // 114: mycel.client.v1.QueryService.ExplainGQL:output_type -> mycel.client.v1.ExplainGQLResponse
-	16,  // 115: mycel.client.v1.QueryService.ExecuteGQLScript:output_type -> mycel.client.v1.ExecuteGQLScriptResponse
-	111, // [111:116] is the sub-list for method output_type
-	106, // [106:111] is the sub-list for method input_type
-	106, // [106:106] is the sub-list for extension type_name
-	106, // [106:106] is the sub-list for extension extendee
-	0,   // [0:106] is the sub-list for field type_name
+	9,   // 0: mycel.client.v1.GetQueryCapabilitiesResponse.bounded_predicate_negation:type_name -> mycel.client.v1.BoundedPredicateNegation
+	34,  // 1: mycel.client.v1.ExecuteBoundedQueryRequest.query:type_name -> mycel.client.v1.GraphQuery
+	72,  // 2: mycel.client.v1.ExecuteBoundedQueryRequest.read_options:type_name -> mycel.client.v1.ReadOptions
+	27,  // 3: mycel.client.v1.ExecuteBoundedQueryResponse.result:type_name -> mycel.client.v1.QueryResult
+	73,  // 4: mycel.client.v1.ExecuteBoundedQueryResponse.read_metadata:type_name -> mycel.client.v1.ReadMetadata
+	33,  // 5: mycel.client.v1.ExecuteBoundedQueryResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
+	34,  // 6: mycel.client.v1.ExplainBoundedQueryRequest.query:type_name -> mycel.client.v1.GraphQuery
+	72,  // 7: mycel.client.v1.ExplainBoundedQueryRequest.read_options:type_name -> mycel.client.v1.ReadOptions
+	33,  // 8: mycel.client.v1.ExplainBoundedQueryResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
+	34,  // 9: mycel.client.v1.ExecuteQueryRequest.query:type_name -> mycel.client.v1.GraphQuery
+	72,  // 10: mycel.client.v1.ExecuteQueryRequest.read_options:type_name -> mycel.client.v1.ReadOptions
+	26,  // 11: mycel.client.v1.ExecuteQueryRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
+	60,  // 12: mycel.client.v1.ExecuteQueryResponse.rows:type_name -> mycel.client.v1.QueryRow
+	27,  // 13: mycel.client.v1.ExecuteQueryResponse.result:type_name -> mycel.client.v1.QueryResult
+	73,  // 14: mycel.client.v1.ExecuteQueryResponse.read_metadata:type_name -> mycel.client.v1.ReadMetadata
+	33,  // 15: mycel.client.v1.ExecuteQueryResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
+	68,  // 16: mycel.client.v1.ExecuteGQLRequest.params:type_name -> mycel.client.v1.ExecuteGQLRequest.ParamsEntry
+	72,  // 17: mycel.client.v1.ExecuteGQLRequest.read_options:type_name -> mycel.client.v1.ReadOptions
+	26,  // 18: mycel.client.v1.ExecuteGQLRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
+	27,  // 19: mycel.client.v1.ExecuteGQLResponse.result:type_name -> mycel.client.v1.QueryResult
+	73,  // 20: mycel.client.v1.ExecuteGQLResponse.read_metadata:type_name -> mycel.client.v1.ReadMetadata
+	33,  // 21: mycel.client.v1.ExecuteGQLResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
+	34,  // 22: mycel.client.v1.ExplainQueryRequest.query:type_name -> mycel.client.v1.GraphQuery
+	72,  // 23: mycel.client.v1.ExplainQueryRequest.read_options:type_name -> mycel.client.v1.ReadOptions
+	26,  // 24: mycel.client.v1.ExplainQueryRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
+	33,  // 25: mycel.client.v1.ExplainQueryResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
+	69,  // 26: mycel.client.v1.ExplainGQLRequest.params:type_name -> mycel.client.v1.ExplainGQLRequest.ParamsEntry
+	72,  // 27: mycel.client.v1.ExplainGQLRequest.read_options:type_name -> mycel.client.v1.ReadOptions
+	26,  // 28: mycel.client.v1.ExplainGQLRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
+	33,  // 29: mycel.client.v1.ExplainGQLResponse.diagnostics:type_name -> mycel.client.v1.QueryDiagnostics
+	70,  // 30: mycel.client.v1.ExecuteGQLScriptRequest.params:type_name -> mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry
+	72,  // 31: mycel.client.v1.ExecuteGQLScriptRequest.read_options:type_name -> mycel.client.v1.ReadOptions
+	26,  // 32: mycel.client.v1.ExecuteGQLScriptRequest.resource_limits:type_name -> mycel.client.v1.QueryResourceLimits
+	24,  // 33: mycel.client.v1.ExecuteGQLScriptResponse.statements:type_name -> mycel.client.v1.GQLStatementResult
+	27,  // 34: mycel.client.v1.ExecuteGQLScriptResponse.result:type_name -> mycel.client.v1.QueryResult
+	73,  // 35: mycel.client.v1.ExecuteGQLScriptResponse.read_metadata:type_name -> mycel.client.v1.ReadMetadata
+	27,  // 36: mycel.client.v1.GQLStatementResult.result:type_name -> mycel.client.v1.QueryResult
+	73,  // 37: mycel.client.v1.GQLStatementResult.read_metadata:type_name -> mycel.client.v1.ReadMetadata
+	74,  // 38: mycel.client.v1.QueryParameterValue.scalar_or_structured:type_name -> google.protobuf.Value
+	75,  // 39: mycel.client.v1.QueryParameterValue.typed_vector:type_name -> mycel.client.v1.TypedQueryVector
+	76,  // 40: mycel.client.v1.QueryResourceLimits.maximum_execution_time:type_name -> google.protobuf.Duration
+	60,  // 41: mycel.client.v1.QueryResult.rows:type_name -> mycel.client.v1.QueryRow
+	28,  // 42: mycel.client.v1.QueryResult.graph:type_name -> mycel.client.v1.ResultGraph
+	29,  // 43: mycel.client.v1.QueryResult.counters:type_name -> mycel.client.v1.QueryCounters
+	77,  // 44: mycel.client.v1.ResultGraph.nodes:type_name -> mycel.client.v1.Node
+	78,  // 45: mycel.client.v1.ResultGraph.edges:type_name -> mycel.client.v1.Edge
+	0,   // 46: mycel.client.v1.QueryResourceLimitEvidence.resource:type_name -> mycel.client.v1.QueryResourceKind
+	1,   // 47: mycel.client.v1.QueryResourceLimitEvidence.exhaustion_reason:type_name -> mycel.client.v1.QueryResourceExhaustionReason
+	30,  // 48: mycel.client.v1.QueryDiagnostics.resource_limit_evidence:type_name -> mycel.client.v1.QueryResourceLimitEvidence
+	31,  // 49: mycel.client.v1.QueryDiagnostics.execution_preconditions:type_name -> mycel.client.v1.QueryExecutionPrecondition
+	32,  // 50: mycel.client.v1.QueryDiagnostics.plan_cache_statistics:type_name -> mycel.client.v1.QueryPlanCacheStatistics
+	35,  // 51: mycel.client.v1.GraphQuery.match:type_name -> mycel.client.v1.GraphPattern
+	39,  // 52: mycel.client.v1.GraphQuery.where:type_name -> mycel.client.v1.Expr
+	56,  // 53: mycel.client.v1.GraphQuery.returns:type_name -> mycel.client.v1.ReturnProjection
+	59,  // 54: mycel.client.v1.GraphQuery.order_by:type_name -> mycel.client.v1.OrderSpec
+	58,  // 55: mycel.client.v1.GraphQuery.aggregate_returns:type_name -> mycel.client.v1.AggregateProjection
+	36,  // 56: mycel.client.v1.GraphPattern.start:type_name -> mycel.client.v1.NodePattern
+	37,  // 57: mycel.client.v1.GraphPattern.steps:type_name -> mycel.client.v1.TraversalStep
+	2,   // 58: mycel.client.v1.TraversalStep.direction:type_name -> mycel.client.v1.TraversalDirection
+	38,  // 59: mycel.client.v1.TraversalStep.depth:type_name -> mycel.client.v1.DepthSpec
+	36,  // 60: mycel.client.v1.TraversalStep.target:type_name -> mycel.client.v1.NodePattern
+	40,  // 61: mycel.client.v1.Expr.between:type_name -> mycel.client.v1.BetweenExpr
+	42,  // 62: mycel.client.v1.Expr.and:type_name -> mycel.client.v1.AndExpr
+	45,  // 63: mycel.client.v1.Expr.has_tag:type_name -> mycel.client.v1.HasTagExpr
+	46,  // 64: mycel.client.v1.Expr.property_exists:type_name -> mycel.client.v1.PropertyExistsExpr
+	47,  // 65: mycel.client.v1.Expr.property_equals:type_name -> mycel.client.v1.PropertyEqualsExpr
+	41,  // 66: mycel.client.v1.Expr.less_than:type_name -> mycel.client.v1.LessThanExpr
+	43,  // 67: mycel.client.v1.Expr.or:type_name -> mycel.client.v1.OrExpr
+	48,  // 68: mycel.client.v1.Expr.null:type_name -> mycel.client.v1.NullExpr
+	49,  // 69: mycel.client.v1.Expr.string_predicate:type_name -> mycel.client.v1.StringPredicateExpr
+	50,  // 70: mycel.client.v1.Expr.text:type_name -> mycel.client.v1.TextSearchExpr
+	44,  // 71: mycel.client.v1.Expr.not:type_name -> mycel.client.v1.NotExpr
+	51,  // 72: mycel.client.v1.BetweenExpr.value:type_name -> mycel.client.v1.ValueExpr
+	51,  // 73: mycel.client.v1.BetweenExpr.low:type_name -> mycel.client.v1.ValueExpr
+	51,  // 74: mycel.client.v1.BetweenExpr.high:type_name -> mycel.client.v1.ValueExpr
+	51,  // 75: mycel.client.v1.LessThanExpr.left:type_name -> mycel.client.v1.ValueExpr
+	51,  // 76: mycel.client.v1.LessThanExpr.right:type_name -> mycel.client.v1.ValueExpr
+	39,  // 77: mycel.client.v1.AndExpr.exprs:type_name -> mycel.client.v1.Expr
+	39,  // 78: mycel.client.v1.OrExpr.exprs:type_name -> mycel.client.v1.Expr
+	39,  // 79: mycel.client.v1.NotExpr.expr:type_name -> mycel.client.v1.Expr
+	74,  // 80: mycel.client.v1.PropertyEqualsExpr.value:type_name -> google.protobuf.Value
+	51,  // 81: mycel.client.v1.StringPredicateExpr.value:type_name -> mycel.client.v1.ValueExpr
+	3,   // 82: mycel.client.v1.StringPredicateExpr.mode:type_name -> mycel.client.v1.StringPredicateMode
+	52,  // 83: mycel.client.v1.ValueExpr.prop:type_name -> mycel.client.v1.PropExpr
+	53,  // 84: mycel.client.v1.ValueExpr.literal:type_name -> mycel.client.v1.LiteralExpr
+	54,  // 85: mycel.client.v1.ValueExpr.date:type_name -> mycel.client.v1.DateExpr
+	55,  // 86: mycel.client.v1.ValueExpr.current_date:type_name -> mycel.client.v1.CurrentDateExpr
+	74,  // 87: mycel.client.v1.LiteralExpr.value:type_name -> google.protobuf.Value
+	5,   // 88: mycel.client.v1.ReturnProjection.kind:type_name -> mycel.client.v1.ReturnProjectionKind
+	51,  // 89: mycel.client.v1.AggregateArgument.value:type_name -> mycel.client.v1.ValueExpr
+	4,   // 90: mycel.client.v1.AggregateProjection.function:type_name -> mycel.client.v1.AggregateFunction
+	57,  // 91: mycel.client.v1.AggregateProjection.argument:type_name -> mycel.client.v1.AggregateArgument
+	51,  // 92: mycel.client.v1.OrderSpec.value:type_name -> mycel.client.v1.ValueExpr
+	6,   // 93: mycel.client.v1.OrderSpec.direction:type_name -> mycel.client.v1.SortDirection
+	71,  // 94: mycel.client.v1.QueryRow.fields:type_name -> mycel.client.v1.QueryRow.FieldsEntry
+	77,  // 95: mycel.client.v1.QueryValue.node:type_name -> mycel.client.v1.Node
+	66,  // 96: mycel.client.v1.QueryValue.tree:type_name -> mycel.client.v1.Tree
+	74,  // 97: mycel.client.v1.QueryValue.scalar:type_name -> google.protobuf.Value
+	78,  // 98: mycel.client.v1.QueryValue.edge:type_name -> mycel.client.v1.Edge
+	65,  // 99: mycel.client.v1.QueryValue.path:type_name -> mycel.client.v1.PathValue
+	62,  // 100: mycel.client.v1.QueryValue.score:type_name -> mycel.client.v1.QueryScoreValue
+	63,  // 101: mycel.client.v1.QueryValue.rank:type_name -> mycel.client.v1.QueryRankValue
+	64,  // 102: mycel.client.v1.QueryValue.evidence:type_name -> mycel.client.v1.QueryRetrievalEvidence
+	79,  // 103: mycel.client.v1.QueryRetrievalEvidence.kind:type_name -> mycel.common.v1.RetrievalAccessPathKind
+	80,  // 104: mycel.client.v1.QueryRetrievalEvidence.vector:type_name -> mycel.client.v1.VectorRetrievalEvidence
+	81,  // 105: mycel.client.v1.QueryRetrievalEvidence.lexical:type_name -> mycel.client.v1.LexicalRetrievalEvidence
+	82,  // 106: mycel.client.v1.QueryRetrievalEvidence.path_evidence:type_name -> mycel.client.v1.RetrievalResultPathEvidence
+	83,  // 107: mycel.client.v1.QueryRetrievalEvidence.fusion_evidence:type_name -> mycel.client.v1.RetrievalFusionEvidence
+	77,  // 108: mycel.client.v1.PathValue.nodes:type_name -> mycel.client.v1.Node
+	78,  // 109: mycel.client.v1.PathValue.edges:type_name -> mycel.client.v1.Edge
+	67,  // 110: mycel.client.v1.Tree.roots:type_name -> mycel.client.v1.TreeNode
+	77,  // 111: mycel.client.v1.TreeNode.node:type_name -> mycel.client.v1.Node
+	67,  // 112: mycel.client.v1.TreeNode.children:type_name -> mycel.client.v1.TreeNode
+	25,  // 113: mycel.client.v1.ExecuteGQLRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
+	25,  // 114: mycel.client.v1.ExplainGQLRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
+	25,  // 115: mycel.client.v1.ExecuteGQLScriptRequest.ParamsEntry.value:type_name -> mycel.client.v1.QueryParameterValue
+	61,  // 116: mycel.client.v1.QueryRow.FieldsEntry.value:type_name -> mycel.client.v1.QueryValue
+	14,  // 117: mycel.client.v1.QueryService.ExecuteQuery:input_type -> mycel.client.v1.ExecuteQueryRequest
+	16,  // 118: mycel.client.v1.QueryService.ExecuteGQL:input_type -> mycel.client.v1.ExecuteGQLRequest
+	18,  // 119: mycel.client.v1.QueryService.ExplainQuery:input_type -> mycel.client.v1.ExplainQueryRequest
+	20,  // 120: mycel.client.v1.QueryService.ExplainGQL:input_type -> mycel.client.v1.ExplainGQLRequest
+	22,  // 121: mycel.client.v1.QueryService.ExecuteGQLScript:input_type -> mycel.client.v1.ExecuteGQLScriptRequest
+	7,   // 122: mycel.client.v1.QueryService.GetQueryCapabilities:input_type -> mycel.client.v1.GetQueryCapabilitiesRequest
+	10,  // 123: mycel.client.v1.QueryService.ExecuteBoundedQuery:input_type -> mycel.client.v1.ExecuteBoundedQueryRequest
+	12,  // 124: mycel.client.v1.QueryService.ExplainBoundedQuery:input_type -> mycel.client.v1.ExplainBoundedQueryRequest
+	15,  // 125: mycel.client.v1.QueryService.ExecuteQuery:output_type -> mycel.client.v1.ExecuteQueryResponse
+	17,  // 126: mycel.client.v1.QueryService.ExecuteGQL:output_type -> mycel.client.v1.ExecuteGQLResponse
+	19,  // 127: mycel.client.v1.QueryService.ExplainQuery:output_type -> mycel.client.v1.ExplainQueryResponse
+	21,  // 128: mycel.client.v1.QueryService.ExplainGQL:output_type -> mycel.client.v1.ExplainGQLResponse
+	23,  // 129: mycel.client.v1.QueryService.ExecuteGQLScript:output_type -> mycel.client.v1.ExecuteGQLScriptResponse
+	8,   // 130: mycel.client.v1.QueryService.GetQueryCapabilities:output_type -> mycel.client.v1.GetQueryCapabilitiesResponse
+	11,  // 131: mycel.client.v1.QueryService.ExecuteBoundedQuery:output_type -> mycel.client.v1.ExecuteBoundedQueryResponse
+	13,  // 132: mycel.client.v1.QueryService.ExplainBoundedQuery:output_type -> mycel.client.v1.ExplainBoundedQueryResponse
+	125, // [125:133] is the sub-list for method output_type
+	117, // [117:125] is the sub-list for method input_type
+	117, // [117:117] is the sub-list for extension type_name
+	117, // [117:117] is the sub-list for extension extendee
+	0,   // [0:117] is the sub-list for field type_name
 }
 
 func init() { file_mycel_client_v1_query_proto_init() }
@@ -5293,14 +5789,14 @@ func file_mycel_client_v1_query_proto_init() {
 	}
 	file_mycel_client_v1_graph_proto_init()
 	file_mycel_client_v1_retrieval_proto_init()
-	file_mycel_client_v1_query_proto_msgTypes[11].OneofWrappers = []any{
+	file_mycel_client_v1_query_proto_msgTypes[18].OneofWrappers = []any{
 		(*QueryParameterValue_ScalarOrStructured)(nil),
 		(*QueryParameterValue_TypedVector)(nil),
 	}
-	file_mycel_client_v1_query_proto_msgTypes[12].OneofWrappers = []any{}
-	file_mycel_client_v1_query_proto_msgTypes[16].OneofWrappers = []any{}
-	file_mycel_client_v1_query_proto_msgTypes[20].OneofWrappers = []any{}
-	file_mycel_client_v1_query_proto_msgTypes[25].OneofWrappers = []any{
+	file_mycel_client_v1_query_proto_msgTypes[19].OneofWrappers = []any{}
+	file_mycel_client_v1_query_proto_msgTypes[23].OneofWrappers = []any{}
+	file_mycel_client_v1_query_proto_msgTypes[27].OneofWrappers = []any{}
+	file_mycel_client_v1_query_proto_msgTypes[32].OneofWrappers = []any{
 		(*Expr_Between)(nil),
 		(*Expr_And)(nil),
 		(*Expr_HasTag)(nil),
@@ -5311,19 +5807,20 @@ func file_mycel_client_v1_query_proto_init() {
 		(*Expr_Null)(nil),
 		(*Expr_StringPredicate)(nil),
 		(*Expr_Text)(nil),
+		(*Expr_Not)(nil),
 	}
-	file_mycel_client_v1_query_proto_msgTypes[36].OneofWrappers = []any{
+	file_mycel_client_v1_query_proto_msgTypes[44].OneofWrappers = []any{
 		(*ValueExpr_Prop)(nil),
 		(*ValueExpr_Literal)(nil),
 		(*ValueExpr_Date)(nil),
 		(*ValueExpr_CurrentDate)(nil),
 	}
-	file_mycel_client_v1_query_proto_msgTypes[42].OneofWrappers = []any{
+	file_mycel_client_v1_query_proto_msgTypes[50].OneofWrappers = []any{
 		(*AggregateArgument_Star)(nil),
 		(*AggregateArgument_Alias)(nil),
 		(*AggregateArgument_Value)(nil),
 	}
-	file_mycel_client_v1_query_proto_msgTypes[46].OneofWrappers = []any{
+	file_mycel_client_v1_query_proto_msgTypes[54].OneofWrappers = []any{
 		(*QueryValue_Node)(nil),
 		(*QueryValue_Tree)(nil),
 		(*QueryValue_Scalar)(nil),
@@ -5333,7 +5830,7 @@ func file_mycel_client_v1_query_proto_init() {
 		(*QueryValue_Rank)(nil),
 		(*QueryValue_Evidence)(nil),
 	}
-	file_mycel_client_v1_query_proto_msgTypes[49].OneofWrappers = []any{
+	file_mycel_client_v1_query_proto_msgTypes[57].OneofWrappers = []any{
 		(*QueryRetrievalEvidence_Vector)(nil),
 		(*QueryRetrievalEvidence_Lexical)(nil),
 	}
@@ -5343,7 +5840,7 @@ func file_mycel_client_v1_query_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_client_v1_query_proto_rawDesc), len(file_mycel_client_v1_query_proto_rawDesc)),
 			NumEnums:      7,
-			NumMessages:   57,
+			NumMessages:   65,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
