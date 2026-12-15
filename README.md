@@ -46,20 +46,20 @@ Use a daemon line listed as supported for the SDK version below. A successful gR
 | `v0.24.x` | `v0.24` | `v0.24.x` | Required for production backup/restore operations, backup observability, restored-derived readiness, usage accounting, and usage admission helpers. |
 | `v0.25.x` | `v0.25` | `v0.25.x` | Repository-backed backup sets are the only public backup model; local backup helpers and cluster-specific backup helper names were removed. |
 | `v0.26.x` | `v0.26` | `v0.25.x`, `v0.26.x` | Last compatibility line exposing direct semantic, legacy search and intelligence-access clients. |
-| `v0.27.x` | Phase 12 | Phase 12 only | Breaking removal line. Use retrieval, Search Profile, query, inference and retrieval-maintenance clients. v0.26 daemons are incompatible. |
+| `v0.27.x` | `v0.27` | `v0.27.x` | Breaking replacement line. Use retrieval, Search Profile, query, managed inference, retrieval-maintenance, and retrieval-storage clients. v0.25 and v0.26 daemons are incompatible. |
 
-Install the Phase 12 release with `go get github.com/myceldb/mycel-go-sdk@v0.27.0`.
+Install the v0.27 release with `go get github.com/myceldb/mycel-go-sdk@v0.27.0`.
 
 Machine-readable compatibility metadata is published at [`.release/mycel-compatibility.json`](.release/mycel-compatibility.json). Deployment tooling must fail closed for missing or unknown metadata/schema versions, unknown daemon lines, or contradictory compatibility declarations.
 
-Phase 12 intentionally removes the generated direct semantic, legacy search,
-lexical-maintenance, semantic-maintenance/migration and intelligence-access
+v0.27 intentionally removes the generated direct semantic, legacy search,
+lexical-maintenance, semantic-maintenance/migration, and intelligence-access
 clients. Migrate to the replacement clients before upgrading; the SDK does not
 provide compatibility aliases or request translation.
 
 ## Generate protobuf stubs
 
-The committed stubs on release branches are generated from the matching `mycel-api` contract. The current development line is aligned with the Phase 12 API revision recorded in the repository history.
+The committed stubs on release branches are generated from the matching `mycel-api` contract. The v0.27 line is aligned with the exact API release source recorded in the changelog and release evidence.
 
 By default generation reads protobufs from a sibling checkout:
 
