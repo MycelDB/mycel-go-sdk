@@ -7,27 +7,26 @@ import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 )
 
-// DomainPolicy controls discovery, search, semantic, and write behavior for a domain.
+// DomainPolicy controls discovery, search, and write behavior for a domain.
 type DomainPolicy struct {
 	DiscoveryMode clientv1.DomainDiscoveryMode
 	SearchMode    clientv1.DomainSearchMode
-	SemanticMode  clientv1.DomainSemanticMode
 	ReadOnly      bool
 }
 
 // NormalDomainPolicy returns the default writable, discoverable, searchable domain policy.
 func NormalDomainPolicy() DomainPolicy {
-	return DomainPolicy{DiscoveryMode: clientv1.DomainDiscoveryMode_DOMAIN_DISCOVERY_MODE_NORMAL, SearchMode: clientv1.DomainSearchMode_DOMAIN_SEARCH_MODE_NORMAL, SemanticMode: clientv1.DomainSemanticMode_DOMAIN_SEMANTIC_MODE_NORMAL}
+	return DomainPolicy{DiscoveryMode: clientv1.DomainDiscoveryMode_DOMAIN_DISCOVERY_MODE_NORMAL, SearchMode: clientv1.DomainSearchMode_DOMAIN_SEARCH_MODE_NORMAL}
 }
 
 // PrivateDomainPolicy returns the policy for directly addressed private data such as steward profiles.
 func PrivateDomainPolicy() DomainPolicy {
-	return DomainPolicy{DiscoveryMode: clientv1.DomainDiscoveryMode_DOMAIN_DISCOVERY_MODE_EXPLICIT_ONLY, SearchMode: clientv1.DomainSearchMode_DOMAIN_SEARCH_MODE_DISABLED, SemanticMode: clientv1.DomainSemanticMode_DOMAIN_SEMANTIC_MODE_DISABLED}
+	return DomainPolicy{DiscoveryMode: clientv1.DomainDiscoveryMode_DOMAIN_DISCOVERY_MODE_EXPLICIT_ONLY, SearchMode: clientv1.DomainSearchMode_DOMAIN_SEARCH_MODE_DISABLED}
 }
 
 // ManualDomainPolicy returns the policy for read-only manual/help domains that are searchable only when explicitly targeted.
 func ManualDomainPolicy() DomainPolicy {
-	return DomainPolicy{DiscoveryMode: clientv1.DomainDiscoveryMode_DOMAIN_DISCOVERY_MODE_EXPLICIT_ONLY, SearchMode: clientv1.DomainSearchMode_DOMAIN_SEARCH_MODE_EXPLICIT_ONLY, SemanticMode: clientv1.DomainSemanticMode_DOMAIN_SEMANTIC_MODE_EXPLICIT_ONLY, ReadOnly: true}
+	return DomainPolicy{DiscoveryMode: clientv1.DomainDiscoveryMode_DOMAIN_DISCOVERY_MODE_EXPLICIT_ONLY, SearchMode: clientv1.DomainSearchMode_DOMAIN_SEARCH_MODE_EXPLICIT_ONLY, ReadOnly: true}
 }
 
 // ListDomains returns client-visible domains in a space.
@@ -65,7 +64,6 @@ func (c *Client) CreateDomain(ctx context.Context, spaceID, key, name, descripti
 		Description:   description,
 		DiscoveryMode: policy.DiscoveryMode,
 		SearchMode:    policy.SearchMode,
-		SemanticMode:  policy.SemanticMode,
 		ReadOnly:      policy.ReadOnly,
 	})
 	if err != nil {
@@ -74,7 +72,7 @@ func (c *Client) CreateDomain(ctx context.Context, spaceID, key, name, descripti
 	return res.GetDomain(), nil
 }
 
-// UpdateDomainPolicy updates the discovery/search/semantic/read-only policy for a domain.
+// UpdateDomainPolicy updates the discovery/search/read-only policy for a domain.
 func (c *Client) UpdateDomainPolicy(ctx context.Context, spaceID, domainID string, policy DomainPolicy) (*clientv1.Domain, error) {
 	callCtx, cancel := c.AuthCallContext(ctx)
 	defer cancel()
@@ -86,10 +84,9 @@ func (c *Client) UpdateDomainPolicy(ctx context.Context, spaceID, domainID strin
 			DomainId:      domainID,
 			DiscoveryMode: policy.DiscoveryMode,
 			SearchMode:    policy.SearchMode,
-			SemanticMode:  policy.SemanticMode,
 			ReadOnly:      policy.ReadOnly,
 		},
-		UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"discovery_mode", "search_mode", "semantic_mode", "read_only"}},
+		UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"discovery_mode", "search_mode", "read_only"}},
 	})
 	if err != nil {
 		return nil, err

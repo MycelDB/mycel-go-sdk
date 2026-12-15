@@ -405,6 +405,7 @@ const (
 	RetrievalAccessPathKind_RETRIEVAL_ACCESS_PATH_KIND_VECTOR      RetrievalAccessPathKind = 1
 	RetrievalAccessPathKind_RETRIEVAL_ACCESS_PATH_KIND_LEXICAL     RetrievalAccessPathKind = 2
 	RetrievalAccessPathKind_RETRIEVAL_ACCESS_PATH_KIND_GRAPH       RetrievalAccessPathKind = 3
+	RetrievalAccessPathKind_RETRIEVAL_ACCESS_PATH_KIND_FUSION      RetrievalAccessPathKind = 4
 )
 
 // Enum value maps for RetrievalAccessPathKind.
@@ -414,12 +415,14 @@ var (
 		1: "RETRIEVAL_ACCESS_PATH_KIND_VECTOR",
 		2: "RETRIEVAL_ACCESS_PATH_KIND_LEXICAL",
 		3: "RETRIEVAL_ACCESS_PATH_KIND_GRAPH",
+		4: "RETRIEVAL_ACCESS_PATH_KIND_FUSION",
 	}
 	RetrievalAccessPathKind_value = map[string]int32{
 		"RETRIEVAL_ACCESS_PATH_KIND_UNSPECIFIED": 0,
 		"RETRIEVAL_ACCESS_PATH_KIND_VECTOR":      1,
 		"RETRIEVAL_ACCESS_PATH_KIND_LEXICAL":     2,
 		"RETRIEVAL_ACCESS_PATH_KIND_GRAPH":       3,
+		"RETRIEVAL_ACCESS_PATH_KIND_FUSION":      4,
 	}
 )
 
@@ -460,8 +463,14 @@ type CoverageBudget struct {
 	MaximumAuthoritativeVectorBytes *uint64                `protobuf:"varint,4,opt,name=maximum_authoritative_vector_bytes,json=maximumAuthoritativeVectorBytes,proto3,oneof" json:"maximum_authoritative_vector_bytes,omitempty"`
 	MaximumWorkingMemoryBytes       *uint64                `protobuf:"varint,5,opt,name=maximum_working_memory_bytes,json=maximumWorkingMemoryBytes,proto3,oneof" json:"maximum_working_memory_bytes,omitempty"`
 	MaximumWait                     *durationpb.Duration   `protobuf:"bytes,6,opt,name=maximum_wait,json=maximumWait,proto3" json:"maximum_wait,omitempty"`
-	unknownFields                   protoimpl.UnknownFields
-	sizeCache                       protoimpl.SizeCache
+	// Lexical catch-up analyzes only currently authorized source documents.
+	// Defaults and hard ceilings are enforced by server policy; callers may only
+	// lower them.
+	MaximumQueryLocalLexicalDocuments *uint64 `protobuf:"varint,7,opt,name=maximum_query_local_lexical_documents,json=maximumQueryLocalLexicalDocuments,proto3,oneof" json:"maximum_query_local_lexical_documents,omitempty"`
+	MaximumLexicalSourceBytes         *uint64 `protobuf:"varint,8,opt,name=maximum_lexical_source_bytes,json=maximumLexicalSourceBytes,proto3,oneof" json:"maximum_lexical_source_bytes,omitempty"`
+	MaximumLexicalFallbackDocuments   *uint64 `protobuf:"varint,9,opt,name=maximum_lexical_fallback_documents,json=maximumLexicalFallbackDocuments,proto3,oneof" json:"maximum_lexical_fallback_documents,omitempty"`
+	unknownFields                     protoimpl.UnknownFields
+	sizeCache                         protoimpl.SizeCache
 }
 
 func (x *CoverageBudget) Reset() {
@@ -534,6 +543,27 @@ func (x *CoverageBudget) GetMaximumWait() *durationpb.Duration {
 		return x.MaximumWait
 	}
 	return nil
+}
+
+func (x *CoverageBudget) GetMaximumQueryLocalLexicalDocuments() uint64 {
+	if x != nil && x.MaximumQueryLocalLexicalDocuments != nil {
+		return *x.MaximumQueryLocalLexicalDocuments
+	}
+	return 0
+}
+
+func (x *CoverageBudget) GetMaximumLexicalSourceBytes() uint64 {
+	if x != nil && x.MaximumLexicalSourceBytes != nil {
+		return *x.MaximumLexicalSourceBytes
+	}
+	return 0
+}
+
+func (x *CoverageBudget) GetMaximumLexicalFallbackDocuments() uint64 {
+	if x != nil && x.MaximumLexicalFallbackDocuments != nil {
+		return *x.MaximumLexicalFallbackDocuments
+	}
+	return 0
 }
 
 // RetrievalPolicy keeps freshness, coverage, accuracy and partial-result
@@ -614,6 +644,166 @@ func (x *RetrievalPolicy) GetCoverageBudget() *CoverageBudget {
 	return nil
 }
 
+// RetrievalExecutionLimits contains immutable profile/plan ceilings or
+// caller-lowered composed-retrieval ceilings. Effective execution uses the
+// strictest server hard limit, policy, profile, plan, transaction and caller
+// value. Omitted values inherit stricter authorities; zero is never unbounded.
+type RetrievalExecutionLimits struct {
+	state                         protoimpl.MessageState `protogen:"open.v1"`
+	MaximumRetrievalPaths         *uint64                `protobuf:"varint,1,opt,name=maximum_retrieval_paths,json=maximumRetrievalPaths,proto3,oneof" json:"maximum_retrieval_paths,omitempty"`
+	MaximumTermExpansions         *uint64                `protobuf:"varint,2,opt,name=maximum_term_expansions,json=maximumTermExpansions,proto3,oneof" json:"maximum_term_expansions,omitempty"`
+	MaximumPostingsOrIndexEntries *uint64                `protobuf:"varint,3,opt,name=maximum_postings_or_index_entries,json=maximumPostingsOrIndexEntries,proto3,oneof" json:"maximum_postings_or_index_entries,omitempty"`
+	MaximumCandidatesExamined     *uint64                `protobuf:"varint,4,opt,name=maximum_candidates_examined,json=maximumCandidatesExamined,proto3,oneof" json:"maximum_candidates_examined,omitempty"`
+	MaximumVectorsScored          *uint64                `protobuf:"varint,5,opt,name=maximum_vectors_scored,json=maximumVectorsScored,proto3,oneof" json:"maximum_vectors_scored,omitempty"`
+	MaximumGraphStartNodes        *uint64                `protobuf:"varint,6,opt,name=maximum_graph_start_nodes,json=maximumGraphStartNodes,proto3,oneof" json:"maximum_graph_start_nodes,omitempty"`
+	MaximumNodesLoaded            *uint64                `protobuf:"varint,7,opt,name=maximum_nodes_loaded,json=maximumNodesLoaded,proto3,oneof" json:"maximum_nodes_loaded,omitempty"`
+	MaximumEdgesLoaded            *uint64                `protobuf:"varint,8,opt,name=maximum_edges_loaded,json=maximumEdgesLoaded,proto3,oneof" json:"maximum_edges_loaded,omitempty"`
+	MaximumAdjacencyCalls         *uint64                `protobuf:"varint,9,opt,name=maximum_adjacency_calls,json=maximumAdjacencyCalls,proto3,oneof" json:"maximum_adjacency_calls,omitempty"`
+	MaximumIntermediateRows       *uint64                `protobuf:"varint,10,opt,name=maximum_intermediate_rows,json=maximumIntermediateRows,proto3,oneof" json:"maximum_intermediate_rows,omitempty"`
+	MaximumOutputRows             *uint64                `protobuf:"varint,11,opt,name=maximum_output_rows,json=maximumOutputRows,proto3,oneof" json:"maximum_output_rows,omitempty"`
+	MaximumRetainedMemoryBytes    *uint64                `protobuf:"varint,12,opt,name=maximum_retained_memory_bytes,json=maximumRetainedMemoryBytes,proto3,oneof" json:"maximum_retained_memory_bytes,omitempty"`
+	MaximumParallelWorkers        *uint32                `protobuf:"varint,13,opt,name=maximum_parallel_workers,json=maximumParallelWorkers,proto3,oneof" json:"maximum_parallel_workers,omitempty"`
+	MaximumTraversalDepth         *uint32                `protobuf:"varint,14,opt,name=maximum_traversal_depth,json=maximumTraversalDepth,proto3,oneof" json:"maximum_traversal_depth,omitempty"`
+	MaximumExecutionTime          *durationpb.Duration   `protobuf:"bytes,15,opt,name=maximum_execution_time,json=maximumExecutionTime,proto3" json:"maximum_execution_time,omitempty"`
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
+}
+
+func (x *RetrievalExecutionLimits) Reset() {
+	*x = RetrievalExecutionLimits{}
+	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalExecutionLimits) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalExecutionLimits) ProtoMessage() {}
+
+func (x *RetrievalExecutionLimits) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalExecutionLimits.ProtoReflect.Descriptor instead.
+func (*RetrievalExecutionLimits) Descriptor() ([]byte, []int) {
+	return file_mycel_common_v1_retrieval_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumRetrievalPaths() uint64 {
+	if x != nil && x.MaximumRetrievalPaths != nil {
+		return *x.MaximumRetrievalPaths
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumTermExpansions() uint64 {
+	if x != nil && x.MaximumTermExpansions != nil {
+		return *x.MaximumTermExpansions
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumPostingsOrIndexEntries() uint64 {
+	if x != nil && x.MaximumPostingsOrIndexEntries != nil {
+		return *x.MaximumPostingsOrIndexEntries
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumCandidatesExamined() uint64 {
+	if x != nil && x.MaximumCandidatesExamined != nil {
+		return *x.MaximumCandidatesExamined
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumVectorsScored() uint64 {
+	if x != nil && x.MaximumVectorsScored != nil {
+		return *x.MaximumVectorsScored
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumGraphStartNodes() uint64 {
+	if x != nil && x.MaximumGraphStartNodes != nil {
+		return *x.MaximumGraphStartNodes
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumNodesLoaded() uint64 {
+	if x != nil && x.MaximumNodesLoaded != nil {
+		return *x.MaximumNodesLoaded
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumEdgesLoaded() uint64 {
+	if x != nil && x.MaximumEdgesLoaded != nil {
+		return *x.MaximumEdgesLoaded
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumAdjacencyCalls() uint64 {
+	if x != nil && x.MaximumAdjacencyCalls != nil {
+		return *x.MaximumAdjacencyCalls
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumIntermediateRows() uint64 {
+	if x != nil && x.MaximumIntermediateRows != nil {
+		return *x.MaximumIntermediateRows
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumOutputRows() uint64 {
+	if x != nil && x.MaximumOutputRows != nil {
+		return *x.MaximumOutputRows
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumRetainedMemoryBytes() uint64 {
+	if x != nil && x.MaximumRetainedMemoryBytes != nil {
+		return *x.MaximumRetainedMemoryBytes
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumParallelWorkers() uint32 {
+	if x != nil && x.MaximumParallelWorkers != nil {
+		return *x.MaximumParallelWorkers
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumTraversalDepth() uint32 {
+	if x != nil && x.MaximumTraversalDepth != nil {
+		return *x.MaximumTraversalDepth
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionLimits) GetMaximumExecutionTime() *durationpb.Duration {
+	if x != nil {
+		return x.MaximumExecutionTime
+	}
+	return nil
+}
+
 // RetrievalPathEvidence reports one path's independent physical coverage.
 // Inapplicable index fields remain absent/default for direct fallback.
 type RetrievalPathEvidence struct {
@@ -632,13 +822,18 @@ type RetrievalPathEvidence struct {
 	OutstandingWork    uint64                  `protobuf:"varint,12,opt,name=outstanding_work,json=outstandingWork,proto3" json:"outstanding_work,omitempty"`
 	Partial            bool                    `protobuf:"varint,13,opt,name=partial,proto3" json:"partial,omitempty"`
 	Truncated          bool                    `protobuf:"varint,14,opt,name=truncated,proto3" json:"truncated,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Lexical coverage evidence contains only bounded work performed for the
+	// authorized read view. It never reports unrestricted corpus counts.
+	QueryLocalLexicalDocuments     uint64 `protobuf:"varint,15,opt,name=query_local_lexical_documents,json=queryLocalLexicalDocuments,proto3" json:"query_local_lexical_documents,omitempty"`
+	LexicalSourceBytesAnalyzed     uint64 `protobuf:"varint,16,opt,name=lexical_source_bytes_analyzed,json=lexicalSourceBytesAnalyzed,proto3" json:"lexical_source_bytes_analyzed,omitempty"`
+	LexicalFallbackDocumentsScored uint64 `protobuf:"varint,17,opt,name=lexical_fallback_documents_scored,json=lexicalFallbackDocumentsScored,proto3" json:"lexical_fallback_documents_scored,omitempty"`
+	unknownFields                  protoimpl.UnknownFields
+	sizeCache                      protoimpl.SizeCache
 }
 
 func (x *RetrievalPathEvidence) Reset() {
 	*x = RetrievalPathEvidence{}
-	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[2]
+	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -650,7 +845,7 @@ func (x *RetrievalPathEvidence) String() string {
 func (*RetrievalPathEvidence) ProtoMessage() {}
 
 func (x *RetrievalPathEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[2]
+	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -663,7 +858,7 @@ func (x *RetrievalPathEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalPathEvidence.ProtoReflect.Descriptor instead.
 func (*RetrievalPathEvidence) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_retrieval_proto_rawDescGZIP(), []int{2}
+	return file_mycel_common_v1_retrieval_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *RetrievalPathEvidence) GetPathId() string {
@@ -764,6 +959,27 @@ func (x *RetrievalPathEvidence) GetTruncated() bool {
 	return false
 }
 
+func (x *RetrievalPathEvidence) GetQueryLocalLexicalDocuments() uint64 {
+	if x != nil {
+		return x.QueryLocalLexicalDocuments
+	}
+	return 0
+}
+
+func (x *RetrievalPathEvidence) GetLexicalSourceBytesAnalyzed() uint64 {
+	if x != nil {
+		return x.LexicalSourceBytesAnalyzed
+	}
+	return 0
+}
+
+func (x *RetrievalPathEvidence) GetLexicalFallbackDocumentsScored() uint64 {
+	if x != nil {
+		return x.LexicalFallbackDocumentsScored
+	}
+	return 0
+}
+
 // RetrievalReadEvidence binds a response to one data snapshot and current
 // security context. authorization_revision is opaque and not client-orderable.
 type RetrievalReadEvidence struct {
@@ -785,7 +1001,7 @@ type RetrievalReadEvidence struct {
 
 func (x *RetrievalReadEvidence) Reset() {
 	*x = RetrievalReadEvidence{}
-	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[3]
+	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -797,7 +1013,7 @@ func (x *RetrievalReadEvidence) String() string {
 func (*RetrievalReadEvidence) ProtoMessage() {}
 
 func (x *RetrievalReadEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[3]
+	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -810,7 +1026,7 @@ func (x *RetrievalReadEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalReadEvidence.ProtoReflect.Descriptor instead.
 func (*RetrievalReadEvidence) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_retrieval_proto_rawDescGZIP(), []int{3}
+	return file_mycel_common_v1_retrieval_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RetrievalReadEvidence) GetRequestedRevision() *DomainRevision {
@@ -900,13 +1116,22 @@ type RetrievalExecutionStatistics struct {
 	PendingRevisionsProcessed    uint64                 `protobuf:"varint,4,opt,name=pending_revisions_processed,json=pendingRevisionsProcessed,proto3" json:"pending_revisions_processed,omitempty"`
 	RetainedMemoryBytes          uint64                 `protobuf:"varint,5,opt,name=retained_memory_bytes,json=retainedMemoryBytes,proto3" json:"retained_memory_bytes,omitempty"`
 	Elapsed                      *durationpb.Duration   `protobuf:"bytes,6,opt,name=elapsed,proto3" json:"elapsed,omitempty"`
+	LexicalDocumentsAnalyzed     uint64                 `protobuf:"varint,7,opt,name=lexical_documents_analyzed,json=lexicalDocumentsAnalyzed,proto3" json:"lexical_documents_analyzed,omitempty"`
+	LexicalSourceBytesRead       uint64                 `protobuf:"varint,8,opt,name=lexical_source_bytes_read,json=lexicalSourceBytesRead,proto3" json:"lexical_source_bytes_read,omitempty"`
+	PostingsDecoded              uint64                 `protobuf:"varint,9,opt,name=postings_decoded,json=postingsDecoded,proto3" json:"postings_decoded,omitempty"`
+	RetrievalPathsExecuted       uint64                 `protobuf:"varint,10,opt,name=retrieval_paths_executed,json=retrievalPathsExecuted,proto3" json:"retrieval_paths_executed,omitempty"`
+	RetrievalPathsDegraded       uint64                 `protobuf:"varint,11,opt,name=retrieval_paths_degraded,json=retrievalPathsDegraded,proto3" json:"retrieval_paths_degraded,omitempty"`
+	GraphEntitiesExamined        uint64                 `protobuf:"varint,12,opt,name=graph_entities_examined,json=graphEntitiesExamined,proto3" json:"graph_entities_examined,omitempty"`
+	GraphEdgesExamined           uint64                 `protobuf:"varint,13,opt,name=graph_edges_examined,json=graphEdgesExamined,proto3" json:"graph_edges_examined,omitempty"`
+	ProjectedCandidates          uint64                 `protobuf:"varint,14,opt,name=projected_candidates,json=projectedCandidates,proto3" json:"projected_candidates,omitempty"`
+	FusedCandidates              uint64                 `protobuf:"varint,15,opt,name=fused_candidates,json=fusedCandidates,proto3" json:"fused_candidates,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
 
 func (x *RetrievalExecutionStatistics) Reset() {
 	*x = RetrievalExecutionStatistics{}
-	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[4]
+	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -918,7 +1143,7 @@ func (x *RetrievalExecutionStatistics) String() string {
 func (*RetrievalExecutionStatistics) ProtoMessage() {}
 
 func (x *RetrievalExecutionStatistics) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[4]
+	mi := &file_mycel_common_v1_retrieval_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -931,7 +1156,7 @@ func (x *RetrievalExecutionStatistics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalExecutionStatistics.ProtoReflect.Descriptor instead.
 func (*RetrievalExecutionStatistics) Descriptor() ([]byte, []int) {
-	return file_mycel_common_v1_retrieval_proto_rawDescGZIP(), []int{4}
+	return file_mycel_common_v1_retrieval_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *RetrievalExecutionStatistics) GetCandidatesExamined() uint64 {
@@ -976,29 +1201,131 @@ func (x *RetrievalExecutionStatistics) GetElapsed() *durationpb.Duration {
 	return nil
 }
 
+func (x *RetrievalExecutionStatistics) GetLexicalDocumentsAnalyzed() uint64 {
+	if x != nil {
+		return x.LexicalDocumentsAnalyzed
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetLexicalSourceBytesRead() uint64 {
+	if x != nil {
+		return x.LexicalSourceBytesRead
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetPostingsDecoded() uint64 {
+	if x != nil {
+		return x.PostingsDecoded
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetRetrievalPathsExecuted() uint64 {
+	if x != nil {
+		return x.RetrievalPathsExecuted
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetRetrievalPathsDegraded() uint64 {
+	if x != nil {
+		return x.RetrievalPathsDegraded
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetGraphEntitiesExamined() uint64 {
+	if x != nil {
+		return x.GraphEntitiesExamined
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetGraphEdgesExamined() uint64 {
+	if x != nil {
+		return x.GraphEdgesExamined
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetProjectedCandidates() uint64 {
+	if x != nil {
+		return x.ProjectedCandidates
+	}
+	return 0
+}
+
+func (x *RetrievalExecutionStatistics) GetFusedCandidates() uint64 {
+	if x != nil {
+		return x.FusedCandidates
+	}
+	return 0
+}
+
 var File_mycel_common_v1_retrieval_proto protoreflect.FileDescriptor
 
 const file_mycel_common_v1_retrieval_proto_rawDesc = "" +
 	"\n" +
-	"\x1fmycel/common/v1/retrieval.proto\x12\x0fmycel.common.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1emycel/common/v1/revision.proto\"\xf5\x04\n" +
+	"\x1fmycel/common/v1/retrieval.proto\x12\x0fmycel.common.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1emycel/common/v1/revision.proto\"\xd6\a\n" +
 	"\x0eCoverageBudget\x12F\n" +
 	"\x1dmaximum_pending_revision_span\x18\x01 \x01(\x04H\x00R\x1amaximumPendingRevisionSpan\x88\x01\x01\x12F\n" +
 	"\x1dmaximum_pending_exact_vectors\x18\x02 \x01(\x04H\x01R\x1amaximumPendingExactVectors\x88\x01\x01\x12L\n" +
 	" maximum_full_fallback_population\x18\x03 \x01(\x04H\x02R\x1dmaximumFullFallbackPopulation\x88\x01\x01\x12P\n" +
 	"\"maximum_authoritative_vector_bytes\x18\x04 \x01(\x04H\x03R\x1fmaximumAuthoritativeVectorBytes\x88\x01\x01\x12D\n" +
 	"\x1cmaximum_working_memory_bytes\x18\x05 \x01(\x04H\x04R\x19maximumWorkingMemoryBytes\x88\x01\x01\x12<\n" +
-	"\fmaximum_wait\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\vmaximumWaitB \n" +
+	"\fmaximum_wait\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\vmaximumWait\x12U\n" +
+	"%maximum_query_local_lexical_documents\x18\a \x01(\x04H\x05R!maximumQueryLocalLexicalDocuments\x88\x01\x01\x12D\n" +
+	"\x1cmaximum_lexical_source_bytes\x18\b \x01(\x04H\x06R\x19maximumLexicalSourceBytes\x88\x01\x01\x12P\n" +
+	"\"maximum_lexical_fallback_documents\x18\t \x01(\x04H\aR\x1fmaximumLexicalFallbackDocuments\x88\x01\x01B \n" +
 	"\x1e_maximum_pending_revision_spanB \n" +
 	"\x1e_maximum_pending_exact_vectorsB#\n" +
 	"!_maximum_full_fallback_populationB%\n" +
 	"#_maximum_authoritative_vector_bytesB\x1f\n" +
-	"\x1d_maximum_working_memory_bytes\"\xe9\x02\n" +
+	"\x1d_maximum_working_memory_bytesB(\n" +
+	"&_maximum_query_local_lexical_documentsB\x1f\n" +
+	"\x1d_maximum_lexical_source_bytesB%\n" +
+	"#_maximum_lexical_fallback_documents\"\xe9\x02\n" +
 	"\x0fRetrievalPolicy\x12>\n" +
 	"\tfreshness\x18\x01 \x01(\x0e2 .mycel.common.v1.FreshnessPolicyR\tfreshness\x12@\n" +
 	"\bcoverage\x18\x02 \x01(\x0e2$.mycel.common.v1.IndexCoveragePolicyR\bcoverage\x12;\n" +
 	"\baccuracy\x18\x03 \x01(\x0e2\x1f.mycel.common.v1.AccuracyPolicyR\baccuracy\x12M\n" +
 	"\x0fpartial_results\x18\x04 \x01(\x0e2$.mycel.common.v1.PartialResultPolicyR\x0epartialResults\x12H\n" +
-	"\x0fcoverage_budget\x18\x05 \x01(\v2\x1f.mycel.common.v1.CoverageBudgetR\x0ecoverageBudget\"\xee\x05\n" +
+	"\x0fcoverage_budget\x18\x05 \x01(\v2\x1f.mycel.common.v1.CoverageBudgetR\x0ecoverageBudget\"\xef\n" +
+	"\n" +
+	"\x18RetrievalExecutionLimits\x12;\n" +
+	"\x17maximum_retrieval_paths\x18\x01 \x01(\x04H\x00R\x15maximumRetrievalPaths\x88\x01\x01\x12;\n" +
+	"\x17maximum_term_expansions\x18\x02 \x01(\x04H\x01R\x15maximumTermExpansions\x88\x01\x01\x12M\n" +
+	"!maximum_postings_or_index_entries\x18\x03 \x01(\x04H\x02R\x1dmaximumPostingsOrIndexEntries\x88\x01\x01\x12C\n" +
+	"\x1bmaximum_candidates_examined\x18\x04 \x01(\x04H\x03R\x19maximumCandidatesExamined\x88\x01\x01\x129\n" +
+	"\x16maximum_vectors_scored\x18\x05 \x01(\x04H\x04R\x14maximumVectorsScored\x88\x01\x01\x12>\n" +
+	"\x19maximum_graph_start_nodes\x18\x06 \x01(\x04H\x05R\x16maximumGraphStartNodes\x88\x01\x01\x125\n" +
+	"\x14maximum_nodes_loaded\x18\a \x01(\x04H\x06R\x12maximumNodesLoaded\x88\x01\x01\x125\n" +
+	"\x14maximum_edges_loaded\x18\b \x01(\x04H\aR\x12maximumEdgesLoaded\x88\x01\x01\x12;\n" +
+	"\x17maximum_adjacency_calls\x18\t \x01(\x04H\bR\x15maximumAdjacencyCalls\x88\x01\x01\x12?\n" +
+	"\x19maximum_intermediate_rows\x18\n" +
+	" \x01(\x04H\tR\x17maximumIntermediateRows\x88\x01\x01\x123\n" +
+	"\x13maximum_output_rows\x18\v \x01(\x04H\n" +
+	"R\x11maximumOutputRows\x88\x01\x01\x12F\n" +
+	"\x1dmaximum_retained_memory_bytes\x18\f \x01(\x04H\vR\x1amaximumRetainedMemoryBytes\x88\x01\x01\x12=\n" +
+	"\x18maximum_parallel_workers\x18\r \x01(\rH\fR\x16maximumParallelWorkers\x88\x01\x01\x12;\n" +
+	"\x17maximum_traversal_depth\x18\x0e \x01(\rH\rR\x15maximumTraversalDepth\x88\x01\x01\x12O\n" +
+	"\x16maximum_execution_time\x18\x0f \x01(\v2\x19.google.protobuf.DurationR\x14maximumExecutionTimeB\x1a\n" +
+	"\x18_maximum_retrieval_pathsB\x1a\n" +
+	"\x18_maximum_term_expansionsB$\n" +
+	"\"_maximum_postings_or_index_entriesB\x1e\n" +
+	"\x1c_maximum_candidates_examinedB\x19\n" +
+	"\x17_maximum_vectors_scoredB\x1c\n" +
+	"\x1a_maximum_graph_start_nodesB\x17\n" +
+	"\x15_maximum_nodes_loadedB\x17\n" +
+	"\x15_maximum_edges_loadedB\x1a\n" +
+	"\x18_maximum_adjacency_callsB\x1c\n" +
+	"\x1a_maximum_intermediate_rowsB\x16\n" +
+	"\x14_maximum_output_rowsB \n" +
+	"\x1e_maximum_retained_memory_bytesB\x1b\n" +
+	"\x19_maximum_parallel_workersB\x1a\n" +
+	"\x18_maximum_traversal_depth\"\xbf\a\n" +
 	"\x15RetrievalPathEvidence\x12\x17\n" +
 	"\apath_id\x18\x01 \x01(\tR\x06pathId\x12<\n" +
 	"\x04kind\x18\x02 \x01(\x0e2(.mycel.common.v1.RetrievalAccessPathKindR\x04kind\x12\x19\n" +
@@ -1014,7 +1341,10 @@ const file_mycel_common_v1_retrieval_proto_rawDesc = "" +
 	"\x14missing_derived_data\x18\v \x01(\x04R\x12missingDerivedData\x12)\n" +
 	"\x10outstanding_work\x18\f \x01(\x04R\x0foutstandingWork\x12\x18\n" +
 	"\apartial\x18\r \x01(\bR\apartial\x12\x1c\n" +
-	"\ttruncated\x18\x0e \x01(\bR\ttruncated\"\xca\x05\n" +
+	"\ttruncated\x18\x0e \x01(\bR\ttruncated\x12A\n" +
+	"\x1dquery_local_lexical_documents\x18\x0f \x01(\x04R\x1aqueryLocalLexicalDocuments\x12A\n" +
+	"\x1dlexical_source_bytes_analyzed\x18\x10 \x01(\x04R\x1alexicalSourceBytesAnalyzed\x12I\n" +
+	"!lexical_fallback_documents_scored\x18\x11 \x01(\x04R\x1elexicalFallbackDocumentsScored\"\xca\x05\n" +
 	"\x15RetrievalReadEvidence\x12N\n" +
 	"\x12requested_revision\x18\x01 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x11requestedRevision\x12H\n" +
 	"\x0fserved_revision\x18\x02 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\x0eservedRevision\x12J\n" +
@@ -1027,14 +1357,24 @@ const file_mycel_common_v1_retrieval_proto_rawDesc = "" +
 	"\faccess_paths\x18\t \x03(\v2&.mycel.common.v1.RetrievalPathEvidenceR\vaccessPaths\x12\x18\n" +
 	"\apartial\x18\n" +
 	" \x01(\bR\apartial\x12\x1c\n" +
-	"\ttruncated\x18\v \x01(\bR\ttruncated\"\xe6\x02\n" +
+	"\ttruncated\x18\v \x01(\bR\ttruncated\"\xc6\x06\n" +
 	"\x1cRetrievalExecutionStatistics\x12/\n" +
 	"\x13candidates_examined\x18\x01 \x01(\x04R\x12candidatesExamined\x12%\n" +
 	"\x0evectors_scored\x18\x02 \x01(\x04R\rvectorsScored\x12E\n" +
 	"\x1fauthoritative_vector_bytes_read\x18\x03 \x01(\x04R\x1cauthoritativeVectorBytesRead\x12>\n" +
 	"\x1bpending_revisions_processed\x18\x04 \x01(\x04R\x19pendingRevisionsProcessed\x122\n" +
 	"\x15retained_memory_bytes\x18\x05 \x01(\x04R\x13retainedMemoryBytes\x123\n" +
-	"\aelapsed\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\aelapsed*x\n" +
+	"\aelapsed\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\aelapsed\x12<\n" +
+	"\x1alexical_documents_analyzed\x18\a \x01(\x04R\x18lexicalDocumentsAnalyzed\x129\n" +
+	"\x19lexical_source_bytes_read\x18\b \x01(\x04R\x16lexicalSourceBytesRead\x12)\n" +
+	"\x10postings_decoded\x18\t \x01(\x04R\x0fpostingsDecoded\x128\n" +
+	"\x18retrieval_paths_executed\x18\n" +
+	" \x01(\x04R\x16retrievalPathsExecuted\x128\n" +
+	"\x18retrieval_paths_degraded\x18\v \x01(\x04R\x16retrievalPathsDegraded\x126\n" +
+	"\x17graph_entities_examined\x18\f \x01(\x04R\x15graphEntitiesExamined\x120\n" +
+	"\x14graph_edges_examined\x18\r \x01(\x04R\x12graphEdgesExamined\x121\n" +
+	"\x14projected_candidates\x18\x0e \x01(\x04R\x13projectedCandidates\x12)\n" +
+	"\x10fused_candidates\x18\x0f \x01(\x04R\x0ffusedCandidates*x\n" +
 	"\x0fFreshnessPolicy\x12 \n" +
 	"\x1cFRESHNESS_POLICY_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dFRESHNESS_POLICY_CURRENT_ONLY\x10\x01\x12 \n" +
@@ -1067,12 +1407,13 @@ const file_mycel_common_v1_retrieval_proto_rawDesc = "" +
 	"\x17RETRIEVAL_FALLBACK_NONE\x10\x01\x12)\n" +
 	"%RETRIEVAL_FALLBACK_PENDING_EXACT_SCAN\x10\x02\x12&\n" +
 	"\"RETRIEVAL_FALLBACK_FULL_EXACT_SCAN\x10\x03\x12,\n" +
-	"(RETRIEVAL_FALLBACK_AUTHORIZED_EXACT_SCAN\x10\x04*\xba\x01\n" +
+	"(RETRIEVAL_FALLBACK_AUTHORIZED_EXACT_SCAN\x10\x04*\xe1\x01\n" +
 	"\x17RetrievalAccessPathKind\x12*\n" +
 	"&RETRIEVAL_ACCESS_PATH_KIND_UNSPECIFIED\x10\x00\x12%\n" +
 	"!RETRIEVAL_ACCESS_PATH_KIND_VECTOR\x10\x01\x12&\n" +
 	"\"RETRIEVAL_ACCESS_PATH_KIND_LEXICAL\x10\x02\x12$\n" +
-	" RETRIEVAL_ACCESS_PATH_KIND_GRAPH\x10\x03B\xc4\x01\n" +
+	" RETRIEVAL_ACCESS_PATH_KIND_GRAPH\x10\x03\x12%\n" +
+	"!RETRIEVAL_ACCESS_PATH_KIND_FUSION\x10\x04B\xc4\x01\n" +
 	"\x13com.mycel.common.v1B\x0eRetrievalProtoP\x01Z?github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1;commonv1\xa2\x02\x03MCX\xaa\x02\x0fMycel.Common.V1\xca\x02\x0fMycel\\Common\\V1\xe2\x02\x1bMycel\\Common\\V1\\GPBMetadata\xea\x02\x11Mycel::Common::V1b\x06proto3"
 
 var (
@@ -1088,7 +1429,7 @@ func file_mycel_common_v1_retrieval_proto_rawDescGZIP() []byte {
 }
 
 var file_mycel_common_v1_retrieval_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_mycel_common_v1_retrieval_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_mycel_common_v1_retrieval_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_mycel_common_v1_retrieval_proto_goTypes = []any{
 	(FreshnessPolicy)(0),                 // 0: mycel.common.v1.FreshnessPolicy
 	(IndexCoveragePolicy)(0),             // 1: mycel.common.v1.IndexCoveragePolicy
@@ -1100,37 +1441,39 @@ var file_mycel_common_v1_retrieval_proto_goTypes = []any{
 	(RetrievalAccessPathKind)(0),         // 7: mycel.common.v1.RetrievalAccessPathKind
 	(*CoverageBudget)(nil),               // 8: mycel.common.v1.CoverageBudget
 	(*RetrievalPolicy)(nil),              // 9: mycel.common.v1.RetrievalPolicy
-	(*RetrievalPathEvidence)(nil),        // 10: mycel.common.v1.RetrievalPathEvidence
-	(*RetrievalReadEvidence)(nil),        // 11: mycel.common.v1.RetrievalReadEvidence
-	(*RetrievalExecutionStatistics)(nil), // 12: mycel.common.v1.RetrievalExecutionStatistics
-	(*durationpb.Duration)(nil),          // 13: google.protobuf.Duration
-	(*DomainRevision)(nil),               // 14: mycel.common.v1.DomainRevision
+	(*RetrievalExecutionLimits)(nil),     // 10: mycel.common.v1.RetrievalExecutionLimits
+	(*RetrievalPathEvidence)(nil),        // 11: mycel.common.v1.RetrievalPathEvidence
+	(*RetrievalReadEvidence)(nil),        // 12: mycel.common.v1.RetrievalReadEvidence
+	(*RetrievalExecutionStatistics)(nil), // 13: mycel.common.v1.RetrievalExecutionStatistics
+	(*durationpb.Duration)(nil),          // 14: google.protobuf.Duration
+	(*DomainRevision)(nil),               // 15: mycel.common.v1.DomainRevision
 }
 var file_mycel_common_v1_retrieval_proto_depIdxs = []int32{
-	13, // 0: mycel.common.v1.CoverageBudget.maximum_wait:type_name -> google.protobuf.Duration
+	14, // 0: mycel.common.v1.CoverageBudget.maximum_wait:type_name -> google.protobuf.Duration
 	0,  // 1: mycel.common.v1.RetrievalPolicy.freshness:type_name -> mycel.common.v1.FreshnessPolicy
 	1,  // 2: mycel.common.v1.RetrievalPolicy.coverage:type_name -> mycel.common.v1.IndexCoveragePolicy
 	2,  // 3: mycel.common.v1.RetrievalPolicy.accuracy:type_name -> mycel.common.v1.AccuracyPolicy
 	3,  // 4: mycel.common.v1.RetrievalPolicy.partial_results:type_name -> mycel.common.v1.PartialResultPolicy
 	8,  // 5: mycel.common.v1.RetrievalPolicy.coverage_budget:type_name -> mycel.common.v1.CoverageBudget
-	7,  // 6: mycel.common.v1.RetrievalPathEvidence.kind:type_name -> mycel.common.v1.RetrievalAccessPathKind
-	14, // 7: mycel.common.v1.RetrievalPathEvidence.base_revision:type_name -> mycel.common.v1.DomainRevision
-	14, // 8: mycel.common.v1.RetrievalPathEvidence.searchable_revision:type_name -> mycel.common.v1.DomainRevision
-	14, // 9: mycel.common.v1.RetrievalPathEvidence.durable_revision:type_name -> mycel.common.v1.DomainRevision
-	14, // 10: mycel.common.v1.RetrievalPathEvidence.statistics_revision:type_name -> mycel.common.v1.DomainRevision
-	6,  // 11: mycel.common.v1.RetrievalPathEvidence.fallback:type_name -> mycel.common.v1.RetrievalFallback
-	14, // 12: mycel.common.v1.RetrievalReadEvidence.requested_revision:type_name -> mycel.common.v1.DomainRevision
-	14, // 13: mycel.common.v1.RetrievalReadEvidence.served_revision:type_name -> mycel.common.v1.DomainRevision
-	14, // 14: mycel.common.v1.RetrievalReadEvidence.visible_revision:type_name -> mycel.common.v1.DomainRevision
-	9,  // 15: mycel.common.v1.RetrievalReadEvidence.requested_policy:type_name -> mycel.common.v1.RetrievalPolicy
-	9,  // 16: mycel.common.v1.RetrievalReadEvidence.achieved_policy:type_name -> mycel.common.v1.RetrievalPolicy
-	10, // 17: mycel.common.v1.RetrievalReadEvidence.access_paths:type_name -> mycel.common.v1.RetrievalPathEvidence
-	13, // 18: mycel.common.v1.RetrievalExecutionStatistics.elapsed:type_name -> google.protobuf.Duration
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	14, // 6: mycel.common.v1.RetrievalExecutionLimits.maximum_execution_time:type_name -> google.protobuf.Duration
+	7,  // 7: mycel.common.v1.RetrievalPathEvidence.kind:type_name -> mycel.common.v1.RetrievalAccessPathKind
+	15, // 8: mycel.common.v1.RetrievalPathEvidence.base_revision:type_name -> mycel.common.v1.DomainRevision
+	15, // 9: mycel.common.v1.RetrievalPathEvidence.searchable_revision:type_name -> mycel.common.v1.DomainRevision
+	15, // 10: mycel.common.v1.RetrievalPathEvidence.durable_revision:type_name -> mycel.common.v1.DomainRevision
+	15, // 11: mycel.common.v1.RetrievalPathEvidence.statistics_revision:type_name -> mycel.common.v1.DomainRevision
+	6,  // 12: mycel.common.v1.RetrievalPathEvidence.fallback:type_name -> mycel.common.v1.RetrievalFallback
+	15, // 13: mycel.common.v1.RetrievalReadEvidence.requested_revision:type_name -> mycel.common.v1.DomainRevision
+	15, // 14: mycel.common.v1.RetrievalReadEvidence.served_revision:type_name -> mycel.common.v1.DomainRevision
+	15, // 15: mycel.common.v1.RetrievalReadEvidence.visible_revision:type_name -> mycel.common.v1.DomainRevision
+	9,  // 16: mycel.common.v1.RetrievalReadEvidence.requested_policy:type_name -> mycel.common.v1.RetrievalPolicy
+	9,  // 17: mycel.common.v1.RetrievalReadEvidence.achieved_policy:type_name -> mycel.common.v1.RetrievalPolicy
+	11, // 18: mycel.common.v1.RetrievalReadEvidence.access_paths:type_name -> mycel.common.v1.RetrievalPathEvidence
+	14, // 19: mycel.common.v1.RetrievalExecutionStatistics.elapsed:type_name -> google.protobuf.Duration
+	20, // [20:20] is the sub-list for method output_type
+	20, // [20:20] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_mycel_common_v1_retrieval_proto_init() }
@@ -1140,13 +1483,14 @@ func file_mycel_common_v1_retrieval_proto_init() {
 	}
 	file_mycel_common_v1_revision_proto_init()
 	file_mycel_common_v1_retrieval_proto_msgTypes[0].OneofWrappers = []any{}
+	file_mycel_common_v1_retrieval_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_common_v1_retrieval_proto_rawDesc), len(file_mycel_common_v1_retrieval_proto_rawDesc)),
 			NumEnums:      8,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

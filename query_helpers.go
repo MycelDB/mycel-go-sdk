@@ -8,10 +8,14 @@ import (
 )
 
 func (c *Client) ExplainQuery(ctx context.Context, txID string, query *clientv1.GraphQuery) (*clientv1.QueryDiagnostics, error) {
+	return c.ExplainQueryWithLimits(ctx, txID, query, nil)
+}
+
+func (c *Client) ExplainQueryWithLimits(ctx context.Context, txID string, query *clientv1.GraphQuery, limits *clientv1.QueryResourceLimits) (*clientv1.QueryDiagnostics, error) {
 	return DoReadValue(ctx, c, "explain query", func() (*clientv1.QueryDiagnostics, error) {
 		callCtx, cancel := c.AuthCallContext(ctx)
 		defer cancel()
-		res, err := c.Query.ExplainQuery(callCtx, &clientv1.ExplainQueryRequest{TransactionId: txID, Query: query})
+		res, err := c.Query.ExplainQuery(callCtx, &clientv1.ExplainQueryRequest{TransactionId: txID, Query: query, ResourceLimits: limits})
 		if err != nil {
 			return nil, err
 		}
@@ -19,11 +23,15 @@ func (c *Client) ExplainQuery(ctx context.Context, txID string, query *clientv1.
 	})
 }
 
-func (c *Client) ExplainGQL(ctx context.Context, txID string, query string, params map[string]*structpb.Value) (*clientv1.QueryDiagnostics, error) {
+func (c *Client) ExplainGQL(ctx context.Context, txID string, query string, params QueryParameters) (*clientv1.QueryDiagnostics, error) {
+	return c.ExplainGQLWithLimits(ctx, txID, query, params, nil)
+}
+
+func (c *Client) ExplainGQLWithLimits(ctx context.Context, txID string, query string, params QueryParameters, limits *clientv1.QueryResourceLimits) (*clientv1.QueryDiagnostics, error) {
 	return DoReadValue(ctx, c, "explain gql", func() (*clientv1.QueryDiagnostics, error) {
 		callCtx, cancel := c.AuthCallContext(ctx)
 		defer cancel()
-		res, err := c.Query.ExplainGQL(callCtx, &clientv1.ExplainGQLRequest{TransactionId: txID, Query: query, Params: params})
+		res, err := c.Query.ExplainGQL(callCtx, &clientv1.ExplainGQLRequest{TransactionId: txID, Query: query, Params: params, ResourceLimits: limits})
 		if err != nil {
 			return nil, err
 		}
@@ -65,17 +73,6 @@ func TextPredicateQuery(alias string, label string, property string, text string
 	return &clientv1.GraphQuery{
 		Match:   &clientv1.GraphPattern{Start: &clientv1.NodePattern{Alias: alias, Labels: []string{label}}},
 		Where:   &clientv1.Expr{Expr: &clientv1.Expr_Text{Text: &clientv1.TextSearchExpr{Alias: alias, Field: property, Query: text}}},
-		Returns: []*clientv1.ReturnProjection{{Alias: alias, OutputName: outputName, Kind: clientv1.ReturnProjectionKind_RETURN_PROJECTION_KIND_NODE}},
-	}
-}
-
-func SemanticPredicateQuery(alias string, label string, text string, topK int32, outputName string) *clientv1.GraphQuery {
-	if outputName == "" {
-		outputName = alias
-	}
-	return &clientv1.GraphQuery{
-		Match:   &clientv1.GraphPattern{Start: &clientv1.NodePattern{Alias: alias, Labels: []string{label}}},
-		Where:   &clientv1.Expr{Expr: &clientv1.Expr_Semantic{Semantic: &clientv1.SemanticSearchExpr{Alias: alias, Query: text, Limit: topK}}},
 		Returns: []*clientv1.ReturnProjection{{Alias: alias, OutputName: outputName, Kind: clientv1.ReturnProjectionKind_RETURN_PROJECTION_KIND_NODE}},
 	}
 }

@@ -25,11 +25,6 @@ func TestQueryHelpersBuildCommonShapes(t *testing.T) {
 		t.Fatalf("text query = %+v", text)
 	}
 
-	semantic := SemanticPredicateQuery("d", "Document", "memory", 5, "doc")
-	if semantic.GetWhere().GetSemantic().GetLimit() != 5 || semantic.GetWhere().GetSemantic().GetQuery() != "memory" {
-		t.Fatalf("semantic query = %+v", semantic)
-	}
-
 	path := PathQuery("p", "a", "Note", "REFERENCES", "b", 1, 3)
 	if path.GetPathAlias() != "p" || path.GetReturns()[0].GetKind() != clientv1.ReturnProjectionKind_RETURN_PROJECTION_KIND_PATH || path.GetMatch().GetSteps()[0].GetDepth().GetMaxDepth() != 3 {
 		t.Fatalf("path query = %+v", path)

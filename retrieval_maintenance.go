@@ -188,10 +188,7 @@ func (c *AdminClient) WatchRetrievalMaintenanceUntilTerminal(ctx context.Context
 	seen := map[string]struct{}{}
 	reconnects := 0
 	for {
-		request := &adminv1.WatchRetrievalMaintenanceOperationRequest{Scope: cloneScope(scope), OperationId: operationID}
-		if current != nil {
-			request.Cursor = proto.Clone(current).(*commonv1.OperationWatchCursor)
-		}
+		request := retrievalMaintenanceWatchRequest(scope, operationID, current)
 		stream, err := c.RetrievalMaintenance.WatchRetrievalMaintenanceOperation(ctx, request)
 		if err != nil {
 			if reconnects < options.MaximumReconnects && retryableWatchError(err) {
@@ -245,6 +242,14 @@ func (c *AdminClient) CancelRetrievalMaintenance(ctx context.Context, scope *com
 		return nil, fmt.Errorf("cancel retrieval maintenance response is missing operation")
 	}
 	return response.GetOperation(), nil
+}
+
+func retrievalMaintenanceWatchRequest(scope *commonv1.ResourceScope, operationID string, cursor *commonv1.OperationWatchCursor) *adminv1.WatchRetrievalMaintenanceOperationRequest {
+	request := &adminv1.WatchRetrievalMaintenanceOperationRequest{Scope: cloneScope(scope), OperationId: operationID}
+	if cursor != nil {
+		request.Cursor = proto.Clone(cursor).(*commonv1.OperationWatchCursor)
+	}
+	return request
 }
 
 func requireMaintenanceOperation(operation *commonv1.LongRunningOperation, action string) (*commonv1.LongRunningOperation, error) {

@@ -26,17 +26,20 @@ func (f *retrievalPagerFake) ExecuteRetrieval(_ context.Context, request *client
 
 func TestRetrievalPolicyAndCoverageBudgetRemainIndependent(t *testing.T) {
 	pending := uint64(12)
+	lexicalDocuments := uint64(500)
+	lexicalBytes := uint64(1 << 20)
+	lexicalFallback := uint64(1_000)
 	wait := 250 * time.Millisecond
 	policy, err := (RetrievalPolicyOptions{
 		Freshness:     commonv1.FreshnessPolicy_FRESHNESS_POLICY_ALLOW_STALE,
 		Coverage:      commonv1.IndexCoveragePolicy_INDEX_COVERAGE_POLICY_WAIT_FOR_INDEX,
 		PartialResult: commonv1.PartialResultPolicy_PARTIAL_RESULT_POLICY_DISALLOW,
-		Budget:        &CoverageBudgetOptions{MaximumPendingRevisionSpan: &pending, MaximumWait: &wait},
+		Budget:        &CoverageBudgetOptions{MaximumPendingRevisionSpan: &pending, MaximumQueryLocalLexicalDocuments: &lexicalDocuments, MaximumLexicalSourceBytes: &lexicalBytes, MaximumLexicalFallbackDocuments: &lexicalFallback, MaximumWait: &wait},
 	}).Proto()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if policy.GetAccuracy() != commonv1.AccuracyPolicy_ACCURACY_POLICY_EXACT || policy.GetCoverage() != commonv1.IndexCoveragePolicy_INDEX_COVERAGE_POLICY_WAIT_FOR_INDEX || policy.GetFreshness() != commonv1.FreshnessPolicy_FRESHNESS_POLICY_ALLOW_STALE || policy.GetCoverageBudget().GetMaximumPendingRevisionSpan() != 12 {
+	if policy.GetAccuracy() != commonv1.AccuracyPolicy_ACCURACY_POLICY_EXACT || policy.GetCoverage() != commonv1.IndexCoveragePolicy_INDEX_COVERAGE_POLICY_WAIT_FOR_INDEX || policy.GetFreshness() != commonv1.FreshnessPolicy_FRESHNESS_POLICY_ALLOW_STALE || policy.GetCoverageBudget().GetMaximumPendingRevisionSpan() != 12 || policy.GetCoverageBudget().GetMaximumQueryLocalLexicalDocuments() != 500 || policy.GetCoverageBudget().GetMaximumLexicalSourceBytes() != 1<<20 || policy.GetCoverageBudget().GetMaximumLexicalFallbackDocuments() != 1_000 {
 		t.Fatalf("policy=%+v", policy)
 	}
 	for _, accuracy := range []commonv1.AccuracyPolicy{
@@ -60,6 +63,10 @@ func TestRetrievalPolicyAndCoverageBudgetRemainIndependent(t *testing.T) {
 	over := MaximumRetrievalWorkingMemoryBytes + 1
 	if _, err := (CoverageBudgetOptions{MaximumWorkingMemoryBytes: &over}).Proto(); err == nil {
 		t.Fatal("coverage budget above the hard ceiling was accepted")
+	}
+	overLexical := MaximumRetrievalLexicalSourceBytes + 1
+	if _, err := (CoverageBudgetOptions{MaximumLexicalSourceBytes: &overLexical}).Proto(); err == nil {
+		t.Fatal("lexical coverage budget above the hard ceiling was accepted")
 	}
 	tooLong := MaximumRetrievalWait + time.Nanosecond
 	if _, err := (CoverageBudgetOptions{MaximumWait: &tooLong}).Proto(); err == nil {

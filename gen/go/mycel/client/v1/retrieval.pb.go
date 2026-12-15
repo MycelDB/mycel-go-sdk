@@ -12,6 +12,7 @@ import (
 	v1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	structpb "google.golang.org/protobuf/types/known/structpb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -25,43 +26,336 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ComposedRetrievalPathFailurePolicy int32
+
+const (
+	ComposedRetrievalPathFailurePolicy_COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_UNSPECIFIED       ComposedRetrievalPathFailurePolicy = 0
+	ComposedRetrievalPathFailurePolicy_COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_REQUIRED          ComposedRetrievalPathFailurePolicy = 1
+	ComposedRetrievalPathFailurePolicy_COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_ALLOW_DEGRADATION ComposedRetrievalPathFailurePolicy = 2
+)
+
+// Enum value maps for ComposedRetrievalPathFailurePolicy.
+var (
+	ComposedRetrievalPathFailurePolicy_name = map[int32]string{
+		0: "COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_UNSPECIFIED",
+		1: "COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_REQUIRED",
+		2: "COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_ALLOW_DEGRADATION",
+	}
+	ComposedRetrievalPathFailurePolicy_value = map[string]int32{
+		"COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_UNSPECIFIED":       0,
+		"COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_REQUIRED":          1,
+		"COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_ALLOW_DEGRADATION": 2,
+	}
+)
+
+func (x ComposedRetrievalPathFailurePolicy) Enum() *ComposedRetrievalPathFailurePolicy {
+	p := new(ComposedRetrievalPathFailurePolicy)
+	*p = x
+	return p
+}
+
+func (x ComposedRetrievalPathFailurePolicy) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ComposedRetrievalPathFailurePolicy) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_client_v1_retrieval_proto_enumTypes[0].Descriptor()
+}
+
+func (ComposedRetrievalPathFailurePolicy) Type() protoreflect.EnumType {
+	return &file_mycel_client_v1_retrieval_proto_enumTypes[0]
+}
+
+func (x ComposedRetrievalPathFailurePolicy) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ComposedRetrievalPathFailurePolicy.Descriptor instead.
+func (ComposedRetrievalPathFailurePolicy) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{0}
+}
+
+type ComposedRetrievalGraphRole int32
+
+const (
+	ComposedRetrievalGraphRole_COMPOSED_RETRIEVAL_GRAPH_ROLE_UNSPECIFIED ComposedRetrievalGraphRole = 0
+	ComposedRetrievalGraphRole_COMPOSED_RETRIEVAL_GRAPH_ROLE_CONSTRAINT  ComposedRetrievalGraphRole = 1
+	ComposedRetrievalGraphRole_COMPOSED_RETRIEVAL_GRAPH_ROLE_DISCOVERY   ComposedRetrievalGraphRole = 2
+	ComposedRetrievalGraphRole_COMPOSED_RETRIEVAL_GRAPH_ROLE_EXPANSION   ComposedRetrievalGraphRole = 3
+	ComposedRetrievalGraphRole_COMPOSED_RETRIEVAL_GRAPH_ROLE_REFINEMENT  ComposedRetrievalGraphRole = 4
+)
+
+// Enum value maps for ComposedRetrievalGraphRole.
+var (
+	ComposedRetrievalGraphRole_name = map[int32]string{
+		0: "COMPOSED_RETRIEVAL_GRAPH_ROLE_UNSPECIFIED",
+		1: "COMPOSED_RETRIEVAL_GRAPH_ROLE_CONSTRAINT",
+		2: "COMPOSED_RETRIEVAL_GRAPH_ROLE_DISCOVERY",
+		3: "COMPOSED_RETRIEVAL_GRAPH_ROLE_EXPANSION",
+		4: "COMPOSED_RETRIEVAL_GRAPH_ROLE_REFINEMENT",
+	}
+	ComposedRetrievalGraphRole_value = map[string]int32{
+		"COMPOSED_RETRIEVAL_GRAPH_ROLE_UNSPECIFIED": 0,
+		"COMPOSED_RETRIEVAL_GRAPH_ROLE_CONSTRAINT":  1,
+		"COMPOSED_RETRIEVAL_GRAPH_ROLE_DISCOVERY":   2,
+		"COMPOSED_RETRIEVAL_GRAPH_ROLE_EXPANSION":   3,
+		"COMPOSED_RETRIEVAL_GRAPH_ROLE_REFINEMENT":  4,
+	}
+)
+
+func (x ComposedRetrievalGraphRole) Enum() *ComposedRetrievalGraphRole {
+	p := new(ComposedRetrievalGraphRole)
+	*p = x
+	return p
+}
+
+func (x ComposedRetrievalGraphRole) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ComposedRetrievalGraphRole) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_client_v1_retrieval_proto_enumTypes[1].Descriptor()
+}
+
+func (ComposedRetrievalGraphRole) Type() protoreflect.EnumType {
+	return &file_mycel_client_v1_retrieval_proto_enumTypes[1]
+}
+
+func (x ComposedRetrievalGraphRole) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ComposedRetrievalGraphRole.Descriptor instead.
+func (ComposedRetrievalGraphRole) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{1}
+}
+
+type ComposedRetrievalGraphDirection int32
+
+const (
+	ComposedRetrievalGraphDirection_COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNSPECIFIED ComposedRetrievalGraphDirection = 0
+	ComposedRetrievalGraphDirection_COMPOSED_RETRIEVAL_GRAPH_DIRECTION_OUTGOING    ComposedRetrievalGraphDirection = 1
+	ComposedRetrievalGraphDirection_COMPOSED_RETRIEVAL_GRAPH_DIRECTION_INCOMING    ComposedRetrievalGraphDirection = 2
+	ComposedRetrievalGraphDirection_COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNDIRECTED  ComposedRetrievalGraphDirection = 3
+)
+
+// Enum value maps for ComposedRetrievalGraphDirection.
+var (
+	ComposedRetrievalGraphDirection_name = map[int32]string{
+		0: "COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNSPECIFIED",
+		1: "COMPOSED_RETRIEVAL_GRAPH_DIRECTION_OUTGOING",
+		2: "COMPOSED_RETRIEVAL_GRAPH_DIRECTION_INCOMING",
+		3: "COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNDIRECTED",
+	}
+	ComposedRetrievalGraphDirection_value = map[string]int32{
+		"COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNSPECIFIED": 0,
+		"COMPOSED_RETRIEVAL_GRAPH_DIRECTION_OUTGOING":    1,
+		"COMPOSED_RETRIEVAL_GRAPH_DIRECTION_INCOMING":    2,
+		"COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNDIRECTED":  3,
+	}
+)
+
+func (x ComposedRetrievalGraphDirection) Enum() *ComposedRetrievalGraphDirection {
+	p := new(ComposedRetrievalGraphDirection)
+	*p = x
+	return p
+}
+
+func (x ComposedRetrievalGraphDirection) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ComposedRetrievalGraphDirection) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_client_v1_retrieval_proto_enumTypes[2].Descriptor()
+}
+
+func (ComposedRetrievalGraphDirection) Type() protoreflect.EnumType {
+	return &file_mycel_client_v1_retrieval_proto_enumTypes[2]
+}
+
+func (x ComposedRetrievalGraphDirection) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ComposedRetrievalGraphDirection.Descriptor instead.
+func (ComposedRetrievalGraphDirection) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{2}
+}
+
+type ComposedRetrievalProjectionTarget int32
+
+const (
+	ComposedRetrievalProjectionTarget_COMPOSED_RETRIEVAL_PROJECTION_TARGET_UNSPECIFIED      ComposedRetrievalProjectionTarget = 0
+	ComposedRetrievalProjectionTarget_COMPOSED_RETRIEVAL_PROJECTION_TARGET_MATCHED_ENTITY   ComposedRetrievalProjectionTarget = 1
+	ComposedRetrievalProjectionTarget_COMPOSED_RETRIEVAL_PROJECTION_TARGET_TRAVERSAL_TARGET ComposedRetrievalProjectionTarget = 2
+)
+
+// Enum value maps for ComposedRetrievalProjectionTarget.
+var (
+	ComposedRetrievalProjectionTarget_name = map[int32]string{
+		0: "COMPOSED_RETRIEVAL_PROJECTION_TARGET_UNSPECIFIED",
+		1: "COMPOSED_RETRIEVAL_PROJECTION_TARGET_MATCHED_ENTITY",
+		2: "COMPOSED_RETRIEVAL_PROJECTION_TARGET_TRAVERSAL_TARGET",
+	}
+	ComposedRetrievalProjectionTarget_value = map[string]int32{
+		"COMPOSED_RETRIEVAL_PROJECTION_TARGET_UNSPECIFIED":      0,
+		"COMPOSED_RETRIEVAL_PROJECTION_TARGET_MATCHED_ENTITY":   1,
+		"COMPOSED_RETRIEVAL_PROJECTION_TARGET_TRAVERSAL_TARGET": 2,
+	}
+)
+
+func (x ComposedRetrievalProjectionTarget) Enum() *ComposedRetrievalProjectionTarget {
+	p := new(ComposedRetrievalProjectionTarget)
+	*p = x
+	return p
+}
+
+func (x ComposedRetrievalProjectionTarget) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ComposedRetrievalProjectionTarget) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_client_v1_retrieval_proto_enumTypes[3].Descriptor()
+}
+
+func (ComposedRetrievalProjectionTarget) Type() protoreflect.EnumType {
+	return &file_mycel_client_v1_retrieval_proto_enumTypes[3]
+}
+
+func (x ComposedRetrievalProjectionTarget) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ComposedRetrievalProjectionTarget.Descriptor instead.
+func (ComposedRetrievalProjectionTarget) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{3}
+}
+
+type ComposedRetrievalFusionAlgorithm int32
+
+const (
+	ComposedRetrievalFusionAlgorithm_COMPOSED_RETRIEVAL_FUSION_ALGORITHM_UNSPECIFIED              ComposedRetrievalFusionAlgorithm = 0
+	ComposedRetrievalFusionAlgorithm_COMPOSED_RETRIEVAL_FUSION_ALGORITHM_WEIGHTED_RECIPROCAL_RANK ComposedRetrievalFusionAlgorithm = 1
+)
+
+// Enum value maps for ComposedRetrievalFusionAlgorithm.
+var (
+	ComposedRetrievalFusionAlgorithm_name = map[int32]string{
+		0: "COMPOSED_RETRIEVAL_FUSION_ALGORITHM_UNSPECIFIED",
+		1: "COMPOSED_RETRIEVAL_FUSION_ALGORITHM_WEIGHTED_RECIPROCAL_RANK",
+	}
+	ComposedRetrievalFusionAlgorithm_value = map[string]int32{
+		"COMPOSED_RETRIEVAL_FUSION_ALGORITHM_UNSPECIFIED":              0,
+		"COMPOSED_RETRIEVAL_FUSION_ALGORITHM_WEIGHTED_RECIPROCAL_RANK": 1,
+	}
+)
+
+func (x ComposedRetrievalFusionAlgorithm) Enum() *ComposedRetrievalFusionAlgorithm {
+	p := new(ComposedRetrievalFusionAlgorithm)
+	*p = x
+	return p
+}
+
+func (x ComposedRetrievalFusionAlgorithm) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ComposedRetrievalFusionAlgorithm) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_client_v1_retrieval_proto_enumTypes[4].Descriptor()
+}
+
+func (ComposedRetrievalFusionAlgorithm) Type() protoreflect.EnumType {
+	return &file_mycel_client_v1_retrieval_proto_enumTypes[4]
+}
+
+func (x ComposedRetrievalFusionAlgorithm) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ComposedRetrievalFusionAlgorithm.Descriptor instead.
+func (ComposedRetrievalFusionAlgorithm) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{4}
+}
+
 type RetrievalPlanOperatorKind int32
 
 const (
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_UNSPECIFIED             RetrievalPlanOperatorKind = 0
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_QUERY_EMBEDDING RetrievalPlanOperatorKind = 1
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_EMBEDDINGS      RetrievalPlanOperatorKind = 2
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_EXACT_SEARCH     RetrievalPlanOperatorKind = 3
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_DELTA_SEARCH     RetrievalPlanOperatorKind = 4
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_RERANK           RetrievalPlanOperatorKind = 5
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_CANDIDATE_FILTER        RetrievalPlanOperatorKind = 6
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_ENTITY_AGGREGATE        RetrievalPlanOperatorKind = 7
-	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_TOP_K                   RetrievalPlanOperatorKind = 8
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_UNSPECIFIED                     RetrievalPlanOperatorKind = 0
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_QUERY_EMBEDDING         RetrievalPlanOperatorKind = 1
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_EMBEDDINGS              RetrievalPlanOperatorKind = 2
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_EXACT_SEARCH             RetrievalPlanOperatorKind = 3
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_DELTA_SEARCH             RetrievalPlanOperatorKind = 4
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_RERANK                   RetrievalPlanOperatorKind = 5
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_CANDIDATE_FILTER                RetrievalPlanOperatorKind = 6
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_ENTITY_AGGREGATE                RetrievalPlanOperatorKind = 7
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_TOP_K                           RetrievalPlanOperatorKind = 8
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_TERM_SCAN               RetrievalPlanOperatorKind = 9
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_DICTIONARY_SCAN         RetrievalPlanOperatorKind = 10
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_INTERSECT       RetrievalPlanOperatorKind = 11
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_UNION           RetrievalPlanOperatorKind = 12
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_DIFFERENCE      RetrievalPlanOperatorKind = 13
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_PHRASE_MATCH            RetrievalPlanOperatorKind = 14
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_SCORE                   RetrievalPlanOperatorKind = 15
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_DELTA_SCAN              RetrievalPlanOperatorKind = 16
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_CONSTRAINT                RetrievalPlanOperatorKind = 17
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_DISCOVERY                 RetrievalPlanOperatorKind = 18
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_EXPANSION                 RetrievalPlanOperatorKind = 19
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_RESULT_PROJECTION               RetrievalPlanOperatorKind = 20
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_PATH_DEDUPLICATION              RetrievalPlanOperatorKind = 21
+	RetrievalPlanOperatorKind_RETRIEVAL_PLAN_OPERATOR_KIND_WEIGHTED_RECIPROCAL_RANK_FUSION RetrievalPlanOperatorKind = 22
 )
 
 // Enum value maps for RetrievalPlanOperatorKind.
 var (
 	RetrievalPlanOperatorKind_name = map[int32]string{
-		0: "RETRIEVAL_PLAN_OPERATOR_KIND_UNSPECIFIED",
-		1: "RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_QUERY_EMBEDDING",
-		2: "RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_EMBEDDINGS",
-		3: "RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_EXACT_SEARCH",
-		4: "RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_DELTA_SEARCH",
-		5: "RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_RERANK",
-		6: "RETRIEVAL_PLAN_OPERATOR_KIND_CANDIDATE_FILTER",
-		7: "RETRIEVAL_PLAN_OPERATOR_KIND_ENTITY_AGGREGATE",
-		8: "RETRIEVAL_PLAN_OPERATOR_KIND_TOP_K",
+		0:  "RETRIEVAL_PLAN_OPERATOR_KIND_UNSPECIFIED",
+		1:  "RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_QUERY_EMBEDDING",
+		2:  "RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_EMBEDDINGS",
+		3:  "RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_EXACT_SEARCH",
+		4:  "RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_DELTA_SEARCH",
+		5:  "RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_RERANK",
+		6:  "RETRIEVAL_PLAN_OPERATOR_KIND_CANDIDATE_FILTER",
+		7:  "RETRIEVAL_PLAN_OPERATOR_KIND_ENTITY_AGGREGATE",
+		8:  "RETRIEVAL_PLAN_OPERATOR_KIND_TOP_K",
+		9:  "RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_TERM_SCAN",
+		10: "RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_DICTIONARY_SCAN",
+		11: "RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_INTERSECT",
+		12: "RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_UNION",
+		13: "RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_DIFFERENCE",
+		14: "RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_PHRASE_MATCH",
+		15: "RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_SCORE",
+		16: "RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_DELTA_SCAN",
+		17: "RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_CONSTRAINT",
+		18: "RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_DISCOVERY",
+		19: "RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_EXPANSION",
+		20: "RETRIEVAL_PLAN_OPERATOR_KIND_RESULT_PROJECTION",
+		21: "RETRIEVAL_PLAN_OPERATOR_KIND_PATH_DEDUPLICATION",
+		22: "RETRIEVAL_PLAN_OPERATOR_KIND_WEIGHTED_RECIPROCAL_RANK_FUSION",
 	}
 	RetrievalPlanOperatorKind_value = map[string]int32{
-		"RETRIEVAL_PLAN_OPERATOR_KIND_UNSPECIFIED":             0,
-		"RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_QUERY_EMBEDDING": 1,
-		"RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_EMBEDDINGS":      2,
-		"RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_EXACT_SEARCH":     3,
-		"RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_DELTA_SEARCH":     4,
-		"RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_RERANK":           5,
-		"RETRIEVAL_PLAN_OPERATOR_KIND_CANDIDATE_FILTER":        6,
-		"RETRIEVAL_PLAN_OPERATOR_KIND_ENTITY_AGGREGATE":        7,
-		"RETRIEVAL_PLAN_OPERATOR_KIND_TOP_K":                   8,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_UNSPECIFIED":                     0,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_QUERY_EMBEDDING":         1,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_EMBEDDINGS":              2,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_EXACT_SEARCH":             3,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_DELTA_SEARCH":             4,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_RERANK":                   5,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_CANDIDATE_FILTER":                6,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_ENTITY_AGGREGATE":                7,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_TOP_K":                           8,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_TERM_SCAN":               9,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_DICTIONARY_SCAN":         10,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_INTERSECT":       11,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_UNION":           12,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_DIFFERENCE":      13,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_PHRASE_MATCH":            14,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_SCORE":                   15,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_DELTA_SCAN":              16,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_CONSTRAINT":                17,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_DISCOVERY":                 18,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_EXPANSION":                 19,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_RESULT_PROJECTION":               20,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_PATH_DEDUPLICATION":              21,
+		"RETRIEVAL_PLAN_OPERATOR_KIND_WEIGHTED_RECIPROCAL_RANK_FUSION": 22,
 	}
 )
 
@@ -76,11 +370,11 @@ func (x RetrievalPlanOperatorKind) String() string {
 }
 
 func (RetrievalPlanOperatorKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_mycel_client_v1_retrieval_proto_enumTypes[0].Descriptor()
+	return file_mycel_client_v1_retrieval_proto_enumTypes[5].Descriptor()
 }
 
 func (RetrievalPlanOperatorKind) Type() protoreflect.EnumType {
-	return &file_mycel_client_v1_retrieval_proto_enumTypes[0]
+	return &file_mycel_client_v1_retrieval_proto_enumTypes[5]
 }
 
 func (x RetrievalPlanOperatorKind) Number() protoreflect.EnumNumber {
@@ -89,7 +383,7 @@ func (x RetrievalPlanOperatorKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RetrievalPlanOperatorKind.Descriptor instead.
 func (RetrievalPlanOperatorKind) EnumDescriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{0}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{5}
 }
 
 // TypedQueryVector carries exact dense Float32 components. vector_float32_le is
@@ -490,13 +784,641 @@ func (x *VectorRetrievalSpec) GetPolicy() *v1.RetrievalPolicy {
 	return nil
 }
 
-// RetrievalSpec is intentionally vector-only in Phase 5. Future lexical and
-// composed branches are not declared until they are functional.
+// LexicalPopulationSelector resolves one immutable lexical index version.
+// projection_ids optionally narrows logical document projections.
+// eligible_entities is the explicit authorized candidate universe when a
+// graph-first caller has already selected one; an empty list selects the full
+// authorized security population. NOT is always evaluated relative to this
+// resolved eligible universe.
+type LexicalPopulationSelector struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	IndexId          string                 `protobuf:"bytes,1,opt,name=index_id,json=indexId,proto3" json:"index_id,omitempty"`
+	IndexVersionId   string                 `protobuf:"bytes,2,opt,name=index_version_id,json=indexVersionId,proto3" json:"index_version_id,omitempty"`
+	ProjectionIds    []string               `protobuf:"bytes,3,rep,name=projection_ids,json=projectionIds,proto3" json:"projection_ids,omitempty"`
+	EligibleEntities []*RetrievalEntityRef  `protobuf:"bytes,4,rep,name=eligible_entities,json=eligibleEntities,proto3" json:"eligible_entities,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *LexicalPopulationSelector) Reset() {
+	*x = LexicalPopulationSelector{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LexicalPopulationSelector) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LexicalPopulationSelector) ProtoMessage() {}
+
+func (x *LexicalPopulationSelector) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LexicalPopulationSelector.ProtoReflect.Descriptor instead.
+func (*LexicalPopulationSelector) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *LexicalPopulationSelector) GetIndexId() string {
+	if x != nil {
+		return x.IndexId
+	}
+	return ""
+}
+
+func (x *LexicalPopulationSelector) GetIndexVersionId() string {
+	if x != nil {
+		return x.IndexVersionId
+	}
+	return ""
+}
+
+func (x *LexicalPopulationSelector) GetProjectionIds() []string {
+	if x != nil {
+		return x.ProjectionIds
+	}
+	return nil
+}
+
+func (x *LexicalPopulationSelector) GetEligibleEntities() []*RetrievalEntityRef {
+	if x != nil {
+		return x.EligibleEntities
+	}
+	return nil
+}
+
+type LexicalRetrievalSpec struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Expression    *v1.LexicalExpression           `protobuf:"bytes,1,opt,name=expression,proto3" json:"expression,omitempty"`
+	Population    *LexicalPopulationSelector      `protobuf:"bytes,2,opt,name=population,proto3" json:"population,omitempty"`
+	Ranking       *v1.LexicalRankingConfiguration `protobuf:"bytes,3,opt,name=ranking,proto3" json:"ranking,omitempty"`
+	Limit         uint32                          `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	MinimumScore  *float64                        `protobuf:"fixed64,5,opt,name=minimum_score,json=minimumScore,proto3,oneof" json:"minimum_score,omitempty"`
+	Policy        *v1.RetrievalPolicy             `protobuf:"bytes,6,opt,name=policy,proto3" json:"policy,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LexicalRetrievalSpec) Reset() {
+	*x = LexicalRetrievalSpec{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LexicalRetrievalSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LexicalRetrievalSpec) ProtoMessage() {}
+
+func (x *LexicalRetrievalSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LexicalRetrievalSpec.ProtoReflect.Descriptor instead.
+func (*LexicalRetrievalSpec) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *LexicalRetrievalSpec) GetExpression() *v1.LexicalExpression {
+	if x != nil {
+		return x.Expression
+	}
+	return nil
+}
+
+func (x *LexicalRetrievalSpec) GetPopulation() *LexicalPopulationSelector {
+	if x != nil {
+		return x.Population
+	}
+	return nil
+}
+
+func (x *LexicalRetrievalSpec) GetRanking() *v1.LexicalRankingConfiguration {
+	if x != nil {
+		return x.Ranking
+	}
+	return nil
+}
+
+func (x *LexicalRetrievalSpec) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *LexicalRetrievalSpec) GetMinimumScore() float64 {
+	if x != nil && x.MinimumScore != nil {
+		return *x.MinimumScore
+	}
+	return 0
+}
+
+func (x *LexicalRetrievalSpec) GetPolicy() *v1.RetrievalPolicy {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+type ComposedRetrievalPath struct {
+	state         protoimpl.MessageState             `protogen:"open.v1"`
+	PathId        string                             `protobuf:"bytes,1,opt,name=path_id,json=pathId,proto3" json:"path_id,omitempty"`
+	FailurePolicy ComposedRetrievalPathFailurePolicy `protobuf:"varint,2,opt,name=failure_policy,json=failurePolicy,proto3,enum=mycel.client.v1.ComposedRetrievalPathFailurePolicy" json:"failure_policy,omitempty"`
+	// Types that are valid to be assigned to Retrieval:
+	//
+	//	*ComposedRetrievalPath_Vector
+	//	*ComposedRetrievalPath_Lexical
+	Retrieval     isComposedRetrievalPath_Retrieval `protobuf_oneof:"retrieval"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ComposedRetrievalPath) Reset() {
+	*x = ComposedRetrievalPath{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComposedRetrievalPath) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComposedRetrievalPath) ProtoMessage() {}
+
+func (x *ComposedRetrievalPath) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComposedRetrievalPath.ProtoReflect.Descriptor instead.
+func (*ComposedRetrievalPath) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ComposedRetrievalPath) GetPathId() string {
+	if x != nil {
+		return x.PathId
+	}
+	return ""
+}
+
+func (x *ComposedRetrievalPath) GetFailurePolicy() ComposedRetrievalPathFailurePolicy {
+	if x != nil {
+		return x.FailurePolicy
+	}
+	return ComposedRetrievalPathFailurePolicy_COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_UNSPECIFIED
+}
+
+func (x *ComposedRetrievalPath) GetRetrieval() isComposedRetrievalPath_Retrieval {
+	if x != nil {
+		return x.Retrieval
+	}
+	return nil
+}
+
+func (x *ComposedRetrievalPath) GetVector() *VectorRetrievalSpec {
+	if x != nil {
+		if x, ok := x.Retrieval.(*ComposedRetrievalPath_Vector); ok {
+			return x.Vector
+		}
+	}
+	return nil
+}
+
+func (x *ComposedRetrievalPath) GetLexical() *LexicalRetrievalSpec {
+	if x != nil {
+		if x, ok := x.Retrieval.(*ComposedRetrievalPath_Lexical); ok {
+			return x.Lexical
+		}
+	}
+	return nil
+}
+
+type isComposedRetrievalPath_Retrieval interface {
+	isComposedRetrievalPath_Retrieval()
+}
+
+type ComposedRetrievalPath_Vector struct {
+	Vector *VectorRetrievalSpec `protobuf:"bytes,3,opt,name=vector,proto3,oneof"`
+}
+
+type ComposedRetrievalPath_Lexical struct {
+	Lexical *LexicalRetrievalSpec `protobuf:"bytes,4,opt,name=lexical,proto3,oneof"`
+}
+
+func (*ComposedRetrievalPath_Vector) isComposedRetrievalPath_Retrieval() {}
+
+func (*ComposedRetrievalPath_Lexical) isComposedRetrievalPath_Retrieval() {}
+
+type ComposedRetrievalGraphTraversal struct {
+	state                   protoimpl.MessageState          `protogen:"open.v1"`
+	TraversalId             string                          `protobuf:"bytes,1,opt,name=traversal_id,json=traversalId,proto3" json:"traversal_id,omitempty"`
+	Role                    ComposedRetrievalGraphRole      `protobuf:"varint,2,opt,name=role,proto3,enum=mycel.client.v1.ComposedRetrievalGraphRole" json:"role,omitempty"`
+	InputPathIds            []string                        `protobuf:"bytes,3,rep,name=input_path_ids,json=inputPathIds,proto3" json:"input_path_ids,omitempty"`
+	EdgeTypeId              string                          `protobuf:"bytes,4,opt,name=edge_type_id,json=edgeTypeId,proto3" json:"edge_type_id,omitempty"`
+	Direction               ComposedRetrievalGraphDirection `protobuf:"varint,5,opt,name=direction,proto3,enum=mycel.client.v1.ComposedRetrievalGraphDirection" json:"direction,omitempty"`
+	MinimumDepth            uint32                          `protobuf:"varint,6,opt,name=minimum_depth,json=minimumDepth,proto3" json:"minimum_depth,omitempty"`
+	MaximumDepth            uint32                          `protobuf:"varint,7,opt,name=maximum_depth,json=maximumDepth,proto3" json:"maximum_depth,omitempty"`
+	TargetNodeTypeId        string                          `protobuf:"bytes,8,opt,name=target_node_type_id,json=targetNodeTypeId,proto3" json:"target_node_type_id,omitempty"`
+	MaximumExpandedEntities uint32                          `protobuf:"varint,9,opt,name=maximum_expanded_entities,json=maximumExpandedEntities,proto3" json:"maximum_expanded_entities,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *ComposedRetrievalGraphTraversal) Reset() {
+	*x = ComposedRetrievalGraphTraversal{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComposedRetrievalGraphTraversal) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComposedRetrievalGraphTraversal) ProtoMessage() {}
+
+func (x *ComposedRetrievalGraphTraversal) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComposedRetrievalGraphTraversal.ProtoReflect.Descriptor instead.
+func (*ComposedRetrievalGraphTraversal) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetTraversalId() string {
+	if x != nil {
+		return x.TraversalId
+	}
+	return ""
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetRole() ComposedRetrievalGraphRole {
+	if x != nil {
+		return x.Role
+	}
+	return ComposedRetrievalGraphRole_COMPOSED_RETRIEVAL_GRAPH_ROLE_UNSPECIFIED
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetInputPathIds() []string {
+	if x != nil {
+		return x.InputPathIds
+	}
+	return nil
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetEdgeTypeId() string {
+	if x != nil {
+		return x.EdgeTypeId
+	}
+	return ""
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetDirection() ComposedRetrievalGraphDirection {
+	if x != nil {
+		return x.Direction
+	}
+	return ComposedRetrievalGraphDirection_COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNSPECIFIED
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetMinimumDepth() uint32 {
+	if x != nil {
+		return x.MinimumDepth
+	}
+	return 0
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetMaximumDepth() uint32 {
+	if x != nil {
+		return x.MaximumDepth
+	}
+	return 0
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetTargetNodeTypeId() string {
+	if x != nil {
+		return x.TargetNodeTypeId
+	}
+	return ""
+}
+
+func (x *ComposedRetrievalGraphTraversal) GetMaximumExpandedEntities() uint32 {
+	if x != nil {
+		return x.MaximumExpandedEntities
+	}
+	return 0
+}
+
+type ComposedRetrievalProjection struct {
+	state         protoimpl.MessageState            `protogen:"open.v1"`
+	Target        ComposedRetrievalProjectionTarget `protobuf:"varint,1,opt,name=target,proto3,enum=mycel.client.v1.ComposedRetrievalProjectionTarget" json:"target,omitempty"`
+	TraversalId   string                            `protobuf:"bytes,2,opt,name=traversal_id,json=traversalId,proto3" json:"traversal_id,omitempty"`
+	Deduplicate   bool                              `protobuf:"varint,3,opt,name=deduplicate,proto3" json:"deduplicate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ComposedRetrievalProjection) Reset() {
+	*x = ComposedRetrievalProjection{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComposedRetrievalProjection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComposedRetrievalProjection) ProtoMessage() {}
+
+func (x *ComposedRetrievalProjection) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComposedRetrievalProjection.ProtoReflect.Descriptor instead.
+func (*ComposedRetrievalProjection) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ComposedRetrievalProjection) GetTarget() ComposedRetrievalProjectionTarget {
+	if x != nil {
+		return x.Target
+	}
+	return ComposedRetrievalProjectionTarget_COMPOSED_RETRIEVAL_PROJECTION_TARGET_UNSPECIFIED
+}
+
+func (x *ComposedRetrievalProjection) GetTraversalId() string {
+	if x != nil {
+		return x.TraversalId
+	}
+	return ""
+}
+
+func (x *ComposedRetrievalProjection) GetDeduplicate() bool {
+	if x != nil {
+		return x.Deduplicate
+	}
+	return false
+}
+
+type ComposedRetrievalFusionInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PathId        string                 `protobuf:"bytes,1,opt,name=path_id,json=pathId,proto3" json:"path_id,omitempty"`
+	Weight        float64                `protobuf:"fixed64,2,opt,name=weight,proto3" json:"weight,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ComposedRetrievalFusionInput) Reset() {
+	*x = ComposedRetrievalFusionInput{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComposedRetrievalFusionInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComposedRetrievalFusionInput) ProtoMessage() {}
+
+func (x *ComposedRetrievalFusionInput) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComposedRetrievalFusionInput.ProtoReflect.Descriptor instead.
+func (*ComposedRetrievalFusionInput) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ComposedRetrievalFusionInput) GetPathId() string {
+	if x != nil {
+		return x.PathId
+	}
+	return ""
+}
+
+func (x *ComposedRetrievalFusionInput) GetWeight() float64 {
+	if x != nil {
+		return x.Weight
+	}
+	return 0
+}
+
+type ComposedRetrievalFusion struct {
+	state                  protoimpl.MessageState           `protogen:"open.v1"`
+	Algorithm              ComposedRetrievalFusionAlgorithm `protobuf:"varint,1,opt,name=algorithm,proto3,enum=mycel.client.v1.ComposedRetrievalFusionAlgorithm" json:"algorithm,omitempty"`
+	ReciprocalRankConstant uint32                           `protobuf:"varint,2,opt,name=reciprocal_rank_constant,json=reciprocalRankConstant,proto3" json:"reciprocal_rank_constant,omitempty"`
+	Inputs                 []*ComposedRetrievalFusionInput  `protobuf:"bytes,3,rep,name=inputs,proto3" json:"inputs,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ComposedRetrievalFusion) Reset() {
+	*x = ComposedRetrievalFusion{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComposedRetrievalFusion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComposedRetrievalFusion) ProtoMessage() {}
+
+func (x *ComposedRetrievalFusion) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComposedRetrievalFusion.ProtoReflect.Descriptor instead.
+func (*ComposedRetrievalFusion) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ComposedRetrievalFusion) GetAlgorithm() ComposedRetrievalFusionAlgorithm {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ComposedRetrievalFusionAlgorithm_COMPOSED_RETRIEVAL_FUSION_ALGORITHM_UNSPECIFIED
+}
+
+func (x *ComposedRetrievalFusion) GetReciprocalRankConstant() uint32 {
+	if x != nil {
+		return x.ReciprocalRankConstant
+	}
+	return 0
+}
+
+func (x *ComposedRetrievalFusion) GetInputs() []*ComposedRetrievalFusionInput {
+	if x != nil {
+		return x.Inputs
+	}
+	return nil
+}
+
+type ComposedRetrievalSpec struct {
+	state           protoimpl.MessageState             `protogen:"open.v1"`
+	Paths           []*ComposedRetrievalPath           `protobuf:"bytes,1,rep,name=paths,proto3" json:"paths,omitempty"`
+	GraphTraversals []*ComposedRetrievalGraphTraversal `protobuf:"bytes,2,rep,name=graph_traversals,json=graphTraversals,proto3" json:"graph_traversals,omitempty"`
+	Projection      *ComposedRetrievalProjection       `protobuf:"bytes,3,opt,name=projection,proto3" json:"projection,omitempty"`
+	Fusion          *ComposedRetrievalFusion           `protobuf:"bytes,4,opt,name=fusion,proto3" json:"fusion,omitempty"`
+	Limit           uint32                             `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	Policy          *v1.RetrievalPolicy                `protobuf:"bytes,6,opt,name=policy,proto3" json:"policy,omitempty"`
+	ExecutionLimits *v1.RetrievalExecutionLimits       `protobuf:"bytes,7,opt,name=execution_limits,json=executionLimits,proto3" json:"execution_limits,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ComposedRetrievalSpec) Reset() {
+	*x = ComposedRetrievalSpec{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComposedRetrievalSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComposedRetrievalSpec) ProtoMessage() {}
+
+func (x *ComposedRetrievalSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComposedRetrievalSpec.ProtoReflect.Descriptor instead.
+func (*ComposedRetrievalSpec) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ComposedRetrievalSpec) GetPaths() []*ComposedRetrievalPath {
+	if x != nil {
+		return x.Paths
+	}
+	return nil
+}
+
+func (x *ComposedRetrievalSpec) GetGraphTraversals() []*ComposedRetrievalGraphTraversal {
+	if x != nil {
+		return x.GraphTraversals
+	}
+	return nil
+}
+
+func (x *ComposedRetrievalSpec) GetProjection() *ComposedRetrievalProjection {
+	if x != nil {
+		return x.Projection
+	}
+	return nil
+}
+
+func (x *ComposedRetrievalSpec) GetFusion() *ComposedRetrievalFusion {
+	if x != nil {
+		return x.Fusion
+	}
+	return nil
+}
+
+func (x *ComposedRetrievalSpec) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ComposedRetrievalSpec) GetPolicy() *v1.RetrievalPolicy {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+func (x *ComposedRetrievalSpec) GetExecutionLimits() *v1.RetrievalExecutionLimits {
+	if x != nil {
+		return x.ExecutionLimits
+	}
+	return nil
+}
+
 type RetrievalSpec struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Retrieval:
 	//
 	//	*RetrievalSpec_Vector
+	//	*RetrievalSpec_Lexical
+	//	*RetrievalSpec_Composed
 	Retrieval     isRetrievalSpec_Retrieval `protobuf_oneof:"retrieval"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -504,7 +1426,7 @@ type RetrievalSpec struct {
 
 func (x *RetrievalSpec) Reset() {
 	*x = RetrievalSpec{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[6]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -516,7 +1438,7 @@ func (x *RetrievalSpec) String() string {
 func (*RetrievalSpec) ProtoMessage() {}
 
 func (x *RetrievalSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[6]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -529,7 +1451,7 @@ func (x *RetrievalSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalSpec.ProtoReflect.Descriptor instead.
 func (*RetrievalSpec) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{6}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *RetrievalSpec) GetRetrieval() isRetrievalSpec_Retrieval {
@@ -548,6 +1470,24 @@ func (x *RetrievalSpec) GetVector() *VectorRetrievalSpec {
 	return nil
 }
 
+func (x *RetrievalSpec) GetLexical() *LexicalRetrievalSpec {
+	if x != nil {
+		if x, ok := x.Retrieval.(*RetrievalSpec_Lexical); ok {
+			return x.Lexical
+		}
+	}
+	return nil
+}
+
+func (x *RetrievalSpec) GetComposed() *ComposedRetrievalSpec {
+	if x != nil {
+		if x, ok := x.Retrieval.(*RetrievalSpec_Composed); ok {
+			return x.Composed
+		}
+	}
+	return nil
+}
+
 type isRetrievalSpec_Retrieval interface {
 	isRetrievalSpec_Retrieval()
 }
@@ -556,7 +1496,19 @@ type RetrievalSpec_Vector struct {
 	Vector *VectorRetrievalSpec `protobuf:"bytes,1,opt,name=vector,proto3,oneof"`
 }
 
+type RetrievalSpec_Lexical struct {
+	Lexical *LexicalRetrievalSpec `protobuf:"bytes,2,opt,name=lexical,proto3,oneof"`
+}
+
+type RetrievalSpec_Composed struct {
+	Composed *ComposedRetrievalSpec `protobuf:"bytes,3,opt,name=composed,proto3,oneof"`
+}
+
 func (*RetrievalSpec_Vector) isRetrievalSpec_Retrieval() {}
+
+func (*RetrievalSpec_Lexical) isRetrievalSpec_Retrieval() {}
+
+func (*RetrievalSpec_Composed) isRetrievalSpec_Retrieval() {}
 
 type ExecuteRetrievalRequest struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
@@ -569,14 +1521,17 @@ type ExecuteRetrievalRequest struct {
 	PageSize           uint32 `protobuf:"varint,5,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Opaque principal/security/snapshot-bound continuation evidence. It never
 	// contains query text or raw vector bytes.
-	PageToken     []byte `protobuf:"bytes,6,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	PageToken []byte `protobuf:"bytes,6,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Caller-lowered direct/composed execution ceilings. Profile execution also
+	// composes these with immutable profile limits.
+	ExecutionLimits *v1.RetrievalExecutionLimits `protobuf:"bytes,7,opt,name=execution_limits,json=executionLimits,proto3" json:"execution_limits,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ExecuteRetrievalRequest) Reset() {
 	*x = ExecuteRetrievalRequest{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[7]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -588,7 +1543,7 @@ func (x *ExecuteRetrievalRequest) String() string {
 func (*ExecuteRetrievalRequest) ProtoMessage() {}
 
 func (x *ExecuteRetrievalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[7]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -601,7 +1556,7 @@ func (x *ExecuteRetrievalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteRetrievalRequest.ProtoReflect.Descriptor instead.
 func (*ExecuteRetrievalRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{7}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ExecuteRetrievalRequest) GetScope() *v1.ResourceScope {
@@ -646,6 +1601,13 @@ func (x *ExecuteRetrievalRequest) GetPageToken() []byte {
 	return nil
 }
 
+func (x *ExecuteRetrievalRequest) GetExecutionLimits() *v1.RetrievalExecutionLimits {
+	if x != nil {
+		return x.ExecutionLimits
+	}
+	return nil
+}
+
 type VectorRetrievalEvidence struct {
 	state                        protoimpl.MessageState `protogen:"open.v1"`
 	EmbeddingId                  string                 `protobuf:"bytes,1,opt,name=embedding_id,json=embeddingId,proto3" json:"embedding_id,omitempty"`
@@ -663,7 +1625,7 @@ type VectorRetrievalEvidence struct {
 
 func (x *VectorRetrievalEvidence) Reset() {
 	*x = VectorRetrievalEvidence{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[8]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -675,7 +1637,7 @@ func (x *VectorRetrievalEvidence) String() string {
 func (*VectorRetrievalEvidence) ProtoMessage() {}
 
 func (x *VectorRetrievalEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[8]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -688,7 +1650,7 @@ func (x *VectorRetrievalEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VectorRetrievalEvidence.ProtoReflect.Descriptor instead.
 func (*VectorRetrievalEvidence) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{8}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *VectorRetrievalEvidence) GetEmbeddingId() string {
@@ -754,20 +1716,355 @@ func (x *VectorRetrievalEvidence) GetRawMetricOrientation() v1.MetricOrientation
 	return v1.MetricOrientation(0)
 }
 
+// LexicalRetrievalEvidence identifies the stable logical document and immutable
+// index contract that produced one result. Field identities are schema-stable;
+// raw query text, normalized terms, source values and corpus statistics are not
+// returned.
+type LexicalRetrievalEvidence struct {
+	state                  protoimpl.MessageState     `protogen:"open.v1"`
+	LexicalDocumentId      string                     `protobuf:"bytes,1,opt,name=lexical_document_id,json=lexicalDocumentId,proto3" json:"lexical_document_id,omitempty"`
+	ProjectionId           string                     `protobuf:"bytes,2,opt,name=projection_id,json=projectionId,proto3" json:"projection_id,omitempty"`
+	IndexId                string                     `protobuf:"bytes,3,opt,name=index_id,json=indexId,proto3" json:"index_id,omitempty"`
+	IndexVersionId         string                     `protobuf:"bytes,4,opt,name=index_version_id,json=indexVersionId,proto3" json:"index_version_id,omitempty"`
+	IndexGenerationId      string                     `protobuf:"bytes,5,opt,name=index_generation_id,json=indexGenerationId,proto3" json:"index_generation_id,omitempty"`
+	RankingAlgorithm       v1.LexicalRankingAlgorithm `protobuf:"varint,6,opt,name=ranking_algorithm,json=rankingAlgorithm,proto3,enum=mycel.common.v1.LexicalRankingAlgorithm" json:"ranking_algorithm,omitempty"`
+	MatchedLexicalFieldIds []string                   `protobuf:"bytes,7,rep,name=matched_lexical_field_ids,json=matchedLexicalFieldIds,proto3" json:"matched_lexical_field_ids,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *LexicalRetrievalEvidence) Reset() {
+	*x = LexicalRetrievalEvidence{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LexicalRetrievalEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LexicalRetrievalEvidence) ProtoMessage() {}
+
+func (x *LexicalRetrievalEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LexicalRetrievalEvidence.ProtoReflect.Descriptor instead.
+func (*LexicalRetrievalEvidence) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *LexicalRetrievalEvidence) GetLexicalDocumentId() string {
+	if x != nil {
+		return x.LexicalDocumentId
+	}
+	return ""
+}
+
+func (x *LexicalRetrievalEvidence) GetProjectionId() string {
+	if x != nil {
+		return x.ProjectionId
+	}
+	return ""
+}
+
+func (x *LexicalRetrievalEvidence) GetIndexId() string {
+	if x != nil {
+		return x.IndexId
+	}
+	return ""
+}
+
+func (x *LexicalRetrievalEvidence) GetIndexVersionId() string {
+	if x != nil {
+		return x.IndexVersionId
+	}
+	return ""
+}
+
+func (x *LexicalRetrievalEvidence) GetIndexGenerationId() string {
+	if x != nil {
+		return x.IndexGenerationId
+	}
+	return ""
+}
+
+func (x *LexicalRetrievalEvidence) GetRankingAlgorithm() v1.LexicalRankingAlgorithm {
+	if x != nil {
+		return x.RankingAlgorithm
+	}
+	return v1.LexicalRankingAlgorithm(0)
+}
+
+func (x *LexicalRetrievalEvidence) GetMatchedLexicalFieldIds() []string {
+	if x != nil {
+		return x.MatchedLexicalFieldIds
+	}
+	return nil
+}
+
+type RetrievalGraphEvidence struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	TraversalId   string                     `protobuf:"bytes,1,opt,name=traversal_id,json=traversalId,proto3" json:"traversal_id,omitempty"`
+	Role          ComposedRetrievalGraphRole `protobuf:"varint,2,opt,name=role,proto3,enum=mycel.client.v1.ComposedRetrievalGraphRole" json:"role,omitempty"`
+	EdgeTypeId    string                     `protobuf:"bytes,3,opt,name=edge_type_id,json=edgeTypeId,proto3" json:"edge_type_id,omitempty"`
+	Depth         uint32                     `protobuf:"varint,4,opt,name=depth,proto3" json:"depth,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RetrievalGraphEvidence) Reset() {
+	*x = RetrievalGraphEvidence{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalGraphEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalGraphEvidence) ProtoMessage() {}
+
+func (x *RetrievalGraphEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalGraphEvidence.ProtoReflect.Descriptor instead.
+func (*RetrievalGraphEvidence) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *RetrievalGraphEvidence) GetTraversalId() string {
+	if x != nil {
+		return x.TraversalId
+	}
+	return ""
+}
+
+func (x *RetrievalGraphEvidence) GetRole() ComposedRetrievalGraphRole {
+	if x != nil {
+		return x.Role
+	}
+	return ComposedRetrievalGraphRole_COMPOSED_RETRIEVAL_GRAPH_ROLE_UNSPECIFIED
+}
+
+func (x *RetrievalGraphEvidence) GetEdgeTypeId() string {
+	if x != nil {
+		return x.EdgeTypeId
+	}
+	return ""
+}
+
+func (x *RetrievalGraphEvidence) GetDepth() uint32 {
+	if x != nil {
+		return x.Depth
+	}
+	return 0
+}
+
+type RetrievalResultPathEvidence struct {
+	state                      protoimpl.MessageState    `protogen:"open.v1"`
+	PathId                     string                    `protobuf:"bytes,1,opt,name=path_id,json=pathId,proto3" json:"path_id,omitempty"`
+	OriginalRank               uint32                    `protobuf:"varint,2,opt,name=original_rank,json=originalRank,proto3" json:"original_rank,omitempty"`
+	RawScore                   float64                   `protobuf:"fixed64,3,opt,name=raw_score,json=rawScore,proto3" json:"raw_score,omitempty"`
+	ReciprocalRankContribution float64                   `protobuf:"fixed64,4,opt,name=reciprocal_rank_contribution,json=reciprocalRankContribution,proto3" json:"reciprocal_rank_contribution,omitempty"`
+	SourceEntity               *RetrievalEntityRef       `protobuf:"bytes,5,opt,name=source_entity,json=sourceEntity,proto3" json:"source_entity,omitempty"`
+	VectorEvidence             *VectorRetrievalEvidence  `protobuf:"bytes,6,opt,name=vector_evidence,json=vectorEvidence,proto3" json:"vector_evidence,omitempty"`
+	LexicalEvidence            *LexicalRetrievalEvidence `protobuf:"bytes,7,opt,name=lexical_evidence,json=lexicalEvidence,proto3" json:"lexical_evidence,omitempty"`
+	GraphEvidence              []*RetrievalGraphEvidence `protobuf:"bytes,8,rep,name=graph_evidence,json=graphEvidence,proto3" json:"graph_evidence,omitempty"`
+	Degraded                   bool                      `protobuf:"varint,9,opt,name=degraded,proto3" json:"degraded,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *RetrievalResultPathEvidence) Reset() {
+	*x = RetrievalResultPathEvidence{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalResultPathEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalResultPathEvidence) ProtoMessage() {}
+
+func (x *RetrievalResultPathEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalResultPathEvidence.ProtoReflect.Descriptor instead.
+func (*RetrievalResultPathEvidence) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *RetrievalResultPathEvidence) GetPathId() string {
+	if x != nil {
+		return x.PathId
+	}
+	return ""
+}
+
+func (x *RetrievalResultPathEvidence) GetOriginalRank() uint32 {
+	if x != nil {
+		return x.OriginalRank
+	}
+	return 0
+}
+
+func (x *RetrievalResultPathEvidence) GetRawScore() float64 {
+	if x != nil {
+		return x.RawScore
+	}
+	return 0
+}
+
+func (x *RetrievalResultPathEvidence) GetReciprocalRankContribution() float64 {
+	if x != nil {
+		return x.ReciprocalRankContribution
+	}
+	return 0
+}
+
+func (x *RetrievalResultPathEvidence) GetSourceEntity() *RetrievalEntityRef {
+	if x != nil {
+		return x.SourceEntity
+	}
+	return nil
+}
+
+func (x *RetrievalResultPathEvidence) GetVectorEvidence() *VectorRetrievalEvidence {
+	if x != nil {
+		return x.VectorEvidence
+	}
+	return nil
+}
+
+func (x *RetrievalResultPathEvidence) GetLexicalEvidence() *LexicalRetrievalEvidence {
+	if x != nil {
+		return x.LexicalEvidence
+	}
+	return nil
+}
+
+func (x *RetrievalResultPathEvidence) GetGraphEvidence() []*RetrievalGraphEvidence {
+	if x != nil {
+		return x.GraphEvidence
+	}
+	return nil
+}
+
+func (x *RetrievalResultPathEvidence) GetDegraded() bool {
+	if x != nil {
+		return x.Degraded
+	}
+	return false
+}
+
+type RetrievalFusionEvidence struct {
+	state                  protoimpl.MessageState           `protogen:"open.v1"`
+	Algorithm              ComposedRetrievalFusionAlgorithm `protobuf:"varint,1,opt,name=algorithm,proto3,enum=mycel.client.v1.ComposedRetrievalFusionAlgorithm" json:"algorithm,omitempty"`
+	ReciprocalRankConstant uint32                           `protobuf:"varint,2,opt,name=reciprocal_rank_constant,json=reciprocalRankConstant,proto3" json:"reciprocal_rank_constant,omitempty"`
+	ContributingPathIds    []string                         `protobuf:"bytes,3,rep,name=contributing_path_ids,json=contributingPathIds,proto3" json:"contributing_path_ids,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RetrievalFusionEvidence) Reset() {
+	*x = RetrievalFusionEvidence{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetrievalFusionEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetrievalFusionEvidence) ProtoMessage() {}
+
+func (x *RetrievalFusionEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetrievalFusionEvidence.ProtoReflect.Descriptor instead.
+func (*RetrievalFusionEvidence) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *RetrievalFusionEvidence) GetAlgorithm() ComposedRetrievalFusionAlgorithm {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ComposedRetrievalFusionAlgorithm_COMPOSED_RETRIEVAL_FUSION_ALGORITHM_UNSPECIFIED
+}
+
+func (x *RetrievalFusionEvidence) GetReciprocalRankConstant() uint32 {
+	if x != nil {
+		return x.ReciprocalRankConstant
+	}
+	return 0
+}
+
+func (x *RetrievalFusionEvidence) GetContributingPathIds() []string {
+	if x != nil {
+		return x.ContributingPathIds
+	}
+	return nil
+}
+
 type RetrievalResult struct {
-	state          protoimpl.MessageState   `protogen:"open.v1"`
-	Entity         *RetrievalEntityRef      `protobuf:"bytes,1,opt,name=entity,proto3" json:"entity,omitempty"`
-	Score          float64                  `protobuf:"fixed64,2,opt,name=score,proto3" json:"score,omitempty"`
-	Rank           uint32                   `protobuf:"varint,3,opt,name=rank,proto3" json:"rank,omitempty"`
-	Freshness      v1.Freshness             `protobuf:"varint,4,opt,name=freshness,proto3,enum=mycel.common.v1.Freshness" json:"freshness,omitempty"`
-	VectorEvidence *VectorRetrievalEvidence `protobuf:"bytes,5,opt,name=vector_evidence,json=vectorEvidence,proto3" json:"vector_evidence,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state           protoimpl.MessageState         `protogen:"open.v1"`
+	Entity          *RetrievalEntityRef            `protobuf:"bytes,1,opt,name=entity,proto3" json:"entity,omitempty"`
+	Score           float64                        `protobuf:"fixed64,2,opt,name=score,proto3" json:"score,omitempty"`
+	Rank            uint32                         `protobuf:"varint,3,opt,name=rank,proto3" json:"rank,omitempty"`
+	Freshness       v1.Freshness                   `protobuf:"varint,4,opt,name=freshness,proto3,enum=mycel.common.v1.Freshness" json:"freshness,omitempty"`
+	VectorEvidence  *VectorRetrievalEvidence       `protobuf:"bytes,5,opt,name=vector_evidence,json=vectorEvidence,proto3" json:"vector_evidence,omitempty"`
+	LexicalEvidence *LexicalRetrievalEvidence      `protobuf:"bytes,6,opt,name=lexical_evidence,json=lexicalEvidence,proto3" json:"lexical_evidence,omitempty"`
+	PathEvidence    []*RetrievalResultPathEvidence `protobuf:"bytes,7,rep,name=path_evidence,json=pathEvidence,proto3" json:"path_evidence,omitempty"`
+	FusionEvidence  *RetrievalFusionEvidence       `protobuf:"bytes,8,opt,name=fusion_evidence,json=fusionEvidence,proto3" json:"fusion_evidence,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *RetrievalResult) Reset() {
 	*x = RetrievalResult{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[9]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -779,7 +2076,7 @@ func (x *RetrievalResult) String() string {
 func (*RetrievalResult) ProtoMessage() {}
 
 func (x *RetrievalResult) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[9]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -792,7 +2089,7 @@ func (x *RetrievalResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalResult.ProtoReflect.Descriptor instead.
 func (*RetrievalResult) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{9}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *RetrievalResult) GetEntity() *RetrievalEntityRef {
@@ -830,6 +2127,27 @@ func (x *RetrievalResult) GetVectorEvidence() *VectorRetrievalEvidence {
 	return nil
 }
 
+func (x *RetrievalResult) GetLexicalEvidence() *LexicalRetrievalEvidence {
+	if x != nil {
+		return x.LexicalEvidence
+	}
+	return nil
+}
+
+func (x *RetrievalResult) GetPathEvidence() []*RetrievalResultPathEvidence {
+	if x != nil {
+		return x.PathEvidence
+	}
+	return nil
+}
+
+func (x *RetrievalResult) GetFusionEvidence() *RetrievalFusionEvidence {
+	if x != nil {
+		return x.FusionEvidence
+	}
+	return nil
+}
+
 type RetrievalCursorEvidence struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Token         []byte                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
@@ -840,7 +2158,7 @@ type RetrievalCursorEvidence struct {
 
 func (x *RetrievalCursorEvidence) Reset() {
 	*x = RetrievalCursorEvidence{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[10]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -852,7 +2170,7 @@ func (x *RetrievalCursorEvidence) String() string {
 func (*RetrievalCursorEvidence) ProtoMessage() {}
 
 func (x *RetrievalCursorEvidence) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[10]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -865,7 +2183,7 @@ func (x *RetrievalCursorEvidence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalCursorEvidence.ProtoReflect.Descriptor instead.
 func (*RetrievalCursorEvidence) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{10}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *RetrievalCursorEvidence) GetToken() []byte {
@@ -894,7 +2212,7 @@ type ExecuteRetrievalResponse struct {
 
 func (x *ExecuteRetrievalResponse) Reset() {
 	*x = ExecuteRetrievalResponse{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[11]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -906,7 +2224,7 @@ func (x *ExecuteRetrievalResponse) String() string {
 func (*ExecuteRetrievalResponse) ProtoMessage() {}
 
 func (x *ExecuteRetrievalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[11]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -919,7 +2237,7 @@ func (x *ExecuteRetrievalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteRetrievalResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteRetrievalResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{11}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ExecuteRetrievalResponse) GetResults() []*RetrievalResult {
@@ -961,7 +2279,7 @@ type ExplainRetrievalRequest struct {
 
 func (x *ExplainRetrievalRequest) Reset() {
 	*x = ExplainRetrievalRequest{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[12]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -973,7 +2291,7 @@ func (x *ExplainRetrievalRequest) String() string {
 func (*ExplainRetrievalRequest) ProtoMessage() {}
 
 func (x *ExplainRetrievalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[12]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -986,7 +2304,7 @@ func (x *ExplainRetrievalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainRetrievalRequest.ProtoReflect.Descriptor instead.
 func (*ExplainRetrievalRequest) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{12}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ExplainRetrievalRequest) GetScope() *v1.ResourceScope {
@@ -1024,7 +2342,7 @@ type RetrievalPlanOperator struct {
 
 func (x *RetrievalPlanOperator) Reset() {
 	*x = RetrievalPlanOperator{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[13]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1036,7 +2354,7 @@ func (x *RetrievalPlanOperator) String() string {
 func (*RetrievalPlanOperator) ProtoMessage() {}
 
 func (x *RetrievalPlanOperator) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[13]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1049,7 +2367,7 @@ func (x *RetrievalPlanOperator) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalPlanOperator.ProtoReflect.Descriptor instead.
 func (*RetrievalPlanOperator) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{13}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *RetrievalPlanOperator) GetOperatorId() string {
@@ -1105,7 +2423,7 @@ type RetrievalExecutionPrecondition struct {
 
 func (x *RetrievalExecutionPrecondition) Reset() {
 	*x = RetrievalExecutionPrecondition{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[14]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1117,7 +2435,7 @@ func (x *RetrievalExecutionPrecondition) String() string {
 func (*RetrievalExecutionPrecondition) ProtoMessage() {}
 
 func (x *RetrievalExecutionPrecondition) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[14]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1130,7 +2448,7 @@ func (x *RetrievalExecutionPrecondition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalExecutionPrecondition.ProtoReflect.Descriptor instead.
 func (*RetrievalExecutionPrecondition) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{14}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RetrievalExecutionPrecondition) GetCode() string {
@@ -1155,24 +2473,29 @@ func (x *RetrievalExecutionPrecondition) GetSatisfied() bool {
 }
 
 type ExplainRetrievalResponse struct {
-	state                                 protoimpl.MessageState            `protogen:"open.v1"`
-	Operators                             []*RetrievalPlanOperator          `protobuf:"bytes,1,rep,name=operators,proto3" json:"operators,omitempty"`
-	Preconditions                         []*RetrievalExecutionPrecondition `protobuf:"bytes,2,rep,name=preconditions,proto3" json:"preconditions,omitempty"`
-	RequestedPolicy                       *v1.RetrievalPolicy               `protobuf:"bytes,3,opt,name=requested_policy,json=requestedPolicy,proto3" json:"requested_policy,omitempty"`
-	PlannedFallback                       v1.RetrievalFallback              `protobuf:"varint,4,opt,name=planned_fallback,json=plannedFallback,proto3,enum=mycel.common.v1.RetrievalFallback" json:"planned_fallback,omitempty"`
-	ResolvedIndexId                       string                            `protobuf:"bytes,5,opt,name=resolved_index_id,json=resolvedIndexId,proto3" json:"resolved_index_id,omitempty"`
-	ResolvedIndexVersionId                string                            `protobuf:"bytes,6,opt,name=resolved_index_version_id,json=resolvedIndexVersionId,proto3" json:"resolved_index_version_id,omitempty"`
-	ResolvedEmbeddingDefinitionVersionId  string                            `protobuf:"bytes,7,opt,name=resolved_embedding_definition_version_id,json=resolvedEmbeddingDefinitionVersionId,proto3" json:"resolved_embedding_definition_version_id,omitempty"`
-	ResolvedInferenceProfileVersionId     string                            `protobuf:"bytes,8,opt,name=resolved_inference_profile_version_id,json=resolvedInferenceProfileVersionId,proto3" json:"resolved_inference_profile_version_id,omitempty"`
-	ProviderInvocationRequiredAtExecution bool                              `protobuf:"varint,9,opt,name=provider_invocation_required_at_execution,json=providerInvocationRequiredAtExecution,proto3" json:"provider_invocation_required_at_execution,omitempty"`
-	ExecutableInSelectedTransaction       bool                              `protobuf:"varint,10,opt,name=executable_in_selected_transaction,json=executableInSelectedTransaction,proto3" json:"executable_in_selected_transaction,omitempty"`
-	unknownFields                         protoimpl.UnknownFields
-	sizeCache                             protoimpl.SizeCache
+	state                                      protoimpl.MessageState            `protogen:"open.v1"`
+	Operators                                  []*RetrievalPlanOperator          `protobuf:"bytes,1,rep,name=operators,proto3" json:"operators,omitempty"`
+	Preconditions                              []*RetrievalExecutionPrecondition `protobuf:"bytes,2,rep,name=preconditions,proto3" json:"preconditions,omitempty"`
+	RequestedPolicy                            *v1.RetrievalPolicy               `protobuf:"bytes,3,opt,name=requested_policy,json=requestedPolicy,proto3" json:"requested_policy,omitempty"`
+	PlannedFallback                            v1.RetrievalFallback              `protobuf:"varint,4,opt,name=planned_fallback,json=plannedFallback,proto3,enum=mycel.common.v1.RetrievalFallback" json:"planned_fallback,omitempty"`
+	ResolvedIndexId                            string                            `protobuf:"bytes,5,opt,name=resolved_index_id,json=resolvedIndexId,proto3" json:"resolved_index_id,omitempty"`
+	ResolvedIndexVersionId                     string                            `protobuf:"bytes,6,opt,name=resolved_index_version_id,json=resolvedIndexVersionId,proto3" json:"resolved_index_version_id,omitempty"`
+	ResolvedEmbeddingDefinitionVersionId       string                            `protobuf:"bytes,7,opt,name=resolved_embedding_definition_version_id,json=resolvedEmbeddingDefinitionVersionId,proto3" json:"resolved_embedding_definition_version_id,omitempty"`
+	ResolvedInferenceProfileVersionId          string                            `protobuf:"bytes,8,opt,name=resolved_inference_profile_version_id,json=resolvedInferenceProfileVersionId,proto3" json:"resolved_inference_profile_version_id,omitempty"`
+	ProviderInvocationRequiredAtExecution      bool                              `protobuf:"varint,9,opt,name=provider_invocation_required_at_execution,json=providerInvocationRequiredAtExecution,proto3" json:"provider_invocation_required_at_execution,omitempty"`
+	ExecutableInSelectedTransaction            bool                              `protobuf:"varint,10,opt,name=executable_in_selected_transaction,json=executableInSelectedTransaction,proto3" json:"executable_in_selected_transaction,omitempty"`
+	ResolvedLexicalRanking                     *v1.LexicalRankingConfiguration   `protobuf:"bytes,11,opt,name=resolved_lexical_ranking,json=resolvedLexicalRanking,proto3" json:"resolved_lexical_ranking,omitempty"`
+	ResolvedSearchProfileId                    string                            `protobuf:"bytes,12,opt,name=resolved_search_profile_id,json=resolvedSearchProfileId,proto3" json:"resolved_search_profile_id,omitempty"`
+	ResolvedSearchProfileVersionId             string                            `protobuf:"bytes,13,opt,name=resolved_search_profile_version_id,json=resolvedSearchProfileVersionId,proto3" json:"resolved_search_profile_version_id,omitempty"`
+	ResolvedSearchProfileStructuralFingerprint []byte                            `protobuf:"bytes,14,opt,name=resolved_search_profile_structural_fingerprint,json=resolvedSearchProfileStructuralFingerprint,proto3" json:"resolved_search_profile_structural_fingerprint,omitempty"`
+	ResolvedProfileDependencies                []*v1.ResolvedDependency          `protobuf:"bytes,15,rep,name=resolved_profile_dependencies,json=resolvedProfileDependencies,proto3" json:"resolved_profile_dependencies,omitempty"`
+	unknownFields                              protoimpl.UnknownFields
+	sizeCache                                  protoimpl.SizeCache
 }
 
 func (x *ExplainRetrievalResponse) Reset() {
 	*x = ExplainRetrievalResponse{}
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[15]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1184,7 +2507,7 @@ func (x *ExplainRetrievalResponse) String() string {
 func (*ExplainRetrievalResponse) ProtoMessage() {}
 
 func (x *ExplainRetrievalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[15]
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1197,7 +2520,7 @@ func (x *ExplainRetrievalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainRetrievalResponse.ProtoReflect.Descriptor instead.
 func (*ExplainRetrievalResponse) Descriptor() ([]byte, []int) {
-	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{15}
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ExplainRetrievalResponse) GetOperators() []*RetrievalPlanOperator {
@@ -1270,11 +2593,531 @@ func (x *ExplainRetrievalResponse) GetExecutableInSelectedTransaction() bool {
 	return false
 }
 
+func (x *ExplainRetrievalResponse) GetResolvedLexicalRanking() *v1.LexicalRankingConfiguration {
+	if x != nil {
+		return x.ResolvedLexicalRanking
+	}
+	return nil
+}
+
+func (x *ExplainRetrievalResponse) GetResolvedSearchProfileId() string {
+	if x != nil {
+		return x.ResolvedSearchProfileId
+	}
+	return ""
+}
+
+func (x *ExplainRetrievalResponse) GetResolvedSearchProfileVersionId() string {
+	if x != nil {
+		return x.ResolvedSearchProfileVersionId
+	}
+	return ""
+}
+
+func (x *ExplainRetrievalResponse) GetResolvedSearchProfileStructuralFingerprint() []byte {
+	if x != nil {
+		return x.ResolvedSearchProfileStructuralFingerprint
+	}
+	return nil
+}
+
+func (x *ExplainRetrievalResponse) GetResolvedProfileDependencies() []*v1.ResolvedDependency {
+	if x != nil {
+		return x.ResolvedProfileDependencies
+	}
+	return nil
+}
+
+// SearchProfileParameterValue is a strict runtime value for one immutable
+// profile parameter definition. Query text and vectors are execution-only and
+// never enter cursors, evidence, cache entries or diagnostics.
+type SearchProfileParameterValue struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Value:
+	//
+	//	*SearchProfileParameterValue_ScalarOrStructured
+	//	*SearchProfileParameterValue_TypedVector
+	Value         isSearchProfileParameterValue_Value `protobuf_oneof:"value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchProfileParameterValue) Reset() {
+	*x = SearchProfileParameterValue{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchProfileParameterValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchProfileParameterValue) ProtoMessage() {}
+
+func (x *SearchProfileParameterValue) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchProfileParameterValue.ProtoReflect.Descriptor instead.
+func (*SearchProfileParameterValue) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *SearchProfileParameterValue) GetValue() isSearchProfileParameterValue_Value {
+	if x != nil {
+		return x.Value
+	}
+	return nil
+}
+
+func (x *SearchProfileParameterValue) GetScalarOrStructured() *structpb.Value {
+	if x != nil {
+		if x, ok := x.Value.(*SearchProfileParameterValue_ScalarOrStructured); ok {
+			return x.ScalarOrStructured
+		}
+	}
+	return nil
+}
+
+func (x *SearchProfileParameterValue) GetTypedVector() *TypedQueryVector {
+	if x != nil {
+		if x, ok := x.Value.(*SearchProfileParameterValue_TypedVector); ok {
+			return x.TypedVector
+		}
+	}
+	return nil
+}
+
+type isSearchProfileParameterValue_Value interface {
+	isSearchProfileParameterValue_Value()
+}
+
+type SearchProfileParameterValue_ScalarOrStructured struct {
+	ScalarOrStructured *structpb.Value `protobuf:"bytes,1,opt,name=scalar_or_structured,json=scalarOrStructured,proto3,oneof"`
+}
+
+type SearchProfileParameterValue_TypedVector struct {
+	TypedVector *TypedQueryVector `protobuf:"bytes,2,opt,name=typed_vector,json=typedVector,proto3,oneof"`
+}
+
+func (*SearchProfileParameterValue_ScalarOrStructured) isSearchProfileParameterValue_Value() {}
+
+func (*SearchProfileParameterValue_TypedVector) isSearchProfileParameterValue_Value() {}
+
+type ExecuteSearchProfileRequest struct {
+	state                  protoimpl.MessageState                  `protogen:"open.v1"`
+	Scope                  *v1.ResourceScope                       `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	ReadContext            *v1.ReadContext                         `protobuf:"bytes,2,opt,name=read_context,json=readContext,proto3" json:"read_context,omitempty"`
+	SearchProfileId        string                                  `protobuf:"bytes,3,opt,name=search_profile_id,json=searchProfileId,proto3" json:"search_profile_id,omitempty"`
+	SearchProfileVersionId string                                  `protobuf:"bytes,4,opt,name=search_profile_version_id,json=searchProfileVersionId,proto3" json:"search_profile_version_id,omitempty"`
+	Parameters             map[string]*SearchProfileParameterValue `protobuf:"bytes,5,rep,name=parameters,proto3" json:"parameters,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	RetrievalRequestId     string                                  `protobuf:"bytes,6,opt,name=retrieval_request_id,json=retrievalRequestId,proto3" json:"retrieval_request_id,omitempty"`
+	PageSize               uint32                                  `protobuf:"varint,7,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken              []byte                                  `protobuf:"bytes,8,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	ExecutionLimits        *v1.RetrievalExecutionLimits            `protobuf:"bytes,9,opt,name=execution_limits,json=executionLimits,proto3" json:"execution_limits,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ExecuteSearchProfileRequest) Reset() {
+	*x = ExecuteSearchProfileRequest{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecuteSearchProfileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecuteSearchProfileRequest) ProtoMessage() {}
+
+func (x *ExecuteSearchProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecuteSearchProfileRequest.ProtoReflect.Descriptor instead.
+func (*ExecuteSearchProfileRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ExecuteSearchProfileRequest) GetScope() *v1.ResourceScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *ExecuteSearchProfileRequest) GetReadContext() *v1.ReadContext {
+	if x != nil {
+		return x.ReadContext
+	}
+	return nil
+}
+
+func (x *ExecuteSearchProfileRequest) GetSearchProfileId() string {
+	if x != nil {
+		return x.SearchProfileId
+	}
+	return ""
+}
+
+func (x *ExecuteSearchProfileRequest) GetSearchProfileVersionId() string {
+	if x != nil {
+		return x.SearchProfileVersionId
+	}
+	return ""
+}
+
+func (x *ExecuteSearchProfileRequest) GetParameters() map[string]*SearchProfileParameterValue {
+	if x != nil {
+		return x.Parameters
+	}
+	return nil
+}
+
+func (x *ExecuteSearchProfileRequest) GetRetrievalRequestId() string {
+	if x != nil {
+		return x.RetrievalRequestId
+	}
+	return ""
+}
+
+func (x *ExecuteSearchProfileRequest) GetPageSize() uint32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ExecuteSearchProfileRequest) GetPageToken() []byte {
+	if x != nil {
+		return x.PageToken
+	}
+	return nil
+}
+
+func (x *ExecuteSearchProfileRequest) GetExecutionLimits() *v1.RetrievalExecutionLimits {
+	if x != nil {
+		return x.ExecutionLimits
+	}
+	return nil
+}
+
+type ExecuteSearchProfileResponse struct {
+	state                  protoimpl.MessageState           `protogen:"open.v1"`
+	Results                []*RetrievalResult               `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
+	ReadEvidence           *v1.RetrievalReadEvidence        `protobuf:"bytes,2,opt,name=read_evidence,json=readEvidence,proto3" json:"read_evidence,omitempty"`
+	ExecutionStatistics    *v1.RetrievalExecutionStatistics `protobuf:"bytes,3,opt,name=execution_statistics,json=executionStatistics,proto3" json:"execution_statistics,omitempty"`
+	NextPage               *RetrievalCursorEvidence         `protobuf:"bytes,4,opt,name=next_page,json=nextPage,proto3" json:"next_page,omitempty"`
+	SearchProfileId        string                           `protobuf:"bytes,5,opt,name=search_profile_id,json=searchProfileId,proto3" json:"search_profile_id,omitempty"`
+	SearchProfileVersionId string                           `protobuf:"bytes,6,opt,name=search_profile_version_id,json=searchProfileVersionId,proto3" json:"search_profile_version_id,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ExecuteSearchProfileResponse) Reset() {
+	*x = ExecuteSearchProfileResponse{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecuteSearchProfileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecuteSearchProfileResponse) ProtoMessage() {}
+
+func (x *ExecuteSearchProfileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecuteSearchProfileResponse.ProtoReflect.Descriptor instead.
+func (*ExecuteSearchProfileResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ExecuteSearchProfileResponse) GetResults() []*RetrievalResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+func (x *ExecuteSearchProfileResponse) GetReadEvidence() *v1.RetrievalReadEvidence {
+	if x != nil {
+		return x.ReadEvidence
+	}
+	return nil
+}
+
+func (x *ExecuteSearchProfileResponse) GetExecutionStatistics() *v1.RetrievalExecutionStatistics {
+	if x != nil {
+		return x.ExecutionStatistics
+	}
+	return nil
+}
+
+func (x *ExecuteSearchProfileResponse) GetNextPage() *RetrievalCursorEvidence {
+	if x != nil {
+		return x.NextPage
+	}
+	return nil
+}
+
+func (x *ExecuteSearchProfileResponse) GetSearchProfileId() string {
+	if x != nil {
+		return x.SearchProfileId
+	}
+	return ""
+}
+
+func (x *ExecuteSearchProfileResponse) GetSearchProfileVersionId() string {
+	if x != nil {
+		return x.SearchProfileVersionId
+	}
+	return ""
+}
+
+type ExplainSearchProfileRequest struct {
+	state                  protoimpl.MessageState                  `protogen:"open.v1"`
+	Scope                  *v1.ResourceScope                       `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	ReadContext            *v1.ReadContext                         `protobuf:"bytes,2,opt,name=read_context,json=readContext,proto3" json:"read_context,omitempty"`
+	SearchProfileId        string                                  `protobuf:"bytes,3,opt,name=search_profile_id,json=searchProfileId,proto3" json:"search_profile_id,omitempty"`
+	SearchProfileVersionId string                                  `protobuf:"bytes,4,opt,name=search_profile_version_id,json=searchProfileVersionId,proto3" json:"search_profile_version_id,omitempty"`
+	Parameters             map[string]*SearchProfileParameterValue `protobuf:"bytes,5,rep,name=parameters,proto3" json:"parameters,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	ExecutionLimits        *v1.RetrievalExecutionLimits            `protobuf:"bytes,6,opt,name=execution_limits,json=executionLimits,proto3" json:"execution_limits,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ExplainSearchProfileRequest) Reset() {
+	*x = ExplainSearchProfileRequest{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExplainSearchProfileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExplainSearchProfileRequest) ProtoMessage() {}
+
+func (x *ExplainSearchProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExplainSearchProfileRequest.ProtoReflect.Descriptor instead.
+func (*ExplainSearchProfileRequest) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ExplainSearchProfileRequest) GetScope() *v1.ResourceScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *ExplainSearchProfileRequest) GetReadContext() *v1.ReadContext {
+	if x != nil {
+		return x.ReadContext
+	}
+	return nil
+}
+
+func (x *ExplainSearchProfileRequest) GetSearchProfileId() string {
+	if x != nil {
+		return x.SearchProfileId
+	}
+	return ""
+}
+
+func (x *ExplainSearchProfileRequest) GetSearchProfileVersionId() string {
+	if x != nil {
+		return x.SearchProfileVersionId
+	}
+	return ""
+}
+
+func (x *ExplainSearchProfileRequest) GetParameters() map[string]*SearchProfileParameterValue {
+	if x != nil {
+		return x.Parameters
+	}
+	return nil
+}
+
+func (x *ExplainSearchProfileRequest) GetExecutionLimits() *v1.RetrievalExecutionLimits {
+	if x != nil {
+		return x.ExecutionLimits
+	}
+	return nil
+}
+
+type ExplainSearchProfileResponse struct {
+	state                                      protoimpl.MessageState            `protogen:"open.v1"`
+	Operators                                  []*RetrievalPlanOperator          `protobuf:"bytes,1,rep,name=operators,proto3" json:"operators,omitempty"`
+	Preconditions                              []*RetrievalExecutionPrecondition `protobuf:"bytes,2,rep,name=preconditions,proto3" json:"preconditions,omitempty"`
+	RequestedPolicy                            *v1.RetrievalPolicy               `protobuf:"bytes,3,opt,name=requested_policy,json=requestedPolicy,proto3" json:"requested_policy,omitempty"`
+	PlannedFallback                            v1.RetrievalFallback              `protobuf:"varint,4,opt,name=planned_fallback,json=plannedFallback,proto3,enum=mycel.common.v1.RetrievalFallback" json:"planned_fallback,omitempty"`
+	ProviderInvocationRequiredAtExecution      bool                              `protobuf:"varint,5,opt,name=provider_invocation_required_at_execution,json=providerInvocationRequiredAtExecution,proto3" json:"provider_invocation_required_at_execution,omitempty"`
+	ExecutableInSelectedTransaction            bool                              `protobuf:"varint,6,opt,name=executable_in_selected_transaction,json=executableInSelectedTransaction,proto3" json:"executable_in_selected_transaction,omitempty"`
+	ResolvedSearchProfileId                    string                            `protobuf:"bytes,7,opt,name=resolved_search_profile_id,json=resolvedSearchProfileId,proto3" json:"resolved_search_profile_id,omitempty"`
+	ResolvedSearchProfileVersionId             string                            `protobuf:"bytes,8,opt,name=resolved_search_profile_version_id,json=resolvedSearchProfileVersionId,proto3" json:"resolved_search_profile_version_id,omitempty"`
+	ResolvedSearchProfileStructuralFingerprint []byte                            `protobuf:"bytes,9,opt,name=resolved_search_profile_structural_fingerprint,json=resolvedSearchProfileStructuralFingerprint,proto3" json:"resolved_search_profile_structural_fingerprint,omitempty"`
+	ResolvedProfileDependencies                []*v1.ResolvedDependency          `protobuf:"bytes,10,rep,name=resolved_profile_dependencies,json=resolvedProfileDependencies,proto3" json:"resolved_profile_dependencies,omitempty"`
+	EffectiveExecutionLimits                   *v1.RetrievalExecutionLimits      `protobuf:"bytes,11,opt,name=effective_execution_limits,json=effectiveExecutionLimits,proto3" json:"effective_execution_limits,omitempty"`
+	unknownFields                              protoimpl.UnknownFields
+	sizeCache                                  protoimpl.SizeCache
+}
+
+func (x *ExplainSearchProfileResponse) Reset() {
+	*x = ExplainSearchProfileResponse{}
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExplainSearchProfileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExplainSearchProfileResponse) ProtoMessage() {}
+
+func (x *ExplainSearchProfileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_client_v1_retrieval_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExplainSearchProfileResponse.ProtoReflect.Descriptor instead.
+func (*ExplainSearchProfileResponse) Descriptor() ([]byte, []int) {
+	return file_mycel_client_v1_retrieval_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ExplainSearchProfileResponse) GetOperators() []*RetrievalPlanOperator {
+	if x != nil {
+		return x.Operators
+	}
+	return nil
+}
+
+func (x *ExplainSearchProfileResponse) GetPreconditions() []*RetrievalExecutionPrecondition {
+	if x != nil {
+		return x.Preconditions
+	}
+	return nil
+}
+
+func (x *ExplainSearchProfileResponse) GetRequestedPolicy() *v1.RetrievalPolicy {
+	if x != nil {
+		return x.RequestedPolicy
+	}
+	return nil
+}
+
+func (x *ExplainSearchProfileResponse) GetPlannedFallback() v1.RetrievalFallback {
+	if x != nil {
+		return x.PlannedFallback
+	}
+	return v1.RetrievalFallback(0)
+}
+
+func (x *ExplainSearchProfileResponse) GetProviderInvocationRequiredAtExecution() bool {
+	if x != nil {
+		return x.ProviderInvocationRequiredAtExecution
+	}
+	return false
+}
+
+func (x *ExplainSearchProfileResponse) GetExecutableInSelectedTransaction() bool {
+	if x != nil {
+		return x.ExecutableInSelectedTransaction
+	}
+	return false
+}
+
+func (x *ExplainSearchProfileResponse) GetResolvedSearchProfileId() string {
+	if x != nil {
+		return x.ResolvedSearchProfileId
+	}
+	return ""
+}
+
+func (x *ExplainSearchProfileResponse) GetResolvedSearchProfileVersionId() string {
+	if x != nil {
+		return x.ResolvedSearchProfileVersionId
+	}
+	return ""
+}
+
+func (x *ExplainSearchProfileResponse) GetResolvedSearchProfileStructuralFingerprint() []byte {
+	if x != nil {
+		return x.ResolvedSearchProfileStructuralFingerprint
+	}
+	return nil
+}
+
+func (x *ExplainSearchProfileResponse) GetResolvedProfileDependencies() []*v1.ResolvedDependency {
+	if x != nil {
+		return x.ResolvedProfileDependencies
+	}
+	return nil
+}
+
+func (x *ExplainSearchProfileResponse) GetEffectiveExecutionLimits() *v1.RetrievalExecutionLimits {
+	if x != nil {
+		return x.EffectiveExecutionLimits
+	}
+	return nil
+}
+
 var File_mycel_client_v1_retrieval_proto protoreflect.FileDescriptor
 
 const file_mycel_client_v1_retrieval_proto_rawDesc = "" +
 	"\n" +
-	"\x1fmycel/client/v1/retrieval.proto\x12\x0fmycel.client.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1dmycel/common/v1/catalog.proto\x1a\x1dmycel/common/v1/derived.proto\x1a\x1fmycel/common/v1/retrieval.proto\x1a\x1emycel/common/v1/revision.proto\"j\n" +
+	"\x1fmycel/client/v1/retrieval.proto\x12\x0fmycel.client.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1dmycel/common/v1/catalog.proto\x1a\x1dmycel/common/v1/derived.proto\x1a\x1dmycel/common/v1/lexical.proto\x1a\x1fmycel/common/v1/retrieval.proto\x1a\x1emycel/common/v1/revision.proto\"j\n" +
 	"\x10TypedQueryVector\x12*\n" +
 	"\x11embedding_type_id\x18\x01 \x01(\tR\x0fembeddingTypeId\x12*\n" +
 	"\x11vector_float32_le\x18\x02 \x01(\fR\x0fvectorFloat32Le\"\xc3\x01\n" +
@@ -1304,10 +3147,67 @@ const file_mycel_client_v1_retrieval_proto_rawDesc = "" +
 	"\x05limit\x18\x03 \x01(\rR\x05limit\x12(\n" +
 	"\rminimum_score\x18\x04 \x01(\x01H\x00R\fminimumScore\x88\x01\x01\x128\n" +
 	"\x06policy\x18\x05 \x01(\v2 .mycel.common.v1.RetrievalPolicyR\x06policyB\x10\n" +
-	"\x0e_minimum_score\"\\\n" +
+	"\x0e_minimum_score\"\xd9\x01\n" +
+	"\x19LexicalPopulationSelector\x12\x19\n" +
+	"\bindex_id\x18\x01 \x01(\tR\aindexId\x12(\n" +
+	"\x10index_version_id\x18\x02 \x01(\tR\x0eindexVersionId\x12%\n" +
+	"\x0eprojection_ids\x18\x03 \x03(\tR\rprojectionIds\x12P\n" +
+	"\x11eligible_entities\x18\x04 \x03(\v2#.mycel.client.v1.RetrievalEntityRefR\x10eligibleEntities\"\xfa\x02\n" +
+	"\x14LexicalRetrievalSpec\x12B\n" +
+	"\n" +
+	"expression\x18\x01 \x01(\v2\".mycel.common.v1.LexicalExpressionR\n" +
+	"expression\x12J\n" +
+	"\n" +
+	"population\x18\x02 \x01(\v2*.mycel.client.v1.LexicalPopulationSelectorR\n" +
+	"population\x12F\n" +
+	"\aranking\x18\x03 \x01(\v2,.mycel.common.v1.LexicalRankingConfigurationR\aranking\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\rR\x05limit\x12(\n" +
+	"\rminimum_score\x18\x05 \x01(\x01H\x00R\fminimumScore\x88\x01\x01\x128\n" +
+	"\x06policy\x18\x06 \x01(\v2 .mycel.common.v1.RetrievalPolicyR\x06policyB\x10\n" +
+	"\x0e_minimum_score\"\x9c\x02\n" +
+	"\x15ComposedRetrievalPath\x12\x17\n" +
+	"\apath_id\x18\x01 \x01(\tR\x06pathId\x12Z\n" +
+	"\x0efailure_policy\x18\x02 \x01(\x0e23.mycel.client.v1.ComposedRetrievalPathFailurePolicyR\rfailurePolicy\x12>\n" +
+	"\x06vector\x18\x03 \x01(\v2$.mycel.client.v1.VectorRetrievalSpecH\x00R\x06vector\x12A\n" +
+	"\alexical\x18\x04 \x01(\v2%.mycel.client.v1.LexicalRetrievalSpecH\x00R\alexicalB\v\n" +
+	"\tretrieval\"\xd2\x03\n" +
+	"\x1fComposedRetrievalGraphTraversal\x12!\n" +
+	"\ftraversal_id\x18\x01 \x01(\tR\vtraversalId\x12?\n" +
+	"\x04role\x18\x02 \x01(\x0e2+.mycel.client.v1.ComposedRetrievalGraphRoleR\x04role\x12$\n" +
+	"\x0einput_path_ids\x18\x03 \x03(\tR\finputPathIds\x12 \n" +
+	"\fedge_type_id\x18\x04 \x01(\tR\n" +
+	"edgeTypeId\x12N\n" +
+	"\tdirection\x18\x05 \x01(\x0e20.mycel.client.v1.ComposedRetrievalGraphDirectionR\tdirection\x12#\n" +
+	"\rminimum_depth\x18\x06 \x01(\rR\fminimumDepth\x12#\n" +
+	"\rmaximum_depth\x18\a \x01(\rR\fmaximumDepth\x12-\n" +
+	"\x13target_node_type_id\x18\b \x01(\tR\x10targetNodeTypeId\x12:\n" +
+	"\x19maximum_expanded_entities\x18\t \x01(\rR\x17maximumExpandedEntities\"\xae\x01\n" +
+	"\x1bComposedRetrievalProjection\x12J\n" +
+	"\x06target\x18\x01 \x01(\x0e22.mycel.client.v1.ComposedRetrievalProjectionTargetR\x06target\x12!\n" +
+	"\ftraversal_id\x18\x02 \x01(\tR\vtraversalId\x12 \n" +
+	"\vdeduplicate\x18\x03 \x01(\bR\vdeduplicate\"O\n" +
+	"\x1cComposedRetrievalFusionInput\x12\x17\n" +
+	"\apath_id\x18\x01 \x01(\tR\x06pathId\x12\x16\n" +
+	"\x06weight\x18\x02 \x01(\x01R\x06weight\"\xeb\x01\n" +
+	"\x17ComposedRetrievalFusion\x12O\n" +
+	"\talgorithm\x18\x01 \x01(\x0e21.mycel.client.v1.ComposedRetrievalFusionAlgorithmR\talgorithm\x128\n" +
+	"\x18reciprocal_rank_constant\x18\x02 \x01(\rR\x16reciprocalRankConstant\x12E\n" +
+	"\x06inputs\x18\x03 \x03(\v2-.mycel.client.v1.ComposedRetrievalFusionInputR\x06inputs\"\xe8\x03\n" +
+	"\x15ComposedRetrievalSpec\x12<\n" +
+	"\x05paths\x18\x01 \x03(\v2&.mycel.client.v1.ComposedRetrievalPathR\x05paths\x12[\n" +
+	"\x10graph_traversals\x18\x02 \x03(\v20.mycel.client.v1.ComposedRetrievalGraphTraversalR\x0fgraphTraversals\x12L\n" +
+	"\n" +
+	"projection\x18\x03 \x01(\v2,.mycel.client.v1.ComposedRetrievalProjectionR\n" +
+	"projection\x12@\n" +
+	"\x06fusion\x18\x04 \x01(\v2(.mycel.client.v1.ComposedRetrievalFusionR\x06fusion\x12\x14\n" +
+	"\x05limit\x18\x05 \x01(\rR\x05limit\x128\n" +
+	"\x06policy\x18\x06 \x01(\v2 .mycel.common.v1.RetrievalPolicyR\x06policy\x12T\n" +
+	"\x10execution_limits\x18\a \x01(\v2).mycel.common.v1.RetrievalExecutionLimitsR\x0fexecutionLimits\"\xe5\x01\n" +
 	"\rRetrievalSpec\x12>\n" +
-	"\x06vector\x18\x01 \x01(\v2$.mycel.client.v1.VectorRetrievalSpecH\x00R\x06vectorB\v\n" +
-	"\tretrieval\"\xbc\x02\n" +
+	"\x06vector\x18\x01 \x01(\v2$.mycel.client.v1.VectorRetrievalSpecH\x00R\x06vector\x12A\n" +
+	"\alexical\x18\x02 \x01(\v2%.mycel.client.v1.LexicalRetrievalSpecH\x00R\alexical\x12D\n" +
+	"\bcomposed\x18\x03 \x01(\v2&.mycel.client.v1.ComposedRetrievalSpecH\x00R\bcomposedB\v\n" +
+	"\tretrieval\"\x92\x03\n" +
 	"\x17ExecuteRetrievalRequest\x124\n" +
 	"\x05scope\x18\x01 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12?\n" +
 	"\fread_context\x18\x02 \x01(\v2\x1c.mycel.common.v1.ReadContextR\vreadContext\x12<\n" +
@@ -1315,7 +3215,8 @@ const file_mycel_client_v1_retrieval_proto_rawDesc = "" +
 	"\x14retrieval_request_id\x18\x04 \x01(\tR\x12retrievalRequestId\x12\x1b\n" +
 	"\tpage_size\x18\x05 \x01(\rR\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x06 \x01(\fR\tpageToken\"\xdd\x03\n" +
+	"page_token\x18\x06 \x01(\fR\tpageToken\x12T\n" +
+	"\x10execution_limits\x18\a \x01(\v2).mycel.common.v1.RetrievalExecutionLimitsR\x0fexecutionLimits\"\xdd\x03\n" +
 	"\x17VectorRetrievalEvidence\x12!\n" +
 	"\fembedding_id\x18\x01 \x01(\tR\vembeddingId\x12(\n" +
 	"\x10embedding_set_id\x18\x02 \x01(\tR\x0eembeddingSetId\x12E\n" +
@@ -1325,13 +3226,44 @@ const file_mycel_client_v1_retrieval_proto_rawDesc = "" +
 	"\x13index_generation_id\x18\x06 \x01(\tR\x11indexGenerationId\x125\n" +
 	"\x06metric\x18\a \x01(\x0e2\x1d.mycel.common.v1.VectorMetricR\x06metric\x12(\n" +
 	"\x10raw_metric_value\x18\b \x01(\x01R\x0erawMetricValue\x12X\n" +
-	"\x16raw_metric_orientation\x18\t \x01(\x0e2\".mycel.common.v1.MetricOrientationR\x14rawMetricOrientation\"\x85\x02\n" +
+	"\x16raw_metric_orientation\x18\t \x01(\x0e2\".mycel.common.v1.MetricOrientationR\x14rawMetricOrientation\"\xf6\x02\n" +
+	"\x18LexicalRetrievalEvidence\x12.\n" +
+	"\x13lexical_document_id\x18\x01 \x01(\tR\x11lexicalDocumentId\x12#\n" +
+	"\rprojection_id\x18\x02 \x01(\tR\fprojectionId\x12\x19\n" +
+	"\bindex_id\x18\x03 \x01(\tR\aindexId\x12(\n" +
+	"\x10index_version_id\x18\x04 \x01(\tR\x0eindexVersionId\x12.\n" +
+	"\x13index_generation_id\x18\x05 \x01(\tR\x11indexGenerationId\x12U\n" +
+	"\x11ranking_algorithm\x18\x06 \x01(\x0e2(.mycel.common.v1.LexicalRankingAlgorithmR\x10rankingAlgorithm\x129\n" +
+	"\x19matched_lexical_field_ids\x18\a \x03(\tR\x16matchedLexicalFieldIds\"\xb4\x01\n" +
+	"\x16RetrievalGraphEvidence\x12!\n" +
+	"\ftraversal_id\x18\x01 \x01(\tR\vtraversalId\x12?\n" +
+	"\x04role\x18\x02 \x01(\x0e2+.mycel.client.v1.ComposedRetrievalGraphRoleR\x04role\x12 \n" +
+	"\fedge_type_id\x18\x03 \x01(\tR\n" +
+	"edgeTypeId\x12\x14\n" +
+	"\x05depth\x18\x04 \x01(\rR\x05depth\"\x99\x04\n" +
+	"\x1bRetrievalResultPathEvidence\x12\x17\n" +
+	"\apath_id\x18\x01 \x01(\tR\x06pathId\x12#\n" +
+	"\roriginal_rank\x18\x02 \x01(\rR\foriginalRank\x12\x1b\n" +
+	"\traw_score\x18\x03 \x01(\x01R\brawScore\x12@\n" +
+	"\x1creciprocal_rank_contribution\x18\x04 \x01(\x01R\x1areciprocalRankContribution\x12H\n" +
+	"\rsource_entity\x18\x05 \x01(\v2#.mycel.client.v1.RetrievalEntityRefR\fsourceEntity\x12Q\n" +
+	"\x0fvector_evidence\x18\x06 \x01(\v2(.mycel.client.v1.VectorRetrievalEvidenceR\x0evectorEvidence\x12T\n" +
+	"\x10lexical_evidence\x18\a \x01(\v2).mycel.client.v1.LexicalRetrievalEvidenceR\x0flexicalEvidence\x12N\n" +
+	"\x0egraph_evidence\x18\b \x03(\v2'.mycel.client.v1.RetrievalGraphEvidenceR\rgraphEvidence\x12\x1a\n" +
+	"\bdegraded\x18\t \x01(\bR\bdegraded\"\xd8\x01\n" +
+	"\x17RetrievalFusionEvidence\x12O\n" +
+	"\talgorithm\x18\x01 \x01(\x0e21.mycel.client.v1.ComposedRetrievalFusionAlgorithmR\talgorithm\x128\n" +
+	"\x18reciprocal_rank_constant\x18\x02 \x01(\rR\x16reciprocalRankConstant\x122\n" +
+	"\x15contributing_path_ids\x18\x03 \x03(\tR\x13contributingPathIds\"\x81\x04\n" +
 	"\x0fRetrievalResult\x12;\n" +
 	"\x06entity\x18\x01 \x01(\v2#.mycel.client.v1.RetrievalEntityRefR\x06entity\x12\x14\n" +
 	"\x05score\x18\x02 \x01(\x01R\x05score\x12\x12\n" +
 	"\x04rank\x18\x03 \x01(\rR\x04rank\x128\n" +
 	"\tfreshness\x18\x04 \x01(\x0e2\x1a.mycel.common.v1.FreshnessR\tfreshness\x12Q\n" +
-	"\x0fvector_evidence\x18\x05 \x01(\v2(.mycel.client.v1.VectorRetrievalEvidenceR\x0evectorEvidence\"l\n" +
+	"\x0fvector_evidence\x18\x05 \x01(\v2(.mycel.client.v1.VectorRetrievalEvidenceR\x0evectorEvidence\x12T\n" +
+	"\x10lexical_evidence\x18\x06 \x01(\v2).mycel.client.v1.LexicalRetrievalEvidenceR\x0flexicalEvidence\x12Q\n" +
+	"\rpath_evidence\x18\a \x03(\v2,.mycel.client.v1.RetrievalResultPathEvidenceR\fpathEvidence\x12Q\n" +
+	"\x0ffusion_evidence\x18\b \x01(\v2(.mycel.client.v1.RetrievalFusionEvidenceR\x0efusionEvidence\"l\n" +
 	"\x17RetrievalCursorEvidence\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\fR\x05token\x12;\n" +
 	"\vexpire_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -1361,7 +3293,7 @@ const file_mycel_client_v1_retrieval_proto_rawDesc = "" +
 	"\x1eRetrievalExecutionPrecondition\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1c\n" +
-	"\tsatisfied\x18\x03 \x01(\bR\tsatisfied\"\x8b\x06\n" +
+	"\tsatisfied\x18\x03 \x01(\bR\tsatisfied\"\xc9\t\n" +
 	"\x18ExplainRetrievalResponse\x12D\n" +
 	"\toperators\x18\x01 \x03(\v2&.mycel.client.v1.RetrievalPlanOperatorR\toperators\x12U\n" +
 	"\rpreconditions\x18\x02 \x03(\v2/.mycel.client.v1.RetrievalExecutionPreconditionR\rpreconditions\x12K\n" +
@@ -1373,7 +3305,86 @@ const file_mycel_client_v1_retrieval_proto_rawDesc = "" +
 	"%resolved_inference_profile_version_id\x18\b \x01(\tR!resolvedInferenceProfileVersionId\x12X\n" +
 	")provider_invocation_required_at_execution\x18\t \x01(\bR%providerInvocationRequiredAtExecution\x12K\n" +
 	"\"executable_in_selected_transaction\x18\n" +
-	" \x01(\bR\x1fexecutableInSelectedTransaction*\xe2\x03\n" +
+	" \x01(\bR\x1fexecutableInSelectedTransaction\x12f\n" +
+	"\x18resolved_lexical_ranking\x18\v \x01(\v2,.mycel.common.v1.LexicalRankingConfigurationR\x16resolvedLexicalRanking\x12;\n" +
+	"\x1aresolved_search_profile_id\x18\f \x01(\tR\x17resolvedSearchProfileId\x12J\n" +
+	"\"resolved_search_profile_version_id\x18\r \x01(\tR\x1eresolvedSearchProfileVersionId\x12b\n" +
+	".resolved_search_profile_structural_fingerprint\x18\x0e \x01(\fR*resolvedSearchProfileStructuralFingerprint\x12g\n" +
+	"\x1dresolved_profile_dependencies\x18\x0f \x03(\v2#.mycel.common.v1.ResolvedDependencyR\x1bresolvedProfileDependencies\"\xba\x01\n" +
+	"\x1bSearchProfileParameterValue\x12J\n" +
+	"\x14scalar_or_structured\x18\x01 \x01(\v2\x16.google.protobuf.ValueH\x00R\x12scalarOrStructured\x12F\n" +
+	"\ftyped_vector\x18\x02 \x01(\v2!.mycel.client.v1.TypedQueryVectorH\x00R\vtypedVectorB\a\n" +
+	"\x05value\"\x8a\x05\n" +
+	"\x1bExecuteSearchProfileRequest\x124\n" +
+	"\x05scope\x18\x01 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12?\n" +
+	"\fread_context\x18\x02 \x01(\v2\x1c.mycel.common.v1.ReadContextR\vreadContext\x12*\n" +
+	"\x11search_profile_id\x18\x03 \x01(\tR\x0fsearchProfileId\x129\n" +
+	"\x19search_profile_version_id\x18\x04 \x01(\tR\x16searchProfileVersionId\x12\\\n" +
+	"\n" +
+	"parameters\x18\x05 \x03(\v2<.mycel.client.v1.ExecuteSearchProfileRequest.ParametersEntryR\n" +
+	"parameters\x120\n" +
+	"\x14retrieval_request_id\x18\x06 \x01(\tR\x12retrievalRequestId\x12\x1b\n" +
+	"\tpage_size\x18\a \x01(\rR\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\b \x01(\fR\tpageToken\x12T\n" +
+	"\x10execution_limits\x18\t \x01(\v2).mycel.common.v1.RetrievalExecutionLimitsR\x0fexecutionLimits\x1ak\n" +
+	"\x0fParametersEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12B\n" +
+	"\x05value\x18\x02 \x01(\v2,.mycel.client.v1.SearchProfileParameterValueR\x05value:\x028\x01\"\xb7\x03\n" +
+	"\x1cExecuteSearchProfileResponse\x12:\n" +
+	"\aresults\x18\x01 \x03(\v2 .mycel.client.v1.RetrievalResultR\aresults\x12K\n" +
+	"\rread_evidence\x18\x02 \x01(\v2&.mycel.common.v1.RetrievalReadEvidenceR\freadEvidence\x12`\n" +
+	"\x14execution_statistics\x18\x03 \x01(\v2-.mycel.common.v1.RetrievalExecutionStatisticsR\x13executionStatistics\x12E\n" +
+	"\tnext_page\x18\x04 \x01(\v2(.mycel.client.v1.RetrievalCursorEvidenceR\bnextPage\x12*\n" +
+	"\x11search_profile_id\x18\x05 \x01(\tR\x0fsearchProfileId\x129\n" +
+	"\x19search_profile_version_id\x18\x06 \x01(\tR\x16searchProfileVersionId\"\x9c\x04\n" +
+	"\x1bExplainSearchProfileRequest\x124\n" +
+	"\x05scope\x18\x01 \x01(\v2\x1e.mycel.common.v1.ResourceScopeR\x05scope\x12?\n" +
+	"\fread_context\x18\x02 \x01(\v2\x1c.mycel.common.v1.ReadContextR\vreadContext\x12*\n" +
+	"\x11search_profile_id\x18\x03 \x01(\tR\x0fsearchProfileId\x129\n" +
+	"\x19search_profile_version_id\x18\x04 \x01(\tR\x16searchProfileVersionId\x12\\\n" +
+	"\n" +
+	"parameters\x18\x05 \x03(\v2<.mycel.client.v1.ExplainSearchProfileRequest.ParametersEntryR\n" +
+	"parameters\x12T\n" +
+	"\x10execution_limits\x18\x06 \x01(\v2).mycel.common.v1.RetrievalExecutionLimitsR\x0fexecutionLimits\x1ak\n" +
+	"\x0fParametersEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12B\n" +
+	"\x05value\x18\x02 \x01(\v2,.mycel.client.v1.SearchProfileParameterValueR\x05value:\x028\x01\"\xbd\a\n" +
+	"\x1cExplainSearchProfileResponse\x12D\n" +
+	"\toperators\x18\x01 \x03(\v2&.mycel.client.v1.RetrievalPlanOperatorR\toperators\x12U\n" +
+	"\rpreconditions\x18\x02 \x03(\v2/.mycel.client.v1.RetrievalExecutionPreconditionR\rpreconditions\x12K\n" +
+	"\x10requested_policy\x18\x03 \x01(\v2 .mycel.common.v1.RetrievalPolicyR\x0frequestedPolicy\x12M\n" +
+	"\x10planned_fallback\x18\x04 \x01(\x0e2\".mycel.common.v1.RetrievalFallbackR\x0fplannedFallback\x12X\n" +
+	")provider_invocation_required_at_execution\x18\x05 \x01(\bR%providerInvocationRequiredAtExecution\x12K\n" +
+	"\"executable_in_selected_transaction\x18\x06 \x01(\bR\x1fexecutableInSelectedTransaction\x12;\n" +
+	"\x1aresolved_search_profile_id\x18\a \x01(\tR\x17resolvedSearchProfileId\x12J\n" +
+	"\"resolved_search_profile_version_id\x18\b \x01(\tR\x1eresolvedSearchProfileVersionId\x12b\n" +
+	".resolved_search_profile_structural_fingerprint\x18\t \x01(\fR*resolvedSearchProfileStructuralFingerprint\x12g\n" +
+	"\x1dresolved_profile_dependencies\x18\n" +
+	" \x03(\v2#.mycel.common.v1.ResolvedDependencyR\x1bresolvedProfileDependencies\x12g\n" +
+	"\x1aeffective_execution_limits\x18\v \x01(\v2).mycel.common.v1.RetrievalExecutionLimitsR\x18effectiveExecutionLimits*\xcf\x01\n" +
+	"\"ComposedRetrievalPathFailurePolicy\x126\n" +
+	"2COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_UNSPECIFIED\x10\x00\x123\n" +
+	"/COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_REQUIRED\x10\x01\x12<\n" +
+	"8COMPOSED_RETRIEVAL_PATH_FAILURE_POLICY_ALLOW_DEGRADATION\x10\x02*\x81\x02\n" +
+	"\x1aComposedRetrievalGraphRole\x12-\n" +
+	")COMPOSED_RETRIEVAL_GRAPH_ROLE_UNSPECIFIED\x10\x00\x12,\n" +
+	"(COMPOSED_RETRIEVAL_GRAPH_ROLE_CONSTRAINT\x10\x01\x12+\n" +
+	"'COMPOSED_RETRIEVAL_GRAPH_ROLE_DISCOVERY\x10\x02\x12+\n" +
+	"'COMPOSED_RETRIEVAL_GRAPH_ROLE_EXPANSION\x10\x03\x12,\n" +
+	"(COMPOSED_RETRIEVAL_GRAPH_ROLE_REFINEMENT\x10\x04*\xea\x01\n" +
+	"\x1fComposedRetrievalGraphDirection\x122\n" +
+	".COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNSPECIFIED\x10\x00\x12/\n" +
+	"+COMPOSED_RETRIEVAL_GRAPH_DIRECTION_OUTGOING\x10\x01\x12/\n" +
+	"+COMPOSED_RETRIEVAL_GRAPH_DIRECTION_INCOMING\x10\x02\x121\n" +
+	"-COMPOSED_RETRIEVAL_GRAPH_DIRECTION_UNDIRECTED\x10\x03*\xcd\x01\n" +
+	"!ComposedRetrievalProjectionTarget\x124\n" +
+	"0COMPOSED_RETRIEVAL_PROJECTION_TARGET_UNSPECIFIED\x10\x00\x127\n" +
+	"3COMPOSED_RETRIEVAL_PROJECTION_TARGET_MATCHED_ENTITY\x10\x01\x129\n" +
+	"5COMPOSED_RETRIEVAL_PROJECTION_TARGET_TRAVERSAL_TARGET\x10\x02*\x99\x01\n" +
+	" ComposedRetrievalFusionAlgorithm\x123\n" +
+	"/COMPOSED_RETRIEVAL_FUSION_ALGORITHM_UNSPECIFIED\x10\x00\x12@\n" +
+	"<COMPOSED_RETRIEVAL_FUSION_ALGORITHM_WEIGHTED_RECIPROCAL_RANK\x10\x01*\xdf\t\n" +
 	"\x19RetrievalPlanOperatorKind\x12,\n" +
 	"(RETRIEVAL_PLAN_OPERATOR_KIND_UNSPECIFIED\x10\x00\x128\n" +
 	"4RETRIEVAL_PLAN_OPERATOR_KIND_RESOLVE_QUERY_EMBEDDING\x10\x01\x123\n" +
@@ -1383,10 +3394,27 @@ const file_mycel_client_v1_retrieval_proto_rawDesc = "" +
 	"*RETRIEVAL_PLAN_OPERATOR_KIND_VECTOR_RERANK\x10\x05\x121\n" +
 	"-RETRIEVAL_PLAN_OPERATOR_KIND_CANDIDATE_FILTER\x10\x06\x121\n" +
 	"-RETRIEVAL_PLAN_OPERATOR_KIND_ENTITY_AGGREGATE\x10\a\x12&\n" +
-	"\"RETRIEVAL_PLAN_OPERATOR_KIND_TOP_K\x10\b2\xe4\x01\n" +
+	"\"RETRIEVAL_PLAN_OPERATOR_KIND_TOP_K\x10\b\x122\n" +
+	".RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_TERM_SCAN\x10\t\x128\n" +
+	"4RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_DICTIONARY_SCAN\x10\n" +
+	"\x12:\n" +
+	"6RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_INTERSECT\x10\v\x126\n" +
+	"2RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_UNION\x10\f\x12;\n" +
+	"7RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_POSTING_DIFFERENCE\x10\r\x125\n" +
+	"1RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_PHRASE_MATCH\x10\x0e\x12.\n" +
+	"*RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_SCORE\x10\x0f\x123\n" +
+	"/RETRIEVAL_PLAN_OPERATOR_KIND_LEXICAL_DELTA_SCAN\x10\x10\x121\n" +
+	"-RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_CONSTRAINT\x10\x11\x120\n" +
+	",RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_DISCOVERY\x10\x12\x120\n" +
+	",RETRIEVAL_PLAN_OPERATOR_KIND_GRAPH_EXPANSION\x10\x13\x122\n" +
+	".RETRIEVAL_PLAN_OPERATOR_KIND_RESULT_PROJECTION\x10\x14\x123\n" +
+	"/RETRIEVAL_PLAN_OPERATOR_KIND_PATH_DEDUPLICATION\x10\x15\x12@\n" +
+	"<RETRIEVAL_PLAN_OPERATOR_KIND_WEIGHTED_RECIPROCAL_RANK_FUSION\x10\x162\xce\x03\n" +
 	"\x10RetrievalService\x12g\n" +
 	"\x10ExecuteRetrieval\x12(.mycel.client.v1.ExecuteRetrievalRequest\x1a).mycel.client.v1.ExecuteRetrievalResponse\x12g\n" +
-	"\x10ExplainRetrieval\x12(.mycel.client.v1.ExplainRetrievalRequest\x1a).mycel.client.v1.ExplainRetrievalResponseB\xc4\x01\n" +
+	"\x10ExplainRetrieval\x12(.mycel.client.v1.ExplainRetrievalRequest\x1a).mycel.client.v1.ExplainRetrievalResponse\x12s\n" +
+	"\x14ExecuteSearchProfile\x12,.mycel.client.v1.ExecuteSearchProfileRequest\x1a-.mycel.client.v1.ExecuteSearchProfileResponse\x12s\n" +
+	"\x14ExplainSearchProfile\x12,.mycel.client.v1.ExplainSearchProfileRequest\x1a-.mycel.client.v1.ExplainSearchProfileResponseB\xc4\x01\n" +
 	"\x13com.mycel.client.v1B\x0eRetrievalProtoP\x01Z?github.com/myceldb/mycel-go-sdk/gen/go/mycel/client/v1;clientv1\xa2\x02\x03MCX\xaa\x02\x0fMycel.Client.V1\xca\x02\x0fMycel\\Client\\V1\xe2\x02\x1bMycel\\Client\\V1\\GPBMetadata\xea\x02\x11Mycel::Client::V1b\x06proto3"
 
 var (
@@ -1401,79 +3429,169 @@ func file_mycel_client_v1_retrieval_proto_rawDescGZIP() []byte {
 	return file_mycel_client_v1_retrieval_proto_rawDescData
 }
 
-var file_mycel_client_v1_retrieval_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_mycel_client_v1_retrieval_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_mycel_client_v1_retrieval_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
+var file_mycel_client_v1_retrieval_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
 var file_mycel_client_v1_retrieval_proto_goTypes = []any{
-	(RetrievalPlanOperatorKind)(0),          // 0: mycel.client.v1.RetrievalPlanOperatorKind
-	(*TypedQueryVector)(nil),                // 1: mycel.client.v1.TypedQueryVector
-	(*NaturalLanguageVectorQuery)(nil),      // 2: mycel.client.v1.NaturalLanguageVectorQuery
-	(*VectorQueryInput)(nil),                // 3: mycel.client.v1.VectorQueryInput
-	(*RetrievalEntityRef)(nil),              // 4: mycel.client.v1.RetrievalEntityRef
-	(*VectorPopulationSelector)(nil),        // 5: mycel.client.v1.VectorPopulationSelector
-	(*VectorRetrievalSpec)(nil),             // 6: mycel.client.v1.VectorRetrievalSpec
-	(*RetrievalSpec)(nil),                   // 7: mycel.client.v1.RetrievalSpec
-	(*ExecuteRetrievalRequest)(nil),         // 8: mycel.client.v1.ExecuteRetrievalRequest
-	(*VectorRetrievalEvidence)(nil),         // 9: mycel.client.v1.VectorRetrievalEvidence
-	(*RetrievalResult)(nil),                 // 10: mycel.client.v1.RetrievalResult
-	(*RetrievalCursorEvidence)(nil),         // 11: mycel.client.v1.RetrievalCursorEvidence
-	(*ExecuteRetrievalResponse)(nil),        // 12: mycel.client.v1.ExecuteRetrievalResponse
-	(*ExplainRetrievalRequest)(nil),         // 13: mycel.client.v1.ExplainRetrievalRequest
-	(*RetrievalPlanOperator)(nil),           // 14: mycel.client.v1.RetrievalPlanOperator
-	(*RetrievalExecutionPrecondition)(nil),  // 15: mycel.client.v1.RetrievalExecutionPrecondition
-	(*ExplainRetrievalResponse)(nil),        // 16: mycel.client.v1.ExplainRetrievalResponse
-	nil,                                     // 17: mycel.client.v1.RetrievalPlanOperator.PropertiesEntry
-	(v1.EntityKind)(0),                      // 18: mycel.common.v1.EntityKind
-	(*v1.RetrievalPolicy)(nil),              // 19: mycel.common.v1.RetrievalPolicy
-	(*v1.ResourceScope)(nil),                // 20: mycel.common.v1.ResourceScope
-	(*v1.ReadContext)(nil),                  // 21: mycel.common.v1.ReadContext
-	(v1.VectorMetric)(0),                    // 22: mycel.common.v1.VectorMetric
-	(v1.MetricOrientation)(0),               // 23: mycel.common.v1.MetricOrientation
-	(v1.Freshness)(0),                       // 24: mycel.common.v1.Freshness
-	(*timestamppb.Timestamp)(nil),           // 25: google.protobuf.Timestamp
-	(*v1.RetrievalReadEvidence)(nil),        // 26: mycel.common.v1.RetrievalReadEvidence
-	(*v1.RetrievalExecutionStatistics)(nil), // 27: mycel.common.v1.RetrievalExecutionStatistics
-	(v1.RetrievalFallback)(0),               // 28: mycel.common.v1.RetrievalFallback
+	(ComposedRetrievalPathFailurePolicy)(0), // 0: mycel.client.v1.ComposedRetrievalPathFailurePolicy
+	(ComposedRetrievalGraphRole)(0),         // 1: mycel.client.v1.ComposedRetrievalGraphRole
+	(ComposedRetrievalGraphDirection)(0),    // 2: mycel.client.v1.ComposedRetrievalGraphDirection
+	(ComposedRetrievalProjectionTarget)(0),  // 3: mycel.client.v1.ComposedRetrievalProjectionTarget
+	(ComposedRetrievalFusionAlgorithm)(0),   // 4: mycel.client.v1.ComposedRetrievalFusionAlgorithm
+	(RetrievalPlanOperatorKind)(0),          // 5: mycel.client.v1.RetrievalPlanOperatorKind
+	(*TypedQueryVector)(nil),                // 6: mycel.client.v1.TypedQueryVector
+	(*NaturalLanguageVectorQuery)(nil),      // 7: mycel.client.v1.NaturalLanguageVectorQuery
+	(*VectorQueryInput)(nil),                // 8: mycel.client.v1.VectorQueryInput
+	(*RetrievalEntityRef)(nil),              // 9: mycel.client.v1.RetrievalEntityRef
+	(*VectorPopulationSelector)(nil),        // 10: mycel.client.v1.VectorPopulationSelector
+	(*VectorRetrievalSpec)(nil),             // 11: mycel.client.v1.VectorRetrievalSpec
+	(*LexicalPopulationSelector)(nil),       // 12: mycel.client.v1.LexicalPopulationSelector
+	(*LexicalRetrievalSpec)(nil),            // 13: mycel.client.v1.LexicalRetrievalSpec
+	(*ComposedRetrievalPath)(nil),           // 14: mycel.client.v1.ComposedRetrievalPath
+	(*ComposedRetrievalGraphTraversal)(nil), // 15: mycel.client.v1.ComposedRetrievalGraphTraversal
+	(*ComposedRetrievalProjection)(nil),     // 16: mycel.client.v1.ComposedRetrievalProjection
+	(*ComposedRetrievalFusionInput)(nil),    // 17: mycel.client.v1.ComposedRetrievalFusionInput
+	(*ComposedRetrievalFusion)(nil),         // 18: mycel.client.v1.ComposedRetrievalFusion
+	(*ComposedRetrievalSpec)(nil),           // 19: mycel.client.v1.ComposedRetrievalSpec
+	(*RetrievalSpec)(nil),                   // 20: mycel.client.v1.RetrievalSpec
+	(*ExecuteRetrievalRequest)(nil),         // 21: mycel.client.v1.ExecuteRetrievalRequest
+	(*VectorRetrievalEvidence)(nil),         // 22: mycel.client.v1.VectorRetrievalEvidence
+	(*LexicalRetrievalEvidence)(nil),        // 23: mycel.client.v1.LexicalRetrievalEvidence
+	(*RetrievalGraphEvidence)(nil),          // 24: mycel.client.v1.RetrievalGraphEvidence
+	(*RetrievalResultPathEvidence)(nil),     // 25: mycel.client.v1.RetrievalResultPathEvidence
+	(*RetrievalFusionEvidence)(nil),         // 26: mycel.client.v1.RetrievalFusionEvidence
+	(*RetrievalResult)(nil),                 // 27: mycel.client.v1.RetrievalResult
+	(*RetrievalCursorEvidence)(nil),         // 28: mycel.client.v1.RetrievalCursorEvidence
+	(*ExecuteRetrievalResponse)(nil),        // 29: mycel.client.v1.ExecuteRetrievalResponse
+	(*ExplainRetrievalRequest)(nil),         // 30: mycel.client.v1.ExplainRetrievalRequest
+	(*RetrievalPlanOperator)(nil),           // 31: mycel.client.v1.RetrievalPlanOperator
+	(*RetrievalExecutionPrecondition)(nil),  // 32: mycel.client.v1.RetrievalExecutionPrecondition
+	(*ExplainRetrievalResponse)(nil),        // 33: mycel.client.v1.ExplainRetrievalResponse
+	(*SearchProfileParameterValue)(nil),     // 34: mycel.client.v1.SearchProfileParameterValue
+	(*ExecuteSearchProfileRequest)(nil),     // 35: mycel.client.v1.ExecuteSearchProfileRequest
+	(*ExecuteSearchProfileResponse)(nil),    // 36: mycel.client.v1.ExecuteSearchProfileResponse
+	(*ExplainSearchProfileRequest)(nil),     // 37: mycel.client.v1.ExplainSearchProfileRequest
+	(*ExplainSearchProfileResponse)(nil),    // 38: mycel.client.v1.ExplainSearchProfileResponse
+	nil,                                     // 39: mycel.client.v1.RetrievalPlanOperator.PropertiesEntry
+	nil,                                     // 40: mycel.client.v1.ExecuteSearchProfileRequest.ParametersEntry
+	nil,                                     // 41: mycel.client.v1.ExplainSearchProfileRequest.ParametersEntry
+	(v1.EntityKind)(0),                      // 42: mycel.common.v1.EntityKind
+	(*v1.RetrievalPolicy)(nil),              // 43: mycel.common.v1.RetrievalPolicy
+	(*v1.LexicalExpression)(nil),            // 44: mycel.common.v1.LexicalExpression
+	(*v1.LexicalRankingConfiguration)(nil),  // 45: mycel.common.v1.LexicalRankingConfiguration
+	(*v1.RetrievalExecutionLimits)(nil),     // 46: mycel.common.v1.RetrievalExecutionLimits
+	(*v1.ResourceScope)(nil),                // 47: mycel.common.v1.ResourceScope
+	(*v1.ReadContext)(nil),                  // 48: mycel.common.v1.ReadContext
+	(v1.VectorMetric)(0),                    // 49: mycel.common.v1.VectorMetric
+	(v1.MetricOrientation)(0),               // 50: mycel.common.v1.MetricOrientation
+	(v1.LexicalRankingAlgorithm)(0),         // 51: mycel.common.v1.LexicalRankingAlgorithm
+	(v1.Freshness)(0),                       // 52: mycel.common.v1.Freshness
+	(*timestamppb.Timestamp)(nil),           // 53: google.protobuf.Timestamp
+	(*v1.RetrievalReadEvidence)(nil),        // 54: mycel.common.v1.RetrievalReadEvidence
+	(*v1.RetrievalExecutionStatistics)(nil), // 55: mycel.common.v1.RetrievalExecutionStatistics
+	(v1.RetrievalFallback)(0),               // 56: mycel.common.v1.RetrievalFallback
+	(*v1.ResolvedDependency)(nil),           // 57: mycel.common.v1.ResolvedDependency
+	(*structpb.Value)(nil),                  // 58: google.protobuf.Value
 }
 var file_mycel_client_v1_retrieval_proto_depIdxs = []int32{
-	2,  // 0: mycel.client.v1.VectorQueryInput.text:type_name -> mycel.client.v1.NaturalLanguageVectorQuery
-	1,  // 1: mycel.client.v1.VectorQueryInput.typed_vector:type_name -> mycel.client.v1.TypedQueryVector
-	18, // 2: mycel.client.v1.RetrievalEntityRef.entity_kind:type_name -> mycel.common.v1.EntityKind
-	4,  // 3: mycel.client.v1.VectorPopulationSelector.eligible_entities:type_name -> mycel.client.v1.RetrievalEntityRef
-	3,  // 4: mycel.client.v1.VectorRetrievalSpec.query:type_name -> mycel.client.v1.VectorQueryInput
-	5,  // 5: mycel.client.v1.VectorRetrievalSpec.population:type_name -> mycel.client.v1.VectorPopulationSelector
-	19, // 6: mycel.client.v1.VectorRetrievalSpec.policy:type_name -> mycel.common.v1.RetrievalPolicy
-	6,  // 7: mycel.client.v1.RetrievalSpec.vector:type_name -> mycel.client.v1.VectorRetrievalSpec
-	20, // 8: mycel.client.v1.ExecuteRetrievalRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	21, // 9: mycel.client.v1.ExecuteRetrievalRequest.read_context:type_name -> mycel.common.v1.ReadContext
-	7,  // 10: mycel.client.v1.ExecuteRetrievalRequest.retrieval:type_name -> mycel.client.v1.RetrievalSpec
-	22, // 11: mycel.client.v1.VectorRetrievalEvidence.metric:type_name -> mycel.common.v1.VectorMetric
-	23, // 12: mycel.client.v1.VectorRetrievalEvidence.raw_metric_orientation:type_name -> mycel.common.v1.MetricOrientation
-	4,  // 13: mycel.client.v1.RetrievalResult.entity:type_name -> mycel.client.v1.RetrievalEntityRef
-	24, // 14: mycel.client.v1.RetrievalResult.freshness:type_name -> mycel.common.v1.Freshness
-	9,  // 15: mycel.client.v1.RetrievalResult.vector_evidence:type_name -> mycel.client.v1.VectorRetrievalEvidence
-	25, // 16: mycel.client.v1.RetrievalCursorEvidence.expire_time:type_name -> google.protobuf.Timestamp
-	10, // 17: mycel.client.v1.ExecuteRetrievalResponse.results:type_name -> mycel.client.v1.RetrievalResult
-	26, // 18: mycel.client.v1.ExecuteRetrievalResponse.read_evidence:type_name -> mycel.common.v1.RetrievalReadEvidence
-	27, // 19: mycel.client.v1.ExecuteRetrievalResponse.execution_statistics:type_name -> mycel.common.v1.RetrievalExecutionStatistics
-	11, // 20: mycel.client.v1.ExecuteRetrievalResponse.next_page:type_name -> mycel.client.v1.RetrievalCursorEvidence
-	20, // 21: mycel.client.v1.ExplainRetrievalRequest.scope:type_name -> mycel.common.v1.ResourceScope
-	21, // 22: mycel.client.v1.ExplainRetrievalRequest.read_context:type_name -> mycel.common.v1.ReadContext
-	7,  // 23: mycel.client.v1.ExplainRetrievalRequest.retrieval:type_name -> mycel.client.v1.RetrievalSpec
-	0,  // 24: mycel.client.v1.RetrievalPlanOperator.kind:type_name -> mycel.client.v1.RetrievalPlanOperatorKind
-	17, // 25: mycel.client.v1.RetrievalPlanOperator.properties:type_name -> mycel.client.v1.RetrievalPlanOperator.PropertiesEntry
-	14, // 26: mycel.client.v1.ExplainRetrievalResponse.operators:type_name -> mycel.client.v1.RetrievalPlanOperator
-	15, // 27: mycel.client.v1.ExplainRetrievalResponse.preconditions:type_name -> mycel.client.v1.RetrievalExecutionPrecondition
-	19, // 28: mycel.client.v1.ExplainRetrievalResponse.requested_policy:type_name -> mycel.common.v1.RetrievalPolicy
-	28, // 29: mycel.client.v1.ExplainRetrievalResponse.planned_fallback:type_name -> mycel.common.v1.RetrievalFallback
-	8,  // 30: mycel.client.v1.RetrievalService.ExecuteRetrieval:input_type -> mycel.client.v1.ExecuteRetrievalRequest
-	13, // 31: mycel.client.v1.RetrievalService.ExplainRetrieval:input_type -> mycel.client.v1.ExplainRetrievalRequest
-	12, // 32: mycel.client.v1.RetrievalService.ExecuteRetrieval:output_type -> mycel.client.v1.ExecuteRetrievalResponse
-	16, // 33: mycel.client.v1.RetrievalService.ExplainRetrieval:output_type -> mycel.client.v1.ExplainRetrievalResponse
-	32, // [32:34] is the sub-list for method output_type
-	30, // [30:32] is the sub-list for method input_type
-	30, // [30:30] is the sub-list for extension type_name
-	30, // [30:30] is the sub-list for extension extendee
-	0,  // [0:30] is the sub-list for field type_name
+	7,  // 0: mycel.client.v1.VectorQueryInput.text:type_name -> mycel.client.v1.NaturalLanguageVectorQuery
+	6,  // 1: mycel.client.v1.VectorQueryInput.typed_vector:type_name -> mycel.client.v1.TypedQueryVector
+	42, // 2: mycel.client.v1.RetrievalEntityRef.entity_kind:type_name -> mycel.common.v1.EntityKind
+	9,  // 3: mycel.client.v1.VectorPopulationSelector.eligible_entities:type_name -> mycel.client.v1.RetrievalEntityRef
+	8,  // 4: mycel.client.v1.VectorRetrievalSpec.query:type_name -> mycel.client.v1.VectorQueryInput
+	10, // 5: mycel.client.v1.VectorRetrievalSpec.population:type_name -> mycel.client.v1.VectorPopulationSelector
+	43, // 6: mycel.client.v1.VectorRetrievalSpec.policy:type_name -> mycel.common.v1.RetrievalPolicy
+	9,  // 7: mycel.client.v1.LexicalPopulationSelector.eligible_entities:type_name -> mycel.client.v1.RetrievalEntityRef
+	44, // 8: mycel.client.v1.LexicalRetrievalSpec.expression:type_name -> mycel.common.v1.LexicalExpression
+	12, // 9: mycel.client.v1.LexicalRetrievalSpec.population:type_name -> mycel.client.v1.LexicalPopulationSelector
+	45, // 10: mycel.client.v1.LexicalRetrievalSpec.ranking:type_name -> mycel.common.v1.LexicalRankingConfiguration
+	43, // 11: mycel.client.v1.LexicalRetrievalSpec.policy:type_name -> mycel.common.v1.RetrievalPolicy
+	0,  // 12: mycel.client.v1.ComposedRetrievalPath.failure_policy:type_name -> mycel.client.v1.ComposedRetrievalPathFailurePolicy
+	11, // 13: mycel.client.v1.ComposedRetrievalPath.vector:type_name -> mycel.client.v1.VectorRetrievalSpec
+	13, // 14: mycel.client.v1.ComposedRetrievalPath.lexical:type_name -> mycel.client.v1.LexicalRetrievalSpec
+	1,  // 15: mycel.client.v1.ComposedRetrievalGraphTraversal.role:type_name -> mycel.client.v1.ComposedRetrievalGraphRole
+	2,  // 16: mycel.client.v1.ComposedRetrievalGraphTraversal.direction:type_name -> mycel.client.v1.ComposedRetrievalGraphDirection
+	3,  // 17: mycel.client.v1.ComposedRetrievalProjection.target:type_name -> mycel.client.v1.ComposedRetrievalProjectionTarget
+	4,  // 18: mycel.client.v1.ComposedRetrievalFusion.algorithm:type_name -> mycel.client.v1.ComposedRetrievalFusionAlgorithm
+	17, // 19: mycel.client.v1.ComposedRetrievalFusion.inputs:type_name -> mycel.client.v1.ComposedRetrievalFusionInput
+	14, // 20: mycel.client.v1.ComposedRetrievalSpec.paths:type_name -> mycel.client.v1.ComposedRetrievalPath
+	15, // 21: mycel.client.v1.ComposedRetrievalSpec.graph_traversals:type_name -> mycel.client.v1.ComposedRetrievalGraphTraversal
+	16, // 22: mycel.client.v1.ComposedRetrievalSpec.projection:type_name -> mycel.client.v1.ComposedRetrievalProjection
+	18, // 23: mycel.client.v1.ComposedRetrievalSpec.fusion:type_name -> mycel.client.v1.ComposedRetrievalFusion
+	43, // 24: mycel.client.v1.ComposedRetrievalSpec.policy:type_name -> mycel.common.v1.RetrievalPolicy
+	46, // 25: mycel.client.v1.ComposedRetrievalSpec.execution_limits:type_name -> mycel.common.v1.RetrievalExecutionLimits
+	11, // 26: mycel.client.v1.RetrievalSpec.vector:type_name -> mycel.client.v1.VectorRetrievalSpec
+	13, // 27: mycel.client.v1.RetrievalSpec.lexical:type_name -> mycel.client.v1.LexicalRetrievalSpec
+	19, // 28: mycel.client.v1.RetrievalSpec.composed:type_name -> mycel.client.v1.ComposedRetrievalSpec
+	47, // 29: mycel.client.v1.ExecuteRetrievalRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	48, // 30: mycel.client.v1.ExecuteRetrievalRequest.read_context:type_name -> mycel.common.v1.ReadContext
+	20, // 31: mycel.client.v1.ExecuteRetrievalRequest.retrieval:type_name -> mycel.client.v1.RetrievalSpec
+	46, // 32: mycel.client.v1.ExecuteRetrievalRequest.execution_limits:type_name -> mycel.common.v1.RetrievalExecutionLimits
+	49, // 33: mycel.client.v1.VectorRetrievalEvidence.metric:type_name -> mycel.common.v1.VectorMetric
+	50, // 34: mycel.client.v1.VectorRetrievalEvidence.raw_metric_orientation:type_name -> mycel.common.v1.MetricOrientation
+	51, // 35: mycel.client.v1.LexicalRetrievalEvidence.ranking_algorithm:type_name -> mycel.common.v1.LexicalRankingAlgorithm
+	1,  // 36: mycel.client.v1.RetrievalGraphEvidence.role:type_name -> mycel.client.v1.ComposedRetrievalGraphRole
+	9,  // 37: mycel.client.v1.RetrievalResultPathEvidence.source_entity:type_name -> mycel.client.v1.RetrievalEntityRef
+	22, // 38: mycel.client.v1.RetrievalResultPathEvidence.vector_evidence:type_name -> mycel.client.v1.VectorRetrievalEvidence
+	23, // 39: mycel.client.v1.RetrievalResultPathEvidence.lexical_evidence:type_name -> mycel.client.v1.LexicalRetrievalEvidence
+	24, // 40: mycel.client.v1.RetrievalResultPathEvidence.graph_evidence:type_name -> mycel.client.v1.RetrievalGraphEvidence
+	4,  // 41: mycel.client.v1.RetrievalFusionEvidence.algorithm:type_name -> mycel.client.v1.ComposedRetrievalFusionAlgorithm
+	9,  // 42: mycel.client.v1.RetrievalResult.entity:type_name -> mycel.client.v1.RetrievalEntityRef
+	52, // 43: mycel.client.v1.RetrievalResult.freshness:type_name -> mycel.common.v1.Freshness
+	22, // 44: mycel.client.v1.RetrievalResult.vector_evidence:type_name -> mycel.client.v1.VectorRetrievalEvidence
+	23, // 45: mycel.client.v1.RetrievalResult.lexical_evidence:type_name -> mycel.client.v1.LexicalRetrievalEvidence
+	25, // 46: mycel.client.v1.RetrievalResult.path_evidence:type_name -> mycel.client.v1.RetrievalResultPathEvidence
+	26, // 47: mycel.client.v1.RetrievalResult.fusion_evidence:type_name -> mycel.client.v1.RetrievalFusionEvidence
+	53, // 48: mycel.client.v1.RetrievalCursorEvidence.expire_time:type_name -> google.protobuf.Timestamp
+	27, // 49: mycel.client.v1.ExecuteRetrievalResponse.results:type_name -> mycel.client.v1.RetrievalResult
+	54, // 50: mycel.client.v1.ExecuteRetrievalResponse.read_evidence:type_name -> mycel.common.v1.RetrievalReadEvidence
+	55, // 51: mycel.client.v1.ExecuteRetrievalResponse.execution_statistics:type_name -> mycel.common.v1.RetrievalExecutionStatistics
+	28, // 52: mycel.client.v1.ExecuteRetrievalResponse.next_page:type_name -> mycel.client.v1.RetrievalCursorEvidence
+	47, // 53: mycel.client.v1.ExplainRetrievalRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	48, // 54: mycel.client.v1.ExplainRetrievalRequest.read_context:type_name -> mycel.common.v1.ReadContext
+	20, // 55: mycel.client.v1.ExplainRetrievalRequest.retrieval:type_name -> mycel.client.v1.RetrievalSpec
+	5,  // 56: mycel.client.v1.RetrievalPlanOperator.kind:type_name -> mycel.client.v1.RetrievalPlanOperatorKind
+	39, // 57: mycel.client.v1.RetrievalPlanOperator.properties:type_name -> mycel.client.v1.RetrievalPlanOperator.PropertiesEntry
+	31, // 58: mycel.client.v1.ExplainRetrievalResponse.operators:type_name -> mycel.client.v1.RetrievalPlanOperator
+	32, // 59: mycel.client.v1.ExplainRetrievalResponse.preconditions:type_name -> mycel.client.v1.RetrievalExecutionPrecondition
+	43, // 60: mycel.client.v1.ExplainRetrievalResponse.requested_policy:type_name -> mycel.common.v1.RetrievalPolicy
+	56, // 61: mycel.client.v1.ExplainRetrievalResponse.planned_fallback:type_name -> mycel.common.v1.RetrievalFallback
+	45, // 62: mycel.client.v1.ExplainRetrievalResponse.resolved_lexical_ranking:type_name -> mycel.common.v1.LexicalRankingConfiguration
+	57, // 63: mycel.client.v1.ExplainRetrievalResponse.resolved_profile_dependencies:type_name -> mycel.common.v1.ResolvedDependency
+	58, // 64: mycel.client.v1.SearchProfileParameterValue.scalar_or_structured:type_name -> google.protobuf.Value
+	6,  // 65: mycel.client.v1.SearchProfileParameterValue.typed_vector:type_name -> mycel.client.v1.TypedQueryVector
+	47, // 66: mycel.client.v1.ExecuteSearchProfileRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	48, // 67: mycel.client.v1.ExecuteSearchProfileRequest.read_context:type_name -> mycel.common.v1.ReadContext
+	40, // 68: mycel.client.v1.ExecuteSearchProfileRequest.parameters:type_name -> mycel.client.v1.ExecuteSearchProfileRequest.ParametersEntry
+	46, // 69: mycel.client.v1.ExecuteSearchProfileRequest.execution_limits:type_name -> mycel.common.v1.RetrievalExecutionLimits
+	27, // 70: mycel.client.v1.ExecuteSearchProfileResponse.results:type_name -> mycel.client.v1.RetrievalResult
+	54, // 71: mycel.client.v1.ExecuteSearchProfileResponse.read_evidence:type_name -> mycel.common.v1.RetrievalReadEvidence
+	55, // 72: mycel.client.v1.ExecuteSearchProfileResponse.execution_statistics:type_name -> mycel.common.v1.RetrievalExecutionStatistics
+	28, // 73: mycel.client.v1.ExecuteSearchProfileResponse.next_page:type_name -> mycel.client.v1.RetrievalCursorEvidence
+	47, // 74: mycel.client.v1.ExplainSearchProfileRequest.scope:type_name -> mycel.common.v1.ResourceScope
+	48, // 75: mycel.client.v1.ExplainSearchProfileRequest.read_context:type_name -> mycel.common.v1.ReadContext
+	41, // 76: mycel.client.v1.ExplainSearchProfileRequest.parameters:type_name -> mycel.client.v1.ExplainSearchProfileRequest.ParametersEntry
+	46, // 77: mycel.client.v1.ExplainSearchProfileRequest.execution_limits:type_name -> mycel.common.v1.RetrievalExecutionLimits
+	31, // 78: mycel.client.v1.ExplainSearchProfileResponse.operators:type_name -> mycel.client.v1.RetrievalPlanOperator
+	32, // 79: mycel.client.v1.ExplainSearchProfileResponse.preconditions:type_name -> mycel.client.v1.RetrievalExecutionPrecondition
+	43, // 80: mycel.client.v1.ExplainSearchProfileResponse.requested_policy:type_name -> mycel.common.v1.RetrievalPolicy
+	56, // 81: mycel.client.v1.ExplainSearchProfileResponse.planned_fallback:type_name -> mycel.common.v1.RetrievalFallback
+	57, // 82: mycel.client.v1.ExplainSearchProfileResponse.resolved_profile_dependencies:type_name -> mycel.common.v1.ResolvedDependency
+	46, // 83: mycel.client.v1.ExplainSearchProfileResponse.effective_execution_limits:type_name -> mycel.common.v1.RetrievalExecutionLimits
+	34, // 84: mycel.client.v1.ExecuteSearchProfileRequest.ParametersEntry.value:type_name -> mycel.client.v1.SearchProfileParameterValue
+	34, // 85: mycel.client.v1.ExplainSearchProfileRequest.ParametersEntry.value:type_name -> mycel.client.v1.SearchProfileParameterValue
+	21, // 86: mycel.client.v1.RetrievalService.ExecuteRetrieval:input_type -> mycel.client.v1.ExecuteRetrievalRequest
+	30, // 87: mycel.client.v1.RetrievalService.ExplainRetrieval:input_type -> mycel.client.v1.ExplainRetrievalRequest
+	35, // 88: mycel.client.v1.RetrievalService.ExecuteSearchProfile:input_type -> mycel.client.v1.ExecuteSearchProfileRequest
+	37, // 89: mycel.client.v1.RetrievalService.ExplainSearchProfile:input_type -> mycel.client.v1.ExplainSearchProfileRequest
+	29, // 90: mycel.client.v1.RetrievalService.ExecuteRetrieval:output_type -> mycel.client.v1.ExecuteRetrievalResponse
+	33, // 91: mycel.client.v1.RetrievalService.ExplainRetrieval:output_type -> mycel.client.v1.ExplainRetrievalResponse
+	36, // 92: mycel.client.v1.RetrievalService.ExecuteSearchProfile:output_type -> mycel.client.v1.ExecuteSearchProfileResponse
+	38, // 93: mycel.client.v1.RetrievalService.ExplainSearchProfile:output_type -> mycel.client.v1.ExplainSearchProfileResponse
+	90, // [90:94] is the sub-list for method output_type
+	86, // [86:90] is the sub-list for method input_type
+	86, // [86:86] is the sub-list for extension type_name
+	86, // [86:86] is the sub-list for extension extendee
+	0,  // [0:86] is the sub-list for field type_name
 }
 
 func init() { file_mycel_client_v1_retrieval_proto_init() }
@@ -1486,16 +3604,27 @@ func file_mycel_client_v1_retrieval_proto_init() {
 		(*VectorQueryInput_TypedVector)(nil),
 	}
 	file_mycel_client_v1_retrieval_proto_msgTypes[5].OneofWrappers = []any{}
-	file_mycel_client_v1_retrieval_proto_msgTypes[6].OneofWrappers = []any{
+	file_mycel_client_v1_retrieval_proto_msgTypes[7].OneofWrappers = []any{}
+	file_mycel_client_v1_retrieval_proto_msgTypes[8].OneofWrappers = []any{
+		(*ComposedRetrievalPath_Vector)(nil),
+		(*ComposedRetrievalPath_Lexical)(nil),
+	}
+	file_mycel_client_v1_retrieval_proto_msgTypes[14].OneofWrappers = []any{
 		(*RetrievalSpec_Vector)(nil),
+		(*RetrievalSpec_Lexical)(nil),
+		(*RetrievalSpec_Composed)(nil),
+	}
+	file_mycel_client_v1_retrieval_proto_msgTypes[28].OneofWrappers = []any{
+		(*SearchProfileParameterValue_ScalarOrStructured)(nil),
+		(*SearchProfileParameterValue_TypedVector)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_client_v1_retrieval_proto_rawDesc), len(file_mycel_client_v1_retrieval_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   17,
+			NumEnums:      6,
+			NumMessages:   36,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
