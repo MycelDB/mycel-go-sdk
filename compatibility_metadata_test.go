@@ -46,7 +46,7 @@ func TestCompatibilityManifestV1(t *testing.T) {
 	if manifest.ComponentRelease != "v0.26.0" {
 		t.Fatalf("component_release = %q, want v0.26.0", manifest.ComponentRelease)
 	}
-	if manifest.SourceRevision != "8bfb6207f659de3eddd13c6a474e440d55580706" {
+	if manifest.SourceRevision != "0000fc8139b2a9b2ca096425b72608d3cfb223ef" {
 		t.Fatalf("source_revision = %q, want v0.26.0 source commit", manifest.SourceRevision)
 	}
 	if manifest.MycelAPILine != "0.26" {
@@ -77,7 +77,7 @@ func TestCompatibilityManifestV1(t *testing.T) {
 	if !reflect.DeepEqual(manifest.IncompatibleDaemonAPILines, wantIncompatible) {
 		t.Fatalf("incompatible_daemon_api_lines = %#v, want %#v", manifest.IncompatibleDaemonAPILines, wantIncompatible)
 	}
-	if manifest.PublishedAt != "2026-11-26T15:00:00Z" {
+	if manifest.PublishedAt != "2026-12-14T18:19:04Z" {
 		t.Fatalf("published_at = %q, want v0.26.0 release timestamp", manifest.PublishedAt)
 	}
 }

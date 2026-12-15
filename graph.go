@@ -99,31 +99,66 @@ func (c *Client) GetParent(ctx context.Context, txID, childID string) (*clientv1
 	return c.Graph.GetParent(callCtx, &clientv1.GetParentRequest{TransactionId: txID, ChildNodeId: childID})
 }
 
+type ExecuteQueryOptions struct {
+	PageSize       int32
+	PageToken      string
+	ReadOptions    *clientv1.ReadOptions
+	ResourceLimits *clientv1.QueryResourceLimits
+}
+
 func (c *Client) ExecuteQuery(ctx context.Context, txID string, query *clientv1.GraphQuery, pageSize int32) (*clientv1.ExecuteQueryResponse, error) {
+	return c.ExecuteQueryWithOptions(ctx, txID, query, ExecuteQueryOptions{PageSize: pageSize})
+}
+
+func (c *Client) ExecuteQueryWithOptions(ctx context.Context, txID string, query *clientv1.GraphQuery, options ExecuteQueryOptions) (*clientv1.ExecuteQueryResponse, error) {
 	return DoReadValue(ctx, c, "execute query", func() (*clientv1.ExecuteQueryResponse, error) {
 		callCtx, cancel := c.AuthCallContext(ctx)
 		defer cancel()
-		return c.Query.ExecuteQuery(callCtx, &clientv1.ExecuteQueryRequest{TransactionId: txID, Query: query, PageSize: pageSize})
+		return c.Query.ExecuteQuery(callCtx, &clientv1.ExecuteQueryRequest{TransactionId: txID, Query: query, PageSize: options.PageSize, PageToken: options.PageToken, ReadOptions: options.ReadOptions, ResourceLimits: options.ResourceLimits})
 	})
 }
 
-func (c *Client) ExecuteGQL(ctx context.Context, txID string, query string, params map[string]*structpb.Value, pageSize int32) (*clientv1.QueryResult, error) {
-	return DoReadValue(ctx, c, "execute gql", func() (*clientv1.QueryResult, error) {
+type ExecuteGQLOptions struct {
+	Parameters     QueryParameters
+	PageSize       int32
+	PageToken      string
+	ReadOptions    *clientv1.ReadOptions
+	ResourceLimits *clientv1.QueryResourceLimits
+}
+
+func (c *Client) ExecuteGQL(ctx context.Context, txID string, query string, params QueryParameters, pageSize int32) (*clientv1.QueryResult, error) {
+	response, err := c.ExecuteGQLWithOptions(ctx, txID, query, ExecuteGQLOptions{Parameters: params, PageSize: pageSize})
+	if err != nil {
+		return nil, err
+	}
+	return response.GetResult(), nil
+}
+
+func (c *Client) ExecuteGQLWithOptions(ctx context.Context, txID string, query string, options ExecuteGQLOptions) (*clientv1.ExecuteGQLResponse, error) {
+	return DoReadValue(ctx, c, "execute gql", func() (*clientv1.ExecuteGQLResponse, error) {
 		callCtx, cancel := c.AuthCallContext(ctx)
 		defer cancel()
-		res, err := c.Query.ExecuteGQL(callCtx, &clientv1.ExecuteGQLRequest{TransactionId: txID, Query: query, Params: params, PageSize: pageSize})
-		if err != nil {
-			return nil, err
-		}
-		return res.GetResult(), nil
+		return c.Query.ExecuteGQL(callCtx, &clientv1.ExecuteGQLRequest{TransactionId: txID, Query: query, Params: options.Parameters, PageSize: options.PageSize, PageToken: options.PageToken, ReadOptions: options.ReadOptions, ResourceLimits: options.ResourceLimits})
 	})
 }
 
-func (c *Client) ExecuteGQLScript(ctx context.Context, txID string, script string, params map[string]*structpb.Value, stopOnError bool, pageSize int32) (*clientv1.ExecuteGQLScriptResponse, error) {
+type ExecuteGQLScriptOptions struct {
+	Parameters     QueryParameters
+	StopOnError    bool
+	PageSize       int32
+	ReadOptions    *clientv1.ReadOptions
+	ResourceLimits *clientv1.QueryResourceLimits
+}
+
+func (c *Client) ExecuteGQLScript(ctx context.Context, txID string, script string, params QueryParameters, stopOnError bool, pageSize int32) (*clientv1.ExecuteGQLScriptResponse, error) {
+	return c.ExecuteGQLScriptWithOptions(ctx, txID, script, ExecuteGQLScriptOptions{Parameters: params, StopOnError: stopOnError, PageSize: pageSize})
+}
+
+func (c *Client) ExecuteGQLScriptWithOptions(ctx context.Context, txID string, script string, options ExecuteGQLScriptOptions) (*clientv1.ExecuteGQLScriptResponse, error) {
 	return DoReadValue(ctx, c, "execute gql script", func() (*clientv1.ExecuteGQLScriptResponse, error) {
 		callCtx, cancel := c.AuthCallContext(ctx)
 		defer cancel()
-		return c.Query.ExecuteGQLScript(callCtx, &clientv1.ExecuteGQLScriptRequest{TransactionId: txID, Script: script, Params: params, StopOnError: stopOnError, PageSize: pageSize})
+		return c.Query.ExecuteGQLScript(callCtx, &clientv1.ExecuteGQLScriptRequest{TransactionId: txID, Script: script, Params: options.Parameters, StopOnError: options.StopOnError, PageSize: options.PageSize, ReadOptions: options.ReadOptions, ResourceLimits: options.ResourceLimits})
 	})
 }
 

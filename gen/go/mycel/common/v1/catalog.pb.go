@@ -193,12 +193,13 @@ func (DiagnosticSeverity) EnumDescriptor() ([]byte, []int) {
 type ParameterValueType int32
 
 const (
-	ParameterValueType_PARAMETER_VALUE_TYPE_UNSPECIFIED ParameterValueType = 0
-	ParameterValueType_PARAMETER_VALUE_TYPE_STRING      ParameterValueType = 1
-	ParameterValueType_PARAMETER_VALUE_TYPE_INTEGER     ParameterValueType = 2
-	ParameterValueType_PARAMETER_VALUE_TYPE_NUMBER      ParameterValueType = 3
-	ParameterValueType_PARAMETER_VALUE_TYPE_BOOLEAN     ParameterValueType = 4
-	ParameterValueType_PARAMETER_VALUE_TYPE_STRING_LIST ParameterValueType = 5
+	ParameterValueType_PARAMETER_VALUE_TYPE_UNSPECIFIED  ParameterValueType = 0
+	ParameterValueType_PARAMETER_VALUE_TYPE_STRING       ParameterValueType = 1
+	ParameterValueType_PARAMETER_VALUE_TYPE_INTEGER      ParameterValueType = 2
+	ParameterValueType_PARAMETER_VALUE_TYPE_NUMBER       ParameterValueType = 3
+	ParameterValueType_PARAMETER_VALUE_TYPE_BOOLEAN      ParameterValueType = 4
+	ParameterValueType_PARAMETER_VALUE_TYPE_STRING_LIST  ParameterValueType = 5
+	ParameterValueType_PARAMETER_VALUE_TYPE_TYPED_VECTOR ParameterValueType = 6
 )
 
 // Enum value maps for ParameterValueType.
@@ -210,14 +211,16 @@ var (
 		3: "PARAMETER_VALUE_TYPE_NUMBER",
 		4: "PARAMETER_VALUE_TYPE_BOOLEAN",
 		5: "PARAMETER_VALUE_TYPE_STRING_LIST",
+		6: "PARAMETER_VALUE_TYPE_TYPED_VECTOR",
 	}
 	ParameterValueType_value = map[string]int32{
-		"PARAMETER_VALUE_TYPE_UNSPECIFIED": 0,
-		"PARAMETER_VALUE_TYPE_STRING":      1,
-		"PARAMETER_VALUE_TYPE_INTEGER":     2,
-		"PARAMETER_VALUE_TYPE_NUMBER":      3,
-		"PARAMETER_VALUE_TYPE_BOOLEAN":     4,
-		"PARAMETER_VALUE_TYPE_STRING_LIST": 5,
+		"PARAMETER_VALUE_TYPE_UNSPECIFIED":  0,
+		"PARAMETER_VALUE_TYPE_STRING":       1,
+		"PARAMETER_VALUE_TYPE_INTEGER":      2,
+		"PARAMETER_VALUE_TYPE_NUMBER":       3,
+		"PARAMETER_VALUE_TYPE_BOOLEAN":      4,
+		"PARAMETER_VALUE_TYPE_STRING_LIST":  5,
+		"PARAMETER_VALUE_TYPE_TYPED_VECTOR": 6,
 	}
 )
 
@@ -633,8 +636,12 @@ type TypedParameterDefinition struct {
 	MinimumNumber float64                `protobuf:"fixed64,9,opt,name=minimum_number,json=minimumNumber,proto3" json:"minimum_number,omitempty"`
 	MaximumNumber float64                `protobuf:"fixed64,10,opt,name=maximum_number,json=maximumNumber,proto3" json:"maximum_number,omitempty"`
 	MaximumLength uint32                 `protobuf:"varint,11,opt,name=maximum_length,json=maximumLength,proto3" json:"maximum_length,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Vector parameters have no persisted default or allowed values. Their exact
+	// immutable embedding-type contract is structural profile metadata.
+	EmbeddingTypeId          string `protobuf:"bytes,12,opt,name=embedding_type_id,json=embeddingTypeId,proto3" json:"embedding_type_id,omitempty"`
+	EmbeddingTypeFingerprint []byte `protobuf:"bytes,13,opt,name=embedding_type_fingerprint,json=embeddingTypeFingerprint,proto3" json:"embedding_type_fingerprint,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *TypedParameterDefinition) Reset() {
@@ -742,6 +749,20 @@ func (x *TypedParameterDefinition) GetMaximumLength() uint32 {
 		return x.MaximumLength
 	}
 	return 0
+}
+
+func (x *TypedParameterDefinition) GetEmbeddingTypeId() string {
+	if x != nil {
+		return x.EmbeddingTypeId
+	}
+	return ""
+}
+
+func (x *TypedParameterDefinition) GetEmbeddingTypeFingerprint() []byte {
+	if x != nil {
+		return x.EmbeddingTypeFingerprint
+	}
+	return nil
 }
 
 type ParameterValue struct {
@@ -954,7 +975,7 @@ const file_mycel_common_v1_catalog_proto_rawDesc = "" +
 	"usage_kind\x18\x02 \x01(\tR\tusageKind\x12F\n" +
 	"\x0eowner_revision\x18\x03 \x01(\v2\x1f.mycel.common.v1.DomainRevisionR\rownerRevision\x12;\n" +
 	"\vcreate_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\"\xf4\x03\n" +
+	"createTime\"\xde\x04\n" +
 	"\x18TypedParameterDefinition\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12!\n" +
 	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12 \n" +
@@ -968,7 +989,9 @@ const file_mycel_common_v1_catalog_proto_rawDesc = "" +
 	"\x0eminimum_number\x18\t \x01(\x01R\rminimumNumber\x12%\n" +
 	"\x0emaximum_number\x18\n" +
 	" \x01(\x01R\rmaximumNumber\x12%\n" +
-	"\x0emaximum_length\x18\v \x01(\rR\rmaximumLength\"\xfc\x01\n" +
+	"\x0emaximum_length\x18\v \x01(\rR\rmaximumLength\x12*\n" +
+	"\x11embedding_type_id\x18\f \x01(\tR\x0fembeddingTypeId\x12<\n" +
+	"\x1aembedding_type_fingerprint\x18\r \x01(\fR\x18embeddingTypeFingerprint\"\xfc\x01\n" +
 	"\x0eParameterValue\x12#\n" +
 	"\fstring_value\x18\x01 \x01(\tH\x00R\vstringValue\x12%\n" +
 	"\rinteger_value\x18\x02 \x01(\x12H\x00R\fintegerValue\x12#\n" +
@@ -995,14 +1018,15 @@ const file_mycel_common_v1_catalog_proto_rawDesc = "" +
 	"\x1fDIAGNOSTIC_SEVERITY_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18DIAGNOSTIC_SEVERITY_INFO\x10\x01\x12\x1f\n" +
 	"\x1bDIAGNOSTIC_SEVERITY_WARNING\x10\x02\x12\x1d\n" +
-	"\x19DIAGNOSTIC_SEVERITY_ERROR\x10\x03*\xe6\x01\n" +
+	"\x19DIAGNOSTIC_SEVERITY_ERROR\x10\x03*\x8d\x02\n" +
 	"\x12ParameterValueType\x12$\n" +
 	" PARAMETER_VALUE_TYPE_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bPARAMETER_VALUE_TYPE_STRING\x10\x01\x12 \n" +
 	"\x1cPARAMETER_VALUE_TYPE_INTEGER\x10\x02\x12\x1f\n" +
 	"\x1bPARAMETER_VALUE_TYPE_NUMBER\x10\x03\x12 \n" +
 	"\x1cPARAMETER_VALUE_TYPE_BOOLEAN\x10\x04\x12$\n" +
-	" PARAMETER_VALUE_TYPE_STRING_LIST\x10\x05B\xc2\x01\n" +
+	" PARAMETER_VALUE_TYPE_STRING_LIST\x10\x05\x12%\n" +
+	"!PARAMETER_VALUE_TYPE_TYPED_VECTOR\x10\x06B\xc2\x01\n" +
 	"\x13com.mycel.common.v1B\fCatalogProtoP\x01Z?github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1;commonv1\xa2\x02\x03MCX\xaa\x02\x0fMycel.Common.V1\xca\x02\x0fMycel\\Common\\V1\xe2\x02\x1bMycel\\Common\\V1\\GPBMetadata\xea\x02\x11Mycel::Common::V1b\x06proto3"
 
 var (

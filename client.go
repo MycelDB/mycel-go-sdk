@@ -25,8 +25,6 @@ type Client struct {
 	Automation   clientv1.AutomationServiceClient
 	ImportExport clientv1.ImportExportServiceClient
 	Metadata     clientv1.MetadataCatalogServiceClient
-	Search       clientv1.SearchServiceClient
-	Semantic     clientv1.SemanticServiceClient
 	GraphChange  clientv1.GraphChangeServiceClient
 	Embedding    clientv1.EmbeddingServiceClient
 	DerivedData  clientv1.DerivedDataServiceClient
@@ -44,10 +42,6 @@ type AdminClient struct {
 	Spaces                 adminv1.AdminSpaceServiceClient
 	Domains                adminv1.AdminDomainServiceClient
 	Activity               adminv1.AdminActivityServiceClient
-	LexicalMaintenance     adminv1.AdminLexicalMaintenanceServiceClient
-	Semantic               adminv1.AdminSemanticServiceClient
-	SemanticMaintenance    adminv1.AdminSemanticMaintenanceServiceClient
-	SemanticMigration      adminv1.AdminSemanticMigrationServiceClient
 	EmbeddingTypes         adminv1.AdminEmbeddingTypeServiceClient
 	EmbeddingDefinitions   adminv1.AdminEmbeddingDefinitionServiceClient
 	Analyzers              adminv1.AdminAnalyzerServiceClient
@@ -57,11 +51,6 @@ type AdminClient struct {
 	InferenceAuthorization adminv1.AdminInferenceAuthorizationServiceClient
 	InferenceBudgets       adminv1.AdminInferenceBudgetServiceClient
 	InferenceAttempts      adminv1.AdminInferenceAttemptServiceClient
-	InferenceProfiles      adminv1.AdminIntelligenceAccessProfileServiceClient
-	InferenceCredentials   adminv1.AdminIntelligenceAccessCredentialServiceClient
-	InferenceGrants        adminv1.AdminIntelligenceAccessGrantServiceClient
-	InferencePolicies      adminv1.AdminIntelligenceAccessPolicyServiceClient
-	InferenceUsage         adminv1.AdminIntelligenceAccessUsageServiceClient
 	Backup                 adminv1.AdminBackupServiceClient
 	Usage                  adminv1.AdminUsageAccountingServiceClient
 	UsageAdmission         adminv1.AdminUsageAdmissionServiceClient
@@ -69,6 +58,8 @@ type AdminClient struct {
 	Automation             adminv1.AdminAutomationServiceClient
 	Indexes                adminv1.AdminIndexServiceClient
 	RetrievalMaintenance   adminv1.AdminRetrievalMaintenanceServiceClient
+	RetrievalStorage       adminv1.AdminRetrievalStorageServiceClient
+	SearchProfiles         adminv1.AdminSearchProfileServiceClient
 
 	tokens *tokenSource
 	cfg    Config
@@ -94,8 +85,6 @@ func Dial(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Client, er
 	c.Automation = clientv1.NewAutomationServiceClient(conn)
 	c.ImportExport = clientv1.NewImportExportServiceClient(conn)
 	c.Metadata = clientv1.NewMetadataCatalogServiceClient(conn)
-	c.Search = clientv1.NewSearchServiceClient(conn)
-	c.Semantic = clientv1.NewSemanticServiceClient(conn)
 	c.GraphChange = clientv1.NewGraphChangeServiceClient(conn)
 	c.Embedding = clientv1.NewEmbeddingServiceClient(conn)
 	c.DerivedData = clientv1.NewDerivedDataServiceClient(conn)
@@ -122,10 +111,6 @@ func DialAdmin(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Admin
 	c.Spaces = adminv1.NewAdminSpaceServiceClient(conn)
 	c.Domains = adminv1.NewAdminDomainServiceClient(conn)
 	c.Activity = adminv1.NewAdminActivityServiceClient(conn)
-	c.LexicalMaintenance = adminv1.NewAdminLexicalMaintenanceServiceClient(conn)
-	c.Semantic = adminv1.NewAdminSemanticServiceClient(conn)
-	c.SemanticMaintenance = adminv1.NewAdminSemanticMaintenanceServiceClient(conn)
-	c.SemanticMigration = adminv1.NewAdminSemanticMigrationServiceClient(conn)
 	c.EmbeddingTypes = adminv1.NewAdminEmbeddingTypeServiceClient(conn)
 	c.EmbeddingDefinitions = adminv1.NewAdminEmbeddingDefinitionServiceClient(conn)
 	c.Analyzers = adminv1.NewAdminAnalyzerServiceClient(conn)
@@ -135,11 +120,6 @@ func DialAdmin(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Admin
 	c.InferenceAuthorization = adminv1.NewAdminInferenceAuthorizationServiceClient(conn)
 	c.InferenceBudgets = adminv1.NewAdminInferenceBudgetServiceClient(conn)
 	c.InferenceAttempts = adminv1.NewAdminInferenceAttemptServiceClient(conn)
-	c.InferenceProfiles = adminv1.NewAdminIntelligenceAccessProfileServiceClient(conn)
-	c.InferenceCredentials = adminv1.NewAdminIntelligenceAccessCredentialServiceClient(conn)
-	c.InferenceGrants = adminv1.NewAdminIntelligenceAccessGrantServiceClient(conn)
-	c.InferencePolicies = adminv1.NewAdminIntelligenceAccessPolicyServiceClient(conn)
-	c.InferenceUsage = adminv1.NewAdminIntelligenceAccessUsageServiceClient(conn)
 	c.Backup = adminv1.NewAdminBackupServiceClient(conn)
 	c.Usage = adminv1.NewAdminUsageAccountingServiceClient(conn)
 	c.UsageAdmission = adminv1.NewAdminUsageAdmissionServiceClient(conn)
@@ -147,6 +127,8 @@ func DialAdmin(ctx context.Context, cfg Config, opts ...grpc.DialOption) (*Admin
 	c.Automation = adminv1.NewAdminAutomationServiceClient(conn)
 	c.Indexes = adminv1.NewAdminIndexServiceClient(conn)
 	c.RetrievalMaintenance = adminv1.NewAdminRetrievalMaintenanceServiceClient(conn)
+	c.RetrievalStorage = adminv1.NewAdminRetrievalStorageServiceClient(conn)
+	c.SearchProfiles = adminv1.NewAdminSearchProfileServiceClient(conn)
 	if cfg.Username != "" || cfg.Password != "" {
 		if _, err := c.Login(ctx, cfg.Username, cfg.Password); err != nil {
 			_ = conn.Close()

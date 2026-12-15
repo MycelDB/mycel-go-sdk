@@ -20,7 +20,7 @@ The SDK generates Go protobuf/gRPC stubs from the language-independent `mycel-ap
 - operator/admin login, refresh, and logout helpers
 - automatic access-token refresh with one retry on expired-token `Unauthenticated`
 - bearer-token metadata injection
-- generated Admin and Client service clients under `gen/go/` after generation, including lexical Search and admin lexical maintenance clients
+- generated Admin and Client service clients under `gen/go/`, including shared retrieval, Search Profile, inference and retrieval-maintenance clients
 - call timeout helpers
 - session/transaction helpers, including opaque revision-fenced commits
 - thin graph/query convenience methods
@@ -45,61 +45,21 @@ Use a daemon line listed as supported for the SDK version below. A successful gR
 | `v0.23.x` | `v0.23` | `v0.23.x` | Required for semantic projection consistency policies and per-channel freshness diagnostics. |
 | `v0.24.x` | `v0.24` | `v0.24.x` | Required for production backup/restore operations, backup observability, restored-derived readiness, usage accounting, and usage admission helpers. |
 | `v0.25.x` | `v0.25` | `v0.25.x` | Repository-backed backup sets are the only public backup model; local backup helpers and cluster-specific backup helper names were removed. |
-| `v0.26.x` | `v0.26` | `v0.25.x`, `v0.26.x` | The wire contract is unchanged. The existing usage helpers can read `graph.logical_bytes` from a daemon that supports the metric. |
+| `v0.26.x` | `v0.26` | `v0.25.x`, `v0.26.x` | Last compatibility line exposing direct semantic, legacy search and intelligence-access clients. |
+| `v0.27.x` | Phase 12 | Phase 12 only | Breaking removal line. Use retrieval, Search Profile, query, inference and retrieval-maintenance clients. v0.26 daemons are incompatible. |
 
-Install the current SDK with `go get github.com/myceldb/mycel-go-sdk@v0.26.0`.
+Install the Phase 12 release with `go get github.com/myceldb/mycel-go-sdk@v0.27.0`.
 
 Machine-readable compatibility metadata is published at [`.release/mycel-compatibility.json`](.release/mycel-compatibility.json). Deployment tooling must fail closed for missing or unknown metadata/schema versions, unknown daemon lines, or contradictory compatibility declarations.
 
-### Migrating semantic trigger events to v0.21
-
-Mycel API v0.21 replaced free-form trigger strings with `SemanticTriggerEventType`. Legacy v0.20 code such as `Events: []string{"node.created"}` must not be used with a v0.21 daemon. Use generated enum constants instead:
-
-```go
-import adminv1 "github.com/myceldb/mycel-go-sdk/gen/go/mycel/admin/v1"
-
-trigger := &adminv1.SemanticTriggerPolicy{
-    Events: []adminv1.SemanticTriggerEventType{
-        adminv1.SemanticTriggerEventType_SEMANTIC_TRIGGER_EVENT_TYPE_NODE_CREATED,
-        adminv1.SemanticTriggerEventType_SEMANTIC_TRIGGER_EVENT_TYPE_NODE_UPDATED,
-        adminv1.SemanticTriggerEventType_SEMANTIC_TRIGGER_EVENT_TYPE_EDGE_CREATED,
-        adminv1.SemanticTriggerEventType_SEMANTIC_TRIGGER_EVENT_TYPE_EDGE_DELETED,
-    },
-    Labels:   []string{"Note"},
-    Debounce: "30s",
-}
-```
-
-Supported explicit values are:
-
-- `SEMANTIC_TRIGGER_EVENT_TYPE_CHANGED`
-- `SEMANTIC_TRIGGER_EVENT_TYPE_NODE_CREATED`
-- `SEMANTIC_TRIGGER_EVENT_TYPE_NODE_UPDATED`
-- `SEMANTIC_TRIGGER_EVENT_TYPE_NODE_DELETED`
-- `SEMANTIC_TRIGGER_EVENT_TYPE_EDGE_CHANGED`
-- `SEMANTIC_TRIGGER_EVENT_TYPE_EDGE_CREATED`
-- `SEMANTIC_TRIGGER_EVENT_TYPE_EDGE_UPDATED`
-- `SEMANTIC_TRIGGER_EVENT_TYPE_EDGE_DELETED`
-
-`SEMANTIC_TRIGGER_EVENT_TYPE_UNSPECIFIED` and unknown numeric values are invalid. An empty event set asks the daemon to apply its documented `CHANGED` default.
-
-### Read-only daemon compatibility check
-
-The focused daemon test validates an in-memory typed v0.21 rule against an existing authorized space/domain and verifies that the wire-equivalent legacy value `110` is rejected. It performs no semantic-rule mutation:
-
-```sh
-MYCEL_V021_COMPAT_SPACE_ID=<space-uuid> \
-MYCEL_V021_COMPAT_DOMAIN_ID=<domain-uuid> \
-MYCELD_GRPC_ADDR=127.0.0.1:9091 \
-MYCEL_ACCESS_TOKEN=<operator-token> \
-go test -run TestV021SemanticTriggerCompatibilityAgainstDaemon ./...
-```
-
-The space/domain must already exist in a disposable or approved test environment, and the supplied operator must have semantic-management authority for that scope. Do not run this check against shared staging unless separately approved.
+Phase 12 intentionally removes the generated direct semantic, legacy search,
+lexical-maintenance, semantic-maintenance/migration and intelligence-access
+clients. Migrate to the replacement clients before upgrading; the SDK does not
+provide compatibility aliases or request translation.
 
 ## Generate protobuf stubs
 
-The committed stubs on release branches are generated from the matching `mycel-api` release tag. The current development line is aligned with `mycel-api` `v0.26.0`.
+The committed stubs on release branches are generated from the matching `mycel-api` contract. The current development line is aligned with the Phase 12 API revision recorded in the repository history.
 
 By default generation reads protobufs from a sibling checkout:
 
@@ -155,13 +115,103 @@ for !pager.Done() {
 }
 ```
 
+Phase 10 adds immutable Search Profile lifecycle, execution, composed retrieval,
+and explanation support. Runtime parameter values are cloned and sent only on
+the first profile page; continuations carry only the opaque token plus pinned
+profile identity:
+
+```go
+limits, err := (mycel.RetrievalExecutionLimitOptions{
+    MaximumCandidatesExamined: proto.Uint64(10_000),
+}).Proto()
+if err != nil { panic(err) }
+request, err := mycel.NewSearchProfileRequest(mycel.SearchProfileExecutionOptions{
+    Scope: &commonv1.ResourceScope{SpaceId: spaceID, DomainId: domainID},
+    SearchProfileID: profileID,
+    SearchProfileVersionID: profileVersionID, // optional: omit to pin active
+    Parameters: mycel.SearchProfileParameters{
+        "query": mycel.SearchProfileTextParameter(queryText),
+    },
+    RetrievalRequestID: requestID,
+    PageSize: 25,
+    ExecutionLimits: limits,
+})
+if err != nil { panic(err) }
+pager, err := client.NewSearchProfilePager(request)
+if err != nil { panic(err) }
+for !pager.Done() {
+    page, err := pager.Next(ctx)
+    if err != nil { panic(err) }
+    _ = page.GetResults()
+}
+```
+
+`NewComposedRetrievalRequest` validates exact/AUTO production policy, path and
+fusion identities, finite positive weights, bounded limits, and the default RRF
+constant (`k=60`). `SearchProfileGQLClause` builds the structural GQL clause
+while runtime values remain in `QueryParameters`. `AdminClient.SearchProfiles`, pagination helpers, and
+`ValidateAndActivateSearchProfileVersion` expose immutable catalog lifecycle
+operations while preserving ETag and validation-plan evidence.
+
+Phase 7 added lexical configuration builders. They validate stable
+projection/field identities, analyzer-version bindings, BM25/BM25F settings,
+and structured TERM/AND/OR/NOT/PHRASE/FIELD/KEYWORD expressions. Phase 8
+generated bindings now include the typed lexical retrieval branch and lexical
+coverage-budget fields; high-level lexical execute helpers remain intentionally
+deferred until the daemon serving path is qualified:
+
+```go
+membership, err := mycel.NewLexicalIndexMembership(
+    mycel.LexicalDocumentProjectionOptions{
+        ProjectionID: projectionID,
+        EntityKind: commonv1.EntityKind_ENTITY_KIND_NODE,
+        Fields: []mycel.LexicalFieldConfigurationOptions{{
+            LexicalFieldID: fieldID, SourceFieldID: sourceFieldID,
+            IndexAnalyzerVersionID: analyzerVersionID,
+            SearchAnalyzerVersionID: analyzerVersionID,
+            EmitPositions: true,
+        }},
+    },
+)
+if err != nil { panic(err) }
+configuration, err := (mycel.LexicalIndexConfigurationOptions{
+    DefaultRanking: mycel.LexicalRankingOptions{Algorithm: mycel.LexicalRankingBM25},
+}).Proto()
+if err != nil { panic(err) }
+term, err := mycel.LexicalTerm("graph memory")
+if err != nil { panic(err) }
+_ = membership
+_ = configuration
+_ = term
+```
+
 `AdminClient` exposes generated index and retrieval-maintenance clients plus
 list-all pagination, etag-safe lifecycle helpers, inspect/validate/rebuild/
 compaction/managed-generation/backfill/reconciliation helpers, retry/get,
-reconnectable maintenance operation watching, and cancellation. `ParseStructuredError` preserves unknown
-reasons, retry disposition, and typed retrieval, limit and inference details
-without parsing human-readable messages. Revision and limit evidence is exposed
-as decimal strings to remain lossless across JSON and JavaScript boundaries.
+reconnectable maintenance operation watching, and cancellation.
+
+Phase 11 adds retrieval-storage inspection, digest-bound planning and explicit
+confirmation-gated apply helpers. Apply copies daemon-issued plan evidence and
+requires caller-provided idempotency, backup identity and external-data
+acknowledgement whenever the typed plan requires them:
+
+```go
+inspection, err := admin.InspectRetrievalStorage(ctx, scope)
+if err != nil { panic(err) }
+plan, err := admin.PlanRetrievalStorageAction(ctx, inspection,
+    adminv1.RetrievalStorageAction_RETRIEVAL_STORAGE_ACTION_VALIDATE)
+if err != nil { panic(err) }
+operation, err := admin.ApplyRetrievalStorageAction(ctx, plan,
+    mycel.RetrievalStorageApplyOptions{IdempotencyKey: requestID})
+if err != nil { panic(err) }
+_ = operation
+```
+
+`ParseStructuredError` preserves unknown reasons, retry disposition, and typed
+retrieval, limit and inference details without parsing human-readable messages;
+`StorageCompatibilityDetail` extracts bounded Phase 11 storage evidence.
+Revision and limit evidence is exposed as decimal strings to remain lossless
+across JSON and JavaScript boundaries.
 
 ## Test
 
@@ -288,42 +338,32 @@ if err != nil {
 _ = res.GetResult().GetRows()
 ```
 
-Other helpers include `OrderedNodeQuery`, `TextPredicateQuery`, `SemanticPredicateQuery`, `PathQuery`, `AggregateCountQuery`, `AggregatePropertyQuery`, and `ExplainGQL`.
+Other helpers include `OrderedNodeQuery`, `TextPredicateQuery`, `PathQuery`, `AggregateCountQuery`, `AggregatePropertyQuery`, and `ExplainGQL`.
 
-Direct semantic search supports typed hard-eligibility filters and opaque continuation tokens from Mycel API/daemon v0.21.0 or later:
+Ranked lexical and exact-vector retrieval use typed GQL parameters. Query text and `TOP` are values, while index and optional immutable version IDs remain structural:
 
 ```go
-published, err := mycel.SemanticEqual("status", "published")
+queryText := mycel.QueryTextParameter("raft recovery")
+top, err := mycel.QueryParameter(uint64(25))
 if err != nil {
     panic(err)
 }
-request := &clientv1.SemanticSearchRequest{
-    SpaceId: spaceID,
-    DomainId: domainID,
-    Query: "raft recovery",
-    Limit: 25,
-    Filter: mycel.NewSemanticEligibilityFilter(
-        []string{"Article"},
-        nil,
-        published,
-        mycel.SemanticMissing("deleted_at"),
-    ),
-}
-page, err := client.SemanticSearch(ctx, request)
+maximumCandidates := uint64(1000)
+limits, err := (mycel.QueryResourceLimitOptions{MaximumCandidatesExamined: &maximumCandidates}).Proto()
 if err != nil {
     panic(err)
 }
-if token := page.GetNextPageToken(); token != "" {
-    request.PageToken = &token
-    nextPage, err := client.SemanticSearch(ctx, request)
-    if err != nil {
-        panic(err)
-    }
-    _ = nextPage
+response, err := client.ExecuteGQLWithOptions(ctx, txID,
+    `MATCH (n:Article) SEARCH n USING LEXICAL INDEX 'articles' QUERY TEXT $query TOP $top AS hit RETURN n, SCORE(hit), RANK(hit), EVIDENCE(hit)`,
+    mycel.ExecuteGQLOptions{Parameters: mycel.QueryParameters{"query": queryText, "top": top}, PageSize: 25, ResourceLimits: limits},
+)
+if err != nil {
+    panic(err)
 }
+_ = response.GetDiagnostics().GetPlanCacheStatistics()
 ```
 
-Continuation tokens are request- and visibility-bound. Keep them opaque, preserve every result-affecting request field, and surface stale or mismatched-token errors instead of silently restarting pagination. `SemanticEqual("property", nil)` means explicit protobuf null; use `SemanticMissing("property")` for an absent key.
+Use `QueryVectorParameter` or `QueryVectorBytesParameter` for canonical typed vectors. `ParseStructuredError` exposes stable resource-exhaustion reasons and limit evidence.
 
 Graph changes can be watched with `GraphChangeService.WatchGraphChanges` through the SDK helper. Persist the last processed `event.revision` and use it as `after_revision` when reconnecting:
 

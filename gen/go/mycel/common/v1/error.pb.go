@@ -83,22 +83,77 @@ func (RetryDisposition) EnumDescriptor() ([]byte, []int) {
 	return file_mycel_common_v1_error_proto_rawDescGZIP(), []int{0}
 }
 
+// StorageCompatibilityClassification mirrors the safe high-level class of an
+// incompatible retrieval-storage item without exposing local paths.
+type StorageCompatibilityClassification int32
+
+const (
+	StorageCompatibilityClassification_STORAGE_COMPATIBILITY_CLASSIFICATION_UNSPECIFIED         StorageCompatibilityClassification = 0
+	StorageCompatibilityClassification_STORAGE_COMPATIBILITY_CLASSIFICATION_AUTHORITATIVE       StorageCompatibilityClassification = 1
+	StorageCompatibilityClassification_STORAGE_COMPATIBILITY_CLASSIFICATION_REBUILDABLE_DERIVED StorageCompatibilityClassification = 2
+	StorageCompatibilityClassification_STORAGE_COMPATIBILITY_CLASSIFICATION_AMBIGUOUS_LEGACY    StorageCompatibilityClassification = 3
+)
+
+// Enum value maps for StorageCompatibilityClassification.
+var (
+	StorageCompatibilityClassification_name = map[int32]string{
+		0: "STORAGE_COMPATIBILITY_CLASSIFICATION_UNSPECIFIED",
+		1: "STORAGE_COMPATIBILITY_CLASSIFICATION_AUTHORITATIVE",
+		2: "STORAGE_COMPATIBILITY_CLASSIFICATION_REBUILDABLE_DERIVED",
+		3: "STORAGE_COMPATIBILITY_CLASSIFICATION_AMBIGUOUS_LEGACY",
+	}
+	StorageCompatibilityClassification_value = map[string]int32{
+		"STORAGE_COMPATIBILITY_CLASSIFICATION_UNSPECIFIED":         0,
+		"STORAGE_COMPATIBILITY_CLASSIFICATION_AUTHORITATIVE":       1,
+		"STORAGE_COMPATIBILITY_CLASSIFICATION_REBUILDABLE_DERIVED": 2,
+		"STORAGE_COMPATIBILITY_CLASSIFICATION_AMBIGUOUS_LEGACY":    3,
+	}
+)
+
+func (x StorageCompatibilityClassification) Enum() *StorageCompatibilityClassification {
+	p := new(StorageCompatibilityClassification)
+	*p = x
+	return p
+}
+
+func (x StorageCompatibilityClassification) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (StorageCompatibilityClassification) Descriptor() protoreflect.EnumDescriptor {
+	return file_mycel_common_v1_error_proto_enumTypes[1].Descriptor()
+}
+
+func (StorageCompatibilityClassification) Type() protoreflect.EnumType {
+	return &file_mycel_common_v1_error_proto_enumTypes[1]
+}
+
+func (x StorageCompatibilityClassification) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use StorageCompatibilityClassification.Descriptor instead.
+func (StorageCompatibilityClassification) EnumDescriptor() ([]byte, []int) {
+	return file_mycel_common_v1_error_proto_rawDescGZIP(), []int{1}
+}
+
 // MycelErrorDetail is the typed companion to google.rpc.ErrorInfo domain
 // "myceldb.io". Metadata must not contain credentials, tokens, provider bodies,
 // query text, source text, prompts, or raw vectors.
 type MycelErrorDetail struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Reason           string                 `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
-	RetryDisposition RetryDisposition       `protobuf:"varint,2,opt,name=retry_disposition,json=retryDisposition,proto3,enum=mycel.common.v1.RetryDisposition" json:"retry_disposition,omitempty"`
-	Metadata         map[string]string      `protobuf:"bytes,3,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Revision         *DomainRevision        `protobuf:"bytes,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	ResourceType     string                 `protobuf:"bytes,5,opt,name=resource_type,json=resourceType,proto3" json:"resource_type,omitempty"`
-	ResourceId       string                 `protobuf:"bytes,6,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
-	Retrieval        *RetrievalErrorDetail  `protobuf:"bytes,7,opt,name=retrieval,proto3" json:"retrieval,omitempty"`
-	Limit            *LimitErrorDetail      `protobuf:"bytes,8,opt,name=limit,proto3" json:"limit,omitempty"`
-	Inference        *InferenceErrorDetail  `protobuf:"bytes,9,opt,name=inference,proto3" json:"inference,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state                protoimpl.MessageState           `protogen:"open.v1"`
+	Reason               string                           `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
+	RetryDisposition     RetryDisposition                 `protobuf:"varint,2,opt,name=retry_disposition,json=retryDisposition,proto3,enum=mycel.common.v1.RetryDisposition" json:"retry_disposition,omitempty"`
+	Metadata             map[string]string                `protobuf:"bytes,3,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Revision             *DomainRevision                  `protobuf:"bytes,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	ResourceType         string                           `protobuf:"bytes,5,opt,name=resource_type,json=resourceType,proto3" json:"resource_type,omitempty"`
+	ResourceId           string                           `protobuf:"bytes,6,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	Retrieval            *RetrievalErrorDetail            `protobuf:"bytes,7,opt,name=retrieval,proto3" json:"retrieval,omitempty"`
+	Limit                *LimitErrorDetail                `protobuf:"bytes,8,opt,name=limit,proto3" json:"limit,omitempty"`
+	Inference            *InferenceErrorDetail            `protobuf:"bytes,9,opt,name=inference,proto3" json:"inference,omitempty"`
+	StorageCompatibility *StorageCompatibilityErrorDetail `protobuf:"bytes,10,opt,name=storage_compatibility,json=storageCompatibility,proto3" json:"storage_compatibility,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *MycelErrorDetail) Reset() {
@@ -190,6 +245,13 @@ func (x *MycelErrorDetail) GetLimit() *LimitErrorDetail {
 func (x *MycelErrorDetail) GetInference() *InferenceErrorDetail {
 	if x != nil {
 		return x.Inference
+	}
+	return nil
+}
+
+func (x *MycelErrorDetail) GetStorageCompatibility() *StorageCompatibilityErrorDetail {
+	if x != nil {
+		return x.StorageCompatibility
 	}
 	return nil
 }
@@ -442,11 +504,121 @@ func (x *InferenceErrorDetail) GetProviderEffectMayHaveStarted() bool {
 	return false
 }
 
+// StorageCompatibilityErrorDetail carries bounded plan/inventory evidence. The
+// digests are opaque and contain no path, credential, source text, or vector.
+type StorageCompatibilityErrorDetail struct {
+	state                               protoimpl.MessageState             `protogen:"open.v1"`
+	Classification                      StorageCompatibilityClassification `protobuf:"varint,1,opt,name=classification,proto3,enum=mycel.common.v1.StorageCompatibilityClassification" json:"classification,omitempty"`
+	PlanId                              string                             `protobuf:"bytes,2,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`
+	ExpectedInventoryDigest             []byte                             `protobuf:"bytes,3,opt,name=expected_inventory_digest,json=expectedInventoryDigest,proto3" json:"expected_inventory_digest,omitempty"`
+	ObservedInventoryDigest             []byte                             `protobuf:"bytes,4,opt,name=observed_inventory_digest,json=observedInventoryDigest,proto3" json:"observed_inventory_digest,omitempty"`
+	ExpectedPlanDigest                  []byte                             `protobuf:"bytes,5,opt,name=expected_plan_digest,json=expectedPlanDigest,proto3" json:"expected_plan_digest,omitempty"`
+	Action                              string                             `protobuf:"bytes,6,opt,name=action,proto3" json:"action,omitempty"`
+	RequiresDomainQuiescence            bool                               `protobuf:"varint,7,opt,name=requires_domain_quiescence,json=requiresDomainQuiescence,proto3" json:"requires_domain_quiescence,omitempty"`
+	RequiresVerifiedBackup              bool                               `protobuf:"varint,8,opt,name=requires_verified_backup,json=requiresVerifiedBackup,proto3" json:"requires_verified_backup,omitempty"`
+	RequiresExternalDataAcknowledgement bool                               `protobuf:"varint,9,opt,name=requires_external_data_acknowledgement,json=requiresExternalDataAcknowledgement,proto3" json:"requires_external_data_acknowledgement,omitempty"`
+	unknownFields                       protoimpl.UnknownFields
+	sizeCache                           protoimpl.SizeCache
+}
+
+func (x *StorageCompatibilityErrorDetail) Reset() {
+	*x = StorageCompatibilityErrorDetail{}
+	mi := &file_mycel_common_v1_error_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StorageCompatibilityErrorDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StorageCompatibilityErrorDetail) ProtoMessage() {}
+
+func (x *StorageCompatibilityErrorDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_mycel_common_v1_error_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StorageCompatibilityErrorDetail.ProtoReflect.Descriptor instead.
+func (*StorageCompatibilityErrorDetail) Descriptor() ([]byte, []int) {
+	return file_mycel_common_v1_error_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *StorageCompatibilityErrorDetail) GetClassification() StorageCompatibilityClassification {
+	if x != nil {
+		return x.Classification
+	}
+	return StorageCompatibilityClassification_STORAGE_COMPATIBILITY_CLASSIFICATION_UNSPECIFIED
+}
+
+func (x *StorageCompatibilityErrorDetail) GetPlanId() string {
+	if x != nil {
+		return x.PlanId
+	}
+	return ""
+}
+
+func (x *StorageCompatibilityErrorDetail) GetExpectedInventoryDigest() []byte {
+	if x != nil {
+		return x.ExpectedInventoryDigest
+	}
+	return nil
+}
+
+func (x *StorageCompatibilityErrorDetail) GetObservedInventoryDigest() []byte {
+	if x != nil {
+		return x.ObservedInventoryDigest
+	}
+	return nil
+}
+
+func (x *StorageCompatibilityErrorDetail) GetExpectedPlanDigest() []byte {
+	if x != nil {
+		return x.ExpectedPlanDigest
+	}
+	return nil
+}
+
+func (x *StorageCompatibilityErrorDetail) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *StorageCompatibilityErrorDetail) GetRequiresDomainQuiescence() bool {
+	if x != nil {
+		return x.RequiresDomainQuiescence
+	}
+	return false
+}
+
+func (x *StorageCompatibilityErrorDetail) GetRequiresVerifiedBackup() bool {
+	if x != nil {
+		return x.RequiresVerifiedBackup
+	}
+	return false
+}
+
+func (x *StorageCompatibilityErrorDetail) GetRequiresExternalDataAcknowledgement() bool {
+	if x != nil {
+		return x.RequiresExternalDataAcknowledgement
+	}
+	return false
+}
+
 var File_mycel_common_v1_error_proto protoreflect.FileDescriptor
 
 const file_mycel_common_v1_error_proto_rawDesc = "" +
 	"\n" +
-	"\x1bmycel/common/v1/error.proto\x12\x0fmycel.common.v1\x1a\x1fmycel/common/v1/retrieval.proto\x1a\x1emycel/common/v1/revision.proto\"\xca\x04\n" +
+	"\x1bmycel/common/v1/error.proto\x12\x0fmycel.common.v1\x1a\x1fmycel/common/v1/retrieval.proto\x1a\x1emycel/common/v1/revision.proto\"\xb1\x05\n" +
 	"\x10MycelErrorDetail\x12\x16\n" +
 	"\x06reason\x18\x01 \x01(\tR\x06reason\x12N\n" +
 	"\x11retry_disposition\x18\x02 \x01(\x0e2!.mycel.common.v1.RetryDispositionR\x10retryDisposition\x12K\n" +
@@ -457,7 +629,9 @@ const file_mycel_common_v1_error_proto_rawDesc = "" +
 	"resourceId\x12C\n" +
 	"\tretrieval\x18\a \x01(\v2%.mycel.common.v1.RetrievalErrorDetailR\tretrieval\x127\n" +
 	"\x05limit\x18\b \x01(\v2!.mycel.common.v1.LimitErrorDetailR\x05limit\x12C\n" +
-	"\tinference\x18\t \x01(\v2%.mycel.common.v1.InferenceErrorDetailR\tinference\x1a;\n" +
+	"\tinference\x18\t \x01(\v2%.mycel.common.v1.InferenceErrorDetailR\tinference\x12e\n" +
+	"\x15storage_compatibility\x18\n" +
+	" \x01(\v20.mycel.common.v1.StorageCompatibilityErrorDetailR\x14storageCompatibility\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc1\x04\n" +
@@ -481,14 +655,29 @@ const file_mycel_common_v1_error_proto_rawDesc = "" +
 	"\x14inference_attempt_id\x18\x02 \x01(\tR\x12inferenceAttemptId\x12.\n" +
 	"\x13endpoint_version_id\x18\x03 \x01(\tR\x11endpointVersionId\x12(\n" +
 	"\x10model_version_id\x18\x04 \x01(\tR\x0emodelVersionId\x12F\n" +
-	" provider_effect_may_have_started\x18\x05 \x01(\bR\x1cproviderEffectMayHaveStarted*\xef\x01\n" +
+	" provider_effect_may_have_started\x18\x05 \x01(\bR\x1cproviderEffectMayHaveStarted\"\xa6\x04\n" +
+	"\x1fStorageCompatibilityErrorDetail\x12[\n" +
+	"\x0eclassification\x18\x01 \x01(\x0e23.mycel.common.v1.StorageCompatibilityClassificationR\x0eclassification\x12\x17\n" +
+	"\aplan_id\x18\x02 \x01(\tR\x06planId\x12:\n" +
+	"\x19expected_inventory_digest\x18\x03 \x01(\fR\x17expectedInventoryDigest\x12:\n" +
+	"\x19observed_inventory_digest\x18\x04 \x01(\fR\x17observedInventoryDigest\x120\n" +
+	"\x14expected_plan_digest\x18\x05 \x01(\fR\x12expectedPlanDigest\x12\x16\n" +
+	"\x06action\x18\x06 \x01(\tR\x06action\x12<\n" +
+	"\x1arequires_domain_quiescence\x18\a \x01(\bR\x18requiresDomainQuiescence\x128\n" +
+	"\x18requires_verified_backup\x18\b \x01(\bR\x16requiresVerifiedBackup\x12S\n" +
+	"&requires_external_data_acknowledgement\x18\t \x01(\bR#requiresExternalDataAcknowledgement*\xef\x01\n" +
 	"\x10RetryDisposition\x12!\n" +
 	"\x1dRETRY_DISPOSITION_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fRETRY_DISPOSITION_SAME_IDENTITY\x10\x01\x12\"\n" +
 	"\x1eRETRY_DISPOSITION_NEW_IDENTITY\x10\x02\x12(\n" +
 	"$RETRY_DISPOSITION_AFTER_STATE_CHANGE\x10\x03\x12%\n" +
 	"!RETRY_DISPOSITION_OPERATOR_ACTION\x10\x04\x12\x1e\n" +
-	"\x1aRETRY_DISPOSITION_NO_RETRY\x10\x05B\xc0\x01\n" +
+	"\x1aRETRY_DISPOSITION_NO_RETRY\x10\x05*\x8b\x02\n" +
+	"\"StorageCompatibilityClassification\x124\n" +
+	"0STORAGE_COMPATIBILITY_CLASSIFICATION_UNSPECIFIED\x10\x00\x126\n" +
+	"2STORAGE_COMPATIBILITY_CLASSIFICATION_AUTHORITATIVE\x10\x01\x12<\n" +
+	"8STORAGE_COMPATIBILITY_CLASSIFICATION_REBUILDABLE_DERIVED\x10\x02\x129\n" +
+	"5STORAGE_COMPATIBILITY_CLASSIFICATION_AMBIGUOUS_LEGACY\x10\x03B\xc0\x01\n" +
 	"\x13com.mycel.common.v1B\n" +
 	"ErrorProtoP\x01Z?github.com/myceldb/mycel-go-sdk/gen/go/mycel/common/v1;commonv1\xa2\x02\x03MCX\xaa\x02\x0fMycel.Common.V1\xca\x02\x0fMycel\\Common\\V1\xe2\x02\x1bMycel\\Common\\V1\\GPBMetadata\xea\x02\x11Mycel::Common::V1b\x06proto3"
 
@@ -504,38 +693,42 @@ func file_mycel_common_v1_error_proto_rawDescGZIP() []byte {
 	return file_mycel_common_v1_error_proto_rawDescData
 }
 
-var file_mycel_common_v1_error_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_mycel_common_v1_error_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_mycel_common_v1_error_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_mycel_common_v1_error_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_mycel_common_v1_error_proto_goTypes = []any{
-	(RetryDisposition)(0),        // 0: mycel.common.v1.RetryDisposition
-	(*MycelErrorDetail)(nil),     // 1: mycel.common.v1.MycelErrorDetail
-	(*RetrievalErrorDetail)(nil), // 2: mycel.common.v1.RetrievalErrorDetail
-	(*LimitErrorDetail)(nil),     // 3: mycel.common.v1.LimitErrorDetail
-	(*InferenceErrorDetail)(nil), // 4: mycel.common.v1.InferenceErrorDetail
-	nil,                          // 5: mycel.common.v1.MycelErrorDetail.MetadataEntry
-	(*DomainRevision)(nil),       // 6: mycel.common.v1.DomainRevision
-	(IndexCoveragePolicy)(0),     // 7: mycel.common.v1.IndexCoveragePolicy
-	(AccuracyPolicy)(0),          // 8: mycel.common.v1.AccuracyPolicy
-	(RetrievalFallback)(0),       // 9: mycel.common.v1.RetrievalFallback
+	(RetryDisposition)(0),                   // 0: mycel.common.v1.RetryDisposition
+	(StorageCompatibilityClassification)(0), // 1: mycel.common.v1.StorageCompatibilityClassification
+	(*MycelErrorDetail)(nil),                // 2: mycel.common.v1.MycelErrorDetail
+	(*RetrievalErrorDetail)(nil),            // 3: mycel.common.v1.RetrievalErrorDetail
+	(*LimitErrorDetail)(nil),                // 4: mycel.common.v1.LimitErrorDetail
+	(*InferenceErrorDetail)(nil),            // 5: mycel.common.v1.InferenceErrorDetail
+	(*StorageCompatibilityErrorDetail)(nil), // 6: mycel.common.v1.StorageCompatibilityErrorDetail
+	nil,                                     // 7: mycel.common.v1.MycelErrorDetail.MetadataEntry
+	(*DomainRevision)(nil),                  // 8: mycel.common.v1.DomainRevision
+	(IndexCoveragePolicy)(0),                // 9: mycel.common.v1.IndexCoveragePolicy
+	(AccuracyPolicy)(0),                     // 10: mycel.common.v1.AccuracyPolicy
+	(RetrievalFallback)(0),                  // 11: mycel.common.v1.RetrievalFallback
 }
 var file_mycel_common_v1_error_proto_depIdxs = []int32{
 	0,  // 0: mycel.common.v1.MycelErrorDetail.retry_disposition:type_name -> mycel.common.v1.RetryDisposition
-	5,  // 1: mycel.common.v1.MycelErrorDetail.metadata:type_name -> mycel.common.v1.MycelErrorDetail.MetadataEntry
-	6,  // 2: mycel.common.v1.MycelErrorDetail.revision:type_name -> mycel.common.v1.DomainRevision
-	2,  // 3: mycel.common.v1.MycelErrorDetail.retrieval:type_name -> mycel.common.v1.RetrievalErrorDetail
-	3,  // 4: mycel.common.v1.MycelErrorDetail.limit:type_name -> mycel.common.v1.LimitErrorDetail
-	4,  // 5: mycel.common.v1.MycelErrorDetail.inference:type_name -> mycel.common.v1.InferenceErrorDetail
-	7,  // 6: mycel.common.v1.RetrievalErrorDetail.requested_coverage:type_name -> mycel.common.v1.IndexCoveragePolicy
-	8,  // 7: mycel.common.v1.RetrievalErrorDetail.requested_accuracy:type_name -> mycel.common.v1.AccuracyPolicy
-	6,  // 8: mycel.common.v1.RetrievalErrorDetail.requested_revision:type_name -> mycel.common.v1.DomainRevision
-	6,  // 9: mycel.common.v1.RetrievalErrorDetail.searchable_revision:type_name -> mycel.common.v1.DomainRevision
-	6,  // 10: mycel.common.v1.RetrievalErrorDetail.durable_revision:type_name -> mycel.common.v1.DomainRevision
-	9,  // 11: mycel.common.v1.RetrievalErrorDetail.attempted_fallback:type_name -> mycel.common.v1.RetrievalFallback
-	12, // [12:12] is the sub-list for method output_type
-	12, // [12:12] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	7,  // 1: mycel.common.v1.MycelErrorDetail.metadata:type_name -> mycel.common.v1.MycelErrorDetail.MetadataEntry
+	8,  // 2: mycel.common.v1.MycelErrorDetail.revision:type_name -> mycel.common.v1.DomainRevision
+	3,  // 3: mycel.common.v1.MycelErrorDetail.retrieval:type_name -> mycel.common.v1.RetrievalErrorDetail
+	4,  // 4: mycel.common.v1.MycelErrorDetail.limit:type_name -> mycel.common.v1.LimitErrorDetail
+	5,  // 5: mycel.common.v1.MycelErrorDetail.inference:type_name -> mycel.common.v1.InferenceErrorDetail
+	6,  // 6: mycel.common.v1.MycelErrorDetail.storage_compatibility:type_name -> mycel.common.v1.StorageCompatibilityErrorDetail
+	9,  // 7: mycel.common.v1.RetrievalErrorDetail.requested_coverage:type_name -> mycel.common.v1.IndexCoveragePolicy
+	10, // 8: mycel.common.v1.RetrievalErrorDetail.requested_accuracy:type_name -> mycel.common.v1.AccuracyPolicy
+	8,  // 9: mycel.common.v1.RetrievalErrorDetail.requested_revision:type_name -> mycel.common.v1.DomainRevision
+	8,  // 10: mycel.common.v1.RetrievalErrorDetail.searchable_revision:type_name -> mycel.common.v1.DomainRevision
+	8,  // 11: mycel.common.v1.RetrievalErrorDetail.durable_revision:type_name -> mycel.common.v1.DomainRevision
+	11, // 12: mycel.common.v1.RetrievalErrorDetail.attempted_fallback:type_name -> mycel.common.v1.RetrievalFallback
+	1,  // 13: mycel.common.v1.StorageCompatibilityErrorDetail.classification:type_name -> mycel.common.v1.StorageCompatibilityClassification
+	14, // [14:14] is the sub-list for method output_type
+	14, // [14:14] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_mycel_common_v1_error_proto_init() }
@@ -550,8 +743,8 @@ func file_mycel_common_v1_error_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mycel_common_v1_error_proto_rawDesc), len(file_mycel_common_v1_error_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   5,
+			NumEnums:      2,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
