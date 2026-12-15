@@ -6,19 +6,31 @@ This project follows the spirit of [Keep a Changelog](https://keepachangelog.com
 
 ## [Unreleased]
 
+## [v0.27.0] - 2026-12-15
+
+### Added
+
+- Added generated clients and helpers for revision-aware schemas and reads, embedding types and definitions, embedding sets, indexes, inference catalogs, profiles, credentials, authorizations, budgets, attempts, Search Profiles, and derived-data operations.
+- Added exact lexical, vector, composed, and Search Profile `RetrievalService` request builders with typed policies, explain evidence, graph expansion, and opaque continuation handling.
+- Added typed QueryService retrieval clauses, query parameter values, bounded predicate negation, and revision evidence helpers.
+- Added retrieval maintenance and retrieval-storage helpers for status, operations, classified inventory, digest-bound plans, daemon confirmation evidence, apply, cancel, and watch flows.
+- Added stable structured-error, revision, operation, catalog, retrieval, and managed-inference helper coverage plus the frozen Phase 13 SDK interoperability fixture.
+
 ### Changed
 
-- Regenerated bindings from the Phase 12 API removal contract.
-- Domain policy helpers now expose discovery, search and read-only settings; the removed domain semantic-mode shortcut is no longer constructible.
+- Regenerated committed Go protobuf/gRPC bindings from exact `mycel-api` v0.27.0 release source `d11381b2524e63979a0dacb6bce637327b55d2d9`.
+- Domain policy helpers expose discovery, search, and read-only settings; the removed domain semantic-mode shortcut is no longer constructible.
+- SDK helpers preserve daemon-provided opaque cursors, digests, confirmation tokens, revisions, and preconditions without synthesizing authority evidence.
 
 ### Removed
 
-- Removed direct semantic and legacy search generated clients, helpers and compatibility fixtures.
-- Removed semantic, lexical-maintenance, semantic-maintenance/migration and intelligence-access Admin clients.
+- Removed direct semantic and legacy search generated clients, helpers, and compatibility fixtures.
+- Removed semantic, lexical-maintenance, semantic-maintenance/migration, and intelligence-access Admin clients.
 
 ### Compatibility
 
-- This is a coordinated breaking line for the Phase 12 daemon contract. v0.26 daemons and SDKs are not compatible with the removed public services.
+- This is a coordinated pre-v1 breaking line. Use it with the v0.27 API and daemon and migrate removed Search/Semantic surfaces to `RetrievalService`, Search Profiles, and the replacement managed admin services.
+- v0.25 and v0.26 daemon API lines are incompatible with the v0.27 SDK contract.
 
 ## [v0.26.0] - 2026-11-26
 

@@ -43,17 +43,17 @@ func TestCompatibilityManifestV1(t *testing.T) {
 	if manifest.Component != "mycel-go-sdk" {
 		t.Fatalf("component = %q, want mycel-go-sdk", manifest.Component)
 	}
-	if manifest.ComponentRelease != "v0.26.0" {
-		t.Fatalf("component_release = %q, want v0.26.0", manifest.ComponentRelease)
+	if manifest.ComponentRelease != "v0.27.0" {
+		t.Fatalf("component_release = %q, want v0.27.0", manifest.ComponentRelease)
 	}
-	if manifest.SourceRevision != "0000fc8139b2a9b2ca096425b72608d3cfb223ef" {
-		t.Fatalf("source_revision = %q, want v0.26.0 source commit", manifest.SourceRevision)
+	if manifest.SourceRevision != "1c726f7e4ec01fea6af5ff6534261f1b91200e93" {
+		t.Fatalf("source_revision = %q, want v0.27.0 source commit", manifest.SourceRevision)
 	}
-	if manifest.MycelAPILine != "0.26" {
-		t.Fatalf("mycel_api_line = %q, want 0.26", manifest.MycelAPILine)
+	if manifest.MycelAPILine != "0.27" {
+		t.Fatalf("mycel_api_line = %q, want 0.27", manifest.MycelAPILine)
 	}
-	if !reflect.DeepEqual(manifest.SupportedDaemonAPILines, []string{"0.25", "0.26"}) {
-		t.Fatalf("supported_daemon_api_lines = %v, want [0.25 0.26]", manifest.SupportedDaemonAPILines)
+	if !reflect.DeepEqual(manifest.SupportedDaemonAPILines, []string{"0.27"}) {
+		t.Fatalf("supported_daemon_api_lines = %v, want [0.27]", manifest.SupportedDaemonAPILines)
 	}
 
 	wantIncompatible := []incompatibleDaemonAPILine{
@@ -73,11 +73,19 @@ func TestCompatibilityManifestV1(t *testing.T) {
 			Line:      "0.24",
 			Contracts: []string{"repository-only-backup-api-v1", "deployment-wide-backup-api-v1"},
 		},
+		{
+			Line:      "0.25",
+			Contracts: []string{"retrieval-service-v1", "managed-catalog-v1", "obsolete-semantic-surface-removal-v1"},
+		},
+		{
+			Line:      "0.26",
+			Contracts: []string{"retrieval-service-v1", "managed-catalog-v1", "obsolete-semantic-surface-removal-v1"},
+		},
 	}
 	if !reflect.DeepEqual(manifest.IncompatibleDaemonAPILines, wantIncompatible) {
 		t.Fatalf("incompatible_daemon_api_lines = %#v, want %#v", manifest.IncompatibleDaemonAPILines, wantIncompatible)
 	}
-	if manifest.PublishedAt != "2026-12-14T18:19:04Z" {
-		t.Fatalf("published_at = %q, want v0.26.0 release timestamp", manifest.PublishedAt)
+	if manifest.PublishedAt != "2026-12-15T23:02:40Z" {
+		t.Fatalf("published_at = %q, want v0.27.0 release timestamp", manifest.PublishedAt)
 	}
 }
