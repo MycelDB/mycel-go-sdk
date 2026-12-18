@@ -14,38 +14,60 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      GOWORK: 'off'
+    defaults:
+      run:
+        working-directory: mycel-go-sdk
     steps:
       - name: Checkout SDK
         uses: actions/checkout@v4
         with:
           path: mycel-go-sdk
+          persist-credentials: false
 
-      - name: Checkout API protos at matching ref
-        id: checkout-api
-        uses: actions/checkout@v4
-        continue-on-error: true
-        with:
-          repository: MycelDB/mycel-api
-          ref: ${{ github.ref_type == 'tag' && github.ref_name || (github.head_ref || github.ref_name) }}
-          path: mycel-api
+      - name: Resolve committed API pin
+        id: api
+        run: |
+          sha=$(bash scripts/check-api-pin.sh commit)
+          printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
 
-      - name: Remove incomplete API checkout
-        if: steps.checkout-api.outcome == 'failure'
-        run: rm -rf mycel-api
-
-      - name: Checkout API protos at develop fallback
-        if: steps.checkout-api.outcome == 'failure'
+      - name: Checkout pinned API commit
         uses: actions/checkout@v4
         with:
           repository: MycelDB/mycel-api
-          ref: develop
+          ref: ${{ steps.api.outputs.sha }}
           path: mycel-api
+          persist-credentials: false
+
+      - name: Verify API pin
+        run: |
+          args=(verify "$GITHUB_WORKSPACE/mycel-api")
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            args+=("$GITHUB_REF_NAME")
+          elif [[ "$GITHUB_BASE_REF" == main || "$GITHUB_REF" == refs/heads/main ]]; then
+            tag=$(jq -er '.component_release' .release/mycel-compatibility.json)
+            args+=("$tag")
+          fi
+          bash scripts/check-api-pin.sh "${args[@]}"
 
       - uses: actions/setup-go@v5
         with:
           go-version-file: mycel-go-sdk/go.mod
           cache-dependency-path: mycel-go-sdk/go.sum
 
-      - name: Test
-        working-directory: mycel-go-sdk
-        run: make test
+      - name: Test and build committed bindings
+        run: |
+          make test-committed
+          go build ./...
+
+      - name: Check pinned regeneration drift
+        run: |
+          export MYCEL_API_ROOT="$GITHUB_WORKSPACE/mycel-api"
+          make generate
+          git diff --exit-code
+          status=$(git status --porcelain --untracked-files=all)
+          if [[ -n "$status" ]]; then
+            printf 'Unexpected changes after generation:\n%s\n' "$status" >&2
+            exit 1
+          fi
