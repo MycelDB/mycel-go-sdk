@@ -82,7 +82,8 @@ not call a source-breaking SDK change a patch just to keep the lines aligned.
    Release, an unapproved break, or an API pin that cannot be verified.
 
    Confirm the SDK and pinned API tags share the same major/minor version.
-   Confirm the root `module` directive with `go mod edit -json`, the `go`
+   Record the peeled SHA in `.release/mycel-api-ref` and the corresponding tag
+   in `.release/mycel-api-tag`. Confirm the root `module` directive with `go mod edit -json`, the `go`
    directive and effective minimum Go toolchain, semantic version format, and
    semantic import versioning (the current root path is valid for v0/v1; v2+
    requires a separately reviewed module-path transition). Call out even pre-v1
@@ -103,16 +104,19 @@ not call a source-breaking SDK change a patch just to keep the lines aligned.
    test "$(git -C "$api_root" rev-parse HEAD)" = "$api_sha"
    api_status=$(git -C "$api_root" status --porcelain --untracked-files=all)
    test -z "$api_status"
-   GOWORK=off MYCEL_API_ROOT="$api_root" make test
-   sdk_status=$(git status --porcelain --untracked-files=all)
-   test -z "$sdk_status"
+   bash scripts/check-api-pin.sh verify "$api_root" "$tag"
+   GOWORK=off make test-committed
    GOWORK=off go vet ./...
    GOWORK=off go build ./...
+   GOWORK=off MYCEL_API_ROOT="$api_root" make generate
+   sdk_status=$(git status --porcelain --untracked-files=all)
+   test -z "$sdk_status"
    ```
 
-   `make test` regenerates `gen/go`, runs `check-phase12-removed-surfaces`, then
-   `go test ./...`. It **rewrites** the generated directory; do not use a dirty
-   checkout. `scripts/generate-proto.sh` currently pins Buf `v1.50.1`,
+   `make test-committed` runs the removed-surface check and `go test ./...`
+   without generation. Run it before `make generate`, which **rewrites**
+   `gen/go`; do not regenerate in a dirty checkout. `scripts/generate-proto.sh`
+   currently pins Buf `v1.50.1`,
    `protoc-gen-go@v1.36.11`, and `protoc-gen-go-grpc@v1.5.1`; record the versions
    actually used and the `buf.gen.yaml` input. Stop on generation drift; review
    regenerated changes in the source PR rather than fixing them at publication.
@@ -122,16 +126,13 @@ not call a source-breaking SDK change a patch just to keep the lines aligned.
    daemon pass. Leave running services alone; obtain separate approval for live
    work.
 
-   **CI caveat:** `.github/workflows/ci.yml` (`CI`, job `test`) tries the matching
-   API ref, then falls back to API `develop`. The current workflow runs on PRs,
-   pushes to `develop`, and `v*` tag pushes; do not assume it runs automatically
-   on a push to `main`. A green fallback run is **not** release-pin evidence, and
-   CI regenerates bindings without a drift check. Confirm the API checkout in
-   logs and retain the separate clean-tree regeneration check. For an SDK-only
-   version with a different API tag, do not create a redundant API tag or rely
-   on `develop`: first review a CI change that accepts an immutable API pin,
-   rejects fallback for release runs, and checks regeneration drift. Qualify
-   that workflow before tagging.
+   `.github/workflows/ci.yml` (`CI`, job `test`) checks out the committed API
+   SHA with no branch fallback. It tests and builds committed bindings first,
+   then regenerates and rejects any drift. PRs to `main` and SDK tag runs also
+   verify the published API tag against the pin and the SDK release metadata.
+   Development PRs can test an exact API commit before its tag is published.
+   CI runs on PRs, pushes to `develop` and `v*` tags, and manual dispatch;
+   do not assume it runs automatically on a push to `main`.
 
 3. **Promote to `main`.** The maintainer approves promotion of the exact tested
    SDK source through a PR. `.github/workflows/validate-pr-source.yml` admits

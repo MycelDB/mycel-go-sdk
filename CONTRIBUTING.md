@@ -32,7 +32,11 @@ make test
 go test ./...
 ```
 
-If you are only checking Go tests after generation is already current, you can run `go test ./...` directly, but PRs should be validated with `make test`.
+Use `make test-committed` to run the removed-surface check and Go tests without
+regeneration. CI does this before checking regeneration drift from
+`.release/mycel-api-ref`, a full API commit SHA. Update that pin when adopting a
+new API revision; before release promotion, `.release/mycel-api-tag` must name
+a published tag that peels to the pin. See the [release runbook](docs/operations/release.md).
 
 ## Regenerating protobuf bindings
 
