@@ -74,3 +74,9 @@ Report exactly which commands were run and their results.
 ## Documentation
 
 When public SDK usage changes, update `README.md` or examples in the same change. Keep generated-code policy and API-version alignment notes accurate.
+
+## Releases
+
+Follow the [Go SDK release runbook](docs/operations/release.md) and the shared
+[Mycel component release policy tracked in #442](https://github.com/MycelDB/mycel/issues/442).
+Runbooks are not approval to promote source, publish a tag or Release, or deploy.
